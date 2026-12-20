@@ -31,7 +31,7 @@ function writeVault(entries) {
 }
 function flattenChromeBookmarks(node, output=[]) {
   if(!node) return output;
-  if(node.type==='url' && node.url && /^https?:\\/\\//i.test(node.url)) output.push({title:node.name||node.url,url:node.url});
+  if(node.type==='url' && node.url && /^https?:\/\//i.test(node.url)) output.push({title:node.name||node.url,url:node.url});
   for(const child of node.children||[]) flattenChromeBookmarks(child,output);
   return output;
 }
