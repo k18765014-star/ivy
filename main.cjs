@@ -42,7 +42,7 @@ function getUserDataPath() {
     fs.mkdirSync(portableDir, { recursive: true });
     return portableDir;
   }
-  return app.getPath('userData');
+  return path.join(app.getPath('appData'), 'NEXUS');
 }
 
 function createWindow() {
@@ -67,6 +67,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   app.setPath('userData', getUserDataPath());
+  fs.mkdirSync(app.getPath('userData'), { recursive: true });
   session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => {
     const allowed = new Set(['fullscreen', 'media', 'notifications', 'clipboard-read']);
     callback(allowed.has(permission));
@@ -171,6 +172,13 @@ app.whenReady().then(() => {
   ipcMain.handle('updates:download', async () => { try { await autoUpdater.downloadUpdate(); return {ok:true}; } catch(error) { return {ok:false,message:error?.message||'Не удалось скачать обновление'}; } });
   ipcMain.handle('updates:install', () => { autoUpdater.quitAndInstall(); return {ok:true}; });
   ipcMain.handle('app:version', () => app.getVersion());
+  ipcMain.handle('profile:path', () => app.getPath('userData'));
+  ipcMain.handle('profile:open', async () => {
+    const folder = app.getPath('userData');
+    fs.mkdirSync(folder, { recursive: true });
+    const error = await shell.openPath(folder);
+    return { ok: !error, message: error || '' };
+  });
   ipcMain.handle('window:minimize', () => { if (mainWindow) mainWindow.minimize(); });
   ipcMain.handle('window:toggle-maximize', () => {
     if (!mainWindow) return false;
@@ -188,6 +196,9 @@ app.whenReady().then(() => {
     } catch { return false; }
   });
   createWindow();
+  if (app.isPackaged) {
+    setTimeout(() => { if (!autoUpdater.isDownloading && !autoUpdater.isUpdateDownloaded) autoUpdater.checkForUpdates().catch(() => {}); }, 7000);
+  }
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
 
