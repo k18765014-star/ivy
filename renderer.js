@@ -141,7 +141,13 @@ document.querySelectorAll('.custom-tab').forEach(btn=>btn.addEventListener('clic
   document.querySelectorAll('.custom-tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.custom-section').forEach(x=>x.classList.toggle('hidden',x.dataset.section!==btn.dataset.tab));
 }));
-document.querySelectorAll('.theme-choice').forEach(x=>x.onclick=()=>updateAppearance('theme',x.dataset.theme));
+const scenicThemes={nexus:'aurora',ocean:'ocean',sunset:'sunset',forest:'forest'};
+document.querySelectorAll('.theme-choice').forEach(x=>x.onclick=()=>{
+  appearance.theme=x.dataset.theme;
+  appearance.wallpaper=scenicThemes[x.dataset.theme]||'aurora';
+  appearance.customWallpaper='';
+  saveAppearance();applyAppearance();tick();
+});
 document.querySelectorAll('.wallpaper-choice').forEach(x=>x.onclick=()=>{updateAppearance('wallpaper',x.dataset.wallpaper);updateAppearance('customWallpaper','')});
 document.querySelectorAll('.clock-choice').forEach(x=>x.onclick=()=>updateAppearance('clock',x.dataset.clock));
 document.querySelectorAll('.mode-choice').forEach(x=>x.onclick=()=>updateAppearance('mode',x.dataset.mode));
@@ -251,7 +257,7 @@ function tick(){
   $('clock').textContent=time;
   $('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
-tick();setInterval(tick,1000);
+tick();setInterval(tick,1000);\n$('clockGlyph')?.addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width;const y=(e.clientY-r.top-r.height/2)/r.height;e.currentTarget.style.setProperty('--tilt-x',`${-y*18}deg`);e.currentTarget.style.setProperty('--tilt-y',`${x*18}deg`);});\n$('clockGlyph')?.addEventListener('pointerleave',e=>{e.currentTarget.style.setProperty('--tilt-x','0deg');e.currentTarget.style.setProperty('--tilt-y','0deg');});
 applyAppearance();
 
 const updateStatus=$('updateStatus');
