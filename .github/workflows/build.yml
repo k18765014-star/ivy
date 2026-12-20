@@ -1,4 +1,4 @@
-name: NEXUS Windows Build and Release
+name: HARAKIRI Windows Build and Release
 
 on:
   workflow_dispatch:
@@ -22,14 +22,14 @@ jobs:
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-Installer
+          name: HARAKIRI-Installer
           path: release/*-setup.exe
           if-no-files-found: error
           retention-days: 14
       - name: Upload portable edition
         uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-Portable
+          name: HARAKIRI-Portable
           path: release/*-portable.exe
           if-no-files-found: error
           retention-days: 14
