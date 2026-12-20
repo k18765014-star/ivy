@@ -1,7 +1,7 @@
 {
   "name": "nexus-browser",
-  "version": "0.2.2",
-  "description": "NEXUS Browser 0.2.2 - animated customizable browser with optional user-configured proxy",
+  "version": "0.3.0",
+  "description": "NEXUS Browser 0.3.0 - animated customizable browser with optional user-configured proxy",
   "main": "main.cjs",
   "author": "NEXUS Browser",
   "license": "MIT",
