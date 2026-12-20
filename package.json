@@ -44,7 +44,8 @@
       "createStartMenuShortcut": true,
       "perMachine": false,
       "shortcutName": "NEXUS Browser",
-      "uninstallDisplayName": "NEXUS Browser"
+      "uninstallDisplayName": "NEXUS Browser",
+      "deleteAppDataOnUninstall": false
     },
     "portable": {
       "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
