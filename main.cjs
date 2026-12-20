@@ -216,7 +216,7 @@ app.whenReady().then(() => {
       return {ok:true,version:result?.updateInfo?.version||app.getVersion()};
     } catch(error) {
       const detail=String(error?.message||'');
-      const message=/releases\\.atom|status code 404|Not Found/i.test(detail)
+      const message=/releases\.atom|status code 404|Not Found/i.test(detail)
         ? 'Сервер обновлений недоступен. Репозиторий NEXUS закрытый, поэтому GitHub не отдаёт канал релизов приложению. Установленная версия продолжит работать; для автообновлений нужен публичный канал релизов.'
         : (detail||'Не удалось проверить обновления.');
       return {ok:false,message};
