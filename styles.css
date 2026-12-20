@@ -175,3 +175,7 @@ body.no-animations .clock-dock,body.no-animations .quick-card,body.no-animations
 .vault-entry small,.vault-entry span{font-size:10px;color:#aab5c7;overflow-wrap:anywhere}
 .vault-entry button{justify-self:start;margin-top:4px;padding:7px 10px;border:1px solid #ffffff20;border-radius:7px;background:#ffffff12;color:#ffd0c2;font-size:10px;cursor:pointer}
 .vault-entry button:hover{background:#ffad9825}
+
+.history-entry{width:100%;text-align:left;color:#e8edf7;cursor:pointer}
+.history-entry:hover{border-color:#ffad9877;background:#ffad9810}
+#fillPassword{font-size:15px}
