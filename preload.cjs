@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   close: () => ipcRenderer.invoke('window:close'),
   openExternal: (url) => ipcRenderer.invoke('app:open-external', url),
   setProxy: (url) => ipcRenderer.invoke('network:set-proxy', url),
+  importChromeProfile: () => ipcRenderer.invoke('import:chrome-profile'),
   importChromeBookmarks: () => ipcRenderer.invoke('import:chrome-bookmarks'),
   importChromePasswords: () => ipcRenderer.invoke('import:chrome-passwords'),
   passwordCount: () => ipcRenderer.invoke('vault:count'),
