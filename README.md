@@ -1,6 +1,10 @@
-# NEXUS Browser 0.3.0
+# NEXUS Browser 0.4.0
 
 Electron/Chromium browser shell for Windows 10/11 x64.
+
+## 0.4.0
+- Added manual, origin-matched password autofill from the encrypted local vault. Filling is user-triggered and never submits forms.
+- Added Chrome browsing-history import from a copied Chrome `History` SQLite database using sql.js; imports are stored locally.
 
 ## 0.3.0
 - Refined UI animations: tab transitions, hover/press feedback, animated home cards and subtle ambient glow.
