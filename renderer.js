@@ -220,7 +220,13 @@ checkUpdates?.addEventListener('click',async()=>{updateStatus.textContent='Пр�
 downloadUpdate?.addEventListener('click',async()=>{downloadUpdate.disabled=true;const result=await window.nexus?.downloadUpdate();downloadUpdate.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось скачать обновление.';});
 installUpdate?.addEventListener('click',()=>window.nexus?.installUpdate());
 async function initializeNexus() {
-  $('version').textContent = await window.nexus?.version().catch(() => '0.2.2') || '0.2.2';
+  $('version').textContent = await window.nexus?.version().catch(() => '0.5.0') || '0.5.0';
+  const profilePath = await window.nexus?.profilePath().catch(() => 'Путь недоступен');
+  $('profilePath').textContent = profilePath || 'Путь недоступен';
+  $('openProfile')?.addEventListener('click', async () => {
+    const result = await window.nexus?.openProfile();
+    if (!result?.ok) alert(result?.message || 'Не удалось открыть папку профиля.');
+  });
 
   // Apply the saved proxy before creating the first webview, so the first
   // navigation cannot race ahead of the proxy configuration.
