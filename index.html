@@ -26,6 +26,7 @@
         <button class="go-btn" type="submit">Перейти</button>
       </form>
       <button class="icon-btn" id="bookmark" title="Добавить закладку">☆</button>
+      <button class="icon-btn" id="fillPassword" title="Найти сохранённый пароль для этого сайта">🔑</button>
       <button class="icon-btn" id="toggleSidebar" title="Боковая панель">▤</button>
       <button class="icon-btn customize-trigger" id="customizeBtn" title="Оформление" aria-label="Открыть оформление">✦</button>
     </div>
@@ -110,6 +111,9 @@
               <div class="network-info">Перенеси закладки и сохранённые пароли из Google Chrome. Пароли импортируются из CSV, экспортированного самим Chrome, и хранятся локально в зашифрованном хранилище Windows.</div>
               <button class="network-apply" id="importBookmarks">Импортировать закладки Chrome</button>
               <button class="network-apply" id="importPasswords">Импортировать пароли Chrome (CSV)</button>
+              <button class="network-apply" id="importHistory">Импортировать историю Chrome</button>
+              <div class="network-status" id="historyStatus">История Chrome ещё не импортирована.</div>
+              <div class="password-vault" id="historyList"></div>
               <div class="network-status" id="importStatus">Паролей в защищённом хранилище: проверяем…</div>
               <div class="password-vault" id="passwordList"></div>
               <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. NEXUS пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>
