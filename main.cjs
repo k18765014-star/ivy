@@ -11,7 +11,7 @@ function parseCsv(text) {
   const rows=[]; let row=[], cell='', quoted=false;
   for(let i=0;i<text.length;i++) { const ch=text[i];
     if(quoted) { if(ch==='"' && text[i+1]==='"'){cell+='"';i++;} else if(ch==='"') quoted=false; else cell+=ch; }
-    else if(ch==='"') quoted=true; else if(ch===','){row.push(cell);cell='';} else if(ch==='\\n'){row.push(cell);rows.push(row);row=[];cell='';} else if(ch!=='\\r') cell+=ch;
+    else if(ch==='"') quoted=true; else if(ch===','){row.push(cell);cell='';} else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell='';} else if(ch!=='\\r') cell+=ch;
   }
   row.push(cell); if(row.some(x=>x!=='')) rows.push(row); return rows;
 }
@@ -99,7 +99,7 @@ app.whenReady().then(() => {
     const picked = await dialog.showOpenDialog(mainWindow, { title:'Выбери CSV-файл паролей, экспортированный из Chrome', properties:['openFile'], filters:[{name:'CSV',extensions:['csv']}] });
     if(picked.canceled || !picked.filePaths[0]) return { cancelled:true };
     try {
-      const rows=parseCsv(fs.readFileSync(picked.filePaths[0],'utf8').replace(/^\\uFEFF/,''));
+      const rows=parseCsv(fs.readFileSync(picked.filePaths[0],'utf8').replace(/^\uFEFF/,''));
       if(rows.length<2) throw new Error('В CSV нет записей.');
       const headers=rows[0].map(x=>x.trim().toLowerCase());
       const col=(...names)=>headers.findIndex(h=>names.includes(h));
