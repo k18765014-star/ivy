@@ -19,7 +19,14 @@
     "productName": "NEXUS Browser",
     "asar": true,
     "directories": { "output": "release", "buildResources": "build" },
-    "files": ["src/**/*", "package.json"],
+    "files": [
+  "main.cjs",
+  "preload.cjs",
+  "renderer.js",
+  "index.html",
+  "styles.css",
+  "package.json"
+],
     "win": { "target": ["nsis", "portable"], "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}" },
     "nsis": {
       "oneClick": false,
