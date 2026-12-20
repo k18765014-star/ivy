@@ -4,7 +4,7 @@ Electron/Chromium browser shell for Windows 10/11 x64.
 
 ## 0.4.0
 - Added manual, origin-matched password autofill from the encrypted local vault. Filling is user-triggered and never submits forms.
-- Added Chrome browsing-history import from a copied Chrome `History` SQLite database using sql.js; imports are stored locally.
+- Added Chrome browsing-history import from a copied Chrome `History` SQLite database using sql.js; imports are stored locally in the OS-encrypted user-data vault.
 
 ## 0.3.0
 - Refined UI animations: tab transitions, hover/press feedback, animated home cards and subtle ambient glow.
@@ -24,4 +24,4 @@ Windows artifacts are created in `release/`.
 Push the project files to the repository and run the `NEXUS Windows Build` workflow. Download the `NEXUS-EXE` artifact from the workflow run's Artifacts section.
 
 ## Notes
-The proxy setting only configures a proxy endpoint supplied by the user. It does not guarantee access to every blocked service; availability depends on the proxy provider, network policy, and target service. VPN, tracker blocking, password manager, sync, and Chrome Web Store support are not implemented yet.
+The proxy setting only configures a proxy endpoint supplied by the user. It does not guarantee access to every blocked service; availability depends on the proxy provider, network policy, and target service. VPN, tracker blocking, password synchronization, and Chrome Web Store support are not implemented yet.
