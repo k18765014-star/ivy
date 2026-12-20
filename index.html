@@ -106,7 +106,15 @@
               <label class="toggle-row"><span>Компактные карточки</span><input type="checkbox" id="compactCards"><i></i></label>
               <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
             </section>
-            <section class="custom-section hidden" data-section="import">\n              <div class="network-info">Перенеси закладки и сохранённые пароли из Google Chrome. Пароли импортируются из CSV, экспортированного самим Chrome, и хранятся локально в зашифрованном хранилище Windows.</div>\n              <button class="network-apply" id="importBookmarks">Импортировать закладки Chrome</button>\n              <button class="network-apply" id="importPasswords">Импортировать пароли Chrome (CSV)</button>\n              <div class="network-status" id="importStatus">Паролей в защищённом хранилище: проверяем…</div>\n              <div class="password-vault" id="passwordList"></div>\n              <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. NEXUS пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>\n            </section>\n            <section class="custom-section hidden" data-section="network">
+            <section class="custom-section hidden" data-section="import">
+              <div class="network-info">Перенеси закладки и сохранённые пароли из Google Chrome. Пароли импортируются из CSV, экспортированного самим Chrome, и хранятся локально в зашифрованном хранилище Windows.</div>
+              <button class="network-apply" id="importBookmarks">Импортировать закладки Chrome</button>
+              <button class="network-apply" id="importPasswords">Импортировать пароли Chrome (CSV)</button>
+              <div class="network-status" id="importStatus">Паролей в защищённом хранилище: проверяем…</div>
+              <div class="password-vault" id="passwordList"></div>
+              <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. NEXUS пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>
+            </section>
+            <section class="custom-section hidden" data-section="network">
               <div class="network-info">Если провайдер или сеть ограничивает доступ к отдельным сайтам, можно указать адрес собственного доверенного HTTP(S) или SOCKS5-прокси. NEXUS не предоставляет прокси-сервер.</div>
               <label class="field-label" for="proxyAddress">Адрес прокси-сервера</label>
               <input class="network-input" id="proxyAddress" placeholder="socks5://127.0.0.1:1080" spellcheck="false"/>
