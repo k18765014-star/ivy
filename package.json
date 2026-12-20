@@ -1,9 +1,9 @@
 {
-  "name": "nexus-browser",
+  "name": "sakura-browser",
   "version": "0.5.0",
-  "description": "NEXUS Browser 0.5.0 - branded Windows installer and in-app updates",
+  "description": "SAKURA Browser - cherry blossom edition",
   "main": "main.cjs",
-  "author": "NEXUS Browser",
+  "author": "SAKURA Browser",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "app.nexus.browser",
-    "productName": "NEXUS Browser",
+    "productName": "SAKURA Browser",
     "asar": true,
     "directories": {
       "output": "release",
@@ -39,7 +39,7 @@
         "nsis",
         "portable"
       ],
-      "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}",
+      "artifactName": "SAKURA-Browser-${version}-${arch}.${ext}",
       "icon": "build/nexus.ico"
     },
     "nsis": {
@@ -48,17 +48,17 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "perMachine": false,
-      "shortcutName": "NEXUS Browser",
-      "uninstallDisplayName": "NEXUS Browser",
+      "shortcutName": "SAKURA Browser",
+      "uninstallDisplayName": "SAKURA Browser",
       "deleteAppDataOnUninstall": false,
-      "artifactName": "NEXUS-Browser-${version}-setup.${ext}",
+      "artifactName": "SAKURA-Browser-${version}-setup.${ext}",
       "installerSidebar": "build/nexus-sidebar.bmp",
       "include": "build/installer.nsh",
       "installerHeader": "build/nexus-header.bmp",
       "installerHeaderIcon": "build/nexus.ico"
     },
     "portable": {
-      "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
+      "artifactName": "SAKURA-Browser-${version}-portable.${ext}"
     },
     "publish": [
       {
