@@ -92,6 +92,48 @@ app.whenReady().then(() => {
     }
   });
 
+  ipcMain.handle('import:chrome-profile', async () => {
+    const userData = path.join(app.getPath('home'), 'AppData', 'Local', 'Google', 'Chrome', 'User Data');
+    if (!fs.existsSync(userData)) return { ok:false, message:'Профиль Google Chrome не найден в стандартной папке Windows.' };
+    try {
+      const profiles = fs.readdirSync(userData, { withFileTypes:true })
+        .filter(entry => entry.isDirectory() && (entry.name === 'Default' || /^Profile \\d+$/.test(entry.name)))
+        .map(entry => path.join(userData, entry.name));
+      const bookmarkMap = new Map();
+      const historyMap = new Map(readImportedHistory().map(item => [item.url,item]));
+      let profilesRead = 0, historyErrors = 0;
+      for (const profile of profiles) {
+        let profileRead = false;
+        try {
+          const bookmarkFile = path.join(profile, 'Bookmarks');
+          if (fs.existsSync(bookmarkFile)) {
+            const data = JSON.parse(fs.readFileSync(bookmarkFile,'utf8'));
+            for (const item of flattenChromeBookmarks(data.roots)) bookmarkMap.set(item.url,item);
+            profileRead = true;
+          }
+        } catch {}
+        try {
+          const historyFile = path.join(profile, 'History');
+          if (fs.existsSync(historyFile)) {
+            const SQL = await initSqlJs({locateFile:file=>path.join(path.dirname(require.resolve('sql.js')),file)});
+            const db = new SQL.Database(new Uint8Array(fs.readFileSync(historyFile)));
+            const result = db.exec("SELECT url, title, last_visit_time, visit_count FROM urls WHERE url LIKE 'http://%' OR url LIKE 'https://%' ORDER BY last_visit_time DESC LIMIT 20000");
+            db.close();
+            for (const row of result[0]?.values||[]) {
+              const item={url:String(row[0]||''),title:String(row[1]||row[0]||''),lastVisit:Math.max(0,Math.floor((Number(row[2]||0)/1000000)-11644473600)),visitCount:Number(row[3]||0)};
+              const old=historyMap.get(item.url);
+              historyMap.set(item.url,old?{...old,...item,visitCount:Math.max(old.visitCount||0,item.visitCount||0)}:item);
+            }
+            profileRead = true;
+          }
+        } catch { historyErrors++; }
+        if(profileRead) profilesRead++;
+      }
+      const history=[...historyMap.values()].sort((a,b)=>b.lastVisit-a.lastVisit);
+      writeImportedHistory(history);
+      return {ok:true,profiles:profilesRead,bookmarks:[...bookmarkMap.values()],bookmarkCount:bookmarkMap.size,historyCount:history.length,historyErrors};
+    } catch(error) { return {ok:false,message:'Не удалось прочитать профиль Chrome: '+(error?.message||'ошибка')}; }
+  });
   ipcMain.handle('import:chrome-bookmarks', async () => {
     const picked = await dialog.showOpenDialog(mainWindow, { title:'Выбери файл Bookmarks из профиля Chrome', properties:['openFile'] });
     if(picked.canceled || !picked.filePaths[0]) return { cancelled:true };
