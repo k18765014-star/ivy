@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
     void click(TextView v,Runnable r){v.setOnClickListener(w->r.run());}
     @Override public void onCreate(Bundle b){
         super.onCreate(b); getWindow().setStatusBarColor(Color.rgb(8,11,17));getWindow().setNavigationBarColor(Color.rgb(8,11,17));
-        prefs=getSharedPreferences("nexus",MODE_PRIVATE);
+        prefs=getSharedPreferences("sakura",MODE_PRIVATE);
         for(String x:prefs.getStringSet("bookmarks",new HashSet<String>()))bookmarks.add(x);
         for(String x:prefs.getStringSet("history",new HashSet<String>()))history.add(x);
         build(); newTab("https://duckduckgo.com");
@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xff111a28,0xff080b12,0xff151321}));
         setContentView(root);
         top=row(); top.setPadding(dp(5),dp(4),dp(5),dp(4));top.setBackground(shape(0x552a3444,0x55ffffff,18));
-        TextView brand=new TextView(this);brand.setText("✦ NEXUS");brand.setTextColor(fg);brand.setTypeface(null,Typeface.BOLD);brand.setTextSize(15);
+        TextView brand=new TextView(this);brand.setText("✦ SAKURA");brand.setTextColor(fg);brand.setTypeface(null,Typeface.BOLD);brand.setTextSize(15);
         top.addView(brand,new LinearLayout.LayoutParams(0,dp(42),1));
         tabCount=button("1");top.addView(tabCount,new LinearLayout.LayoutParams(dp(42),dp(38)));
         click(tabCount,()->showTabs());
@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
         w.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return false;}
             @Override public void onPageStarted(WebView v,String u,android.graphics.Bitmap f){if(v==current())address.setText(u);}
-            @Override public void onPageFinished(WebView v,String u){if(v==current()){address.setText(u);title.setText(v.getTitle()==null?"NEXUS":v.getTitle());}addHistory(u);}
+            @Override public void onPageFinished(WebView v,String u){if(v==current()){address.setText(u);title.setText(v.getTitle()==null?"SAKURA":v.getTitle());}addHistory(u);}
         });
         w.setWebChromeClient(new WebChromeClient(){@Override public void onReceivedTitle(WebView v,String t){if(v==current())title.setText(t);}});
         tabs.add(w);active=tabs.size()-1;webHost.addView(w,new FrameLayout.LayoutParams(-1,-1));
@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
         current().loadUrl(q);
     }
     void showHome(){
-        String page="<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='margin:0;background:radial-gradient(ellipse at 70% 15%,#52647a88,transparent 35%),linear-gradient(145deg,#080b12,#1b2432 55%,#090b12);color:#f2f5fb;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center'><div style='padding:30px;border:1px solid #ffffff33;background:#ffffff12;border-radius:28px;backdrop-filter:blur(24px)'><div style='font-size:48px'>✦</div><h1 style='letter-spacing:8px'>NEXUS</h1><p style='color:#aab8ca'>Your world. Your way.</p><form action='https://duckduckgo.com/'><input name='q' placeholder='Поиск в интернете' style='padding:15px;border-radius:16px;border:1px solid #ffffff44;background:#ffffff20;color:white;width:80%'></form></div></body></html>";
+        String page="<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='margin:0;background:radial-gradient(ellipse at 70% 15%,#52647a88,transparent 35%),linear-gradient(145deg,#080b12,#1b2432 55%,#090b12);color:#f2f5fb;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center'><div style='padding:30px;border:1px solid #ffffff33;background:#ffffff12;border-radius:28px;backdrop-filter:blur(24px)'><div style='font-size:48px'>✦</div><h1 style='letter-spacing:8px'>SAKURA</h1><p style='color:#aab8ca'>Your world. Your way.</p><form action='https://duckduckgo.com/'><input name='q' placeholder='Поиск в интернете' style='padding:15px;border-radius:16px;border:1px solid #ffffff44;background:#ffffff20;color:white;width:80%'></form></div></body></html>";
         current().loadDataWithBaseURL("https://duckduckgo.com",page,"text/html","UTF-8",null);
         address.setText("");
     }
@@ -106,7 +106,7 @@ public class MainActivity extends Activity {
     void showTabs(){
         String[] names=new String[tabs.size()+1];for(int i=0;i<tabs.size();i++){String t=tabs.get(i).getTitle();names[i]=(i==active?"● ":"")+((t==null||t.isEmpty())?"Новая вкладка":t);}
         names[tabs.size()]="+ Новая вкладка";
-        new AlertDialog.Builder(this).setTitle("Вкладки NEXUS").setItems(names,(d,n)->{if(n==tabs.size())newTab("about:blank");else switchTab(n);}).setNeutralButton("Закрыть текущую",(d,w)->closeTab()).show();
+        new AlertDialog.Builder(this).setTitle("Вкладки SAKURA").setItems(names,(d,n)->{if(n==tabs.size())newTab("about:blank");else switchTab(n);}).setNeutralButton("Закрыть текущую",(d,w)->closeTab()).show();
     }
     void switchTab(int n){if(n<0||n>=tabs.size())return;for(WebView w:tabs)w.setVisibility(View.GONE);active=n;current().setVisibility(View.VISIBLE);tabCount.setText(""+tabs.size());address.setText(current().getUrl());}
     void closeTab(){if(tabs.size()==1){current().loadUrl("about:blank");showHome();return;}WebView w=tabs.remove(active);webHost.removeView(w);w.destroy();active=Math.max(0,active-1);switchTab(active);}
@@ -120,7 +120,7 @@ public class MainActivity extends Activity {
     }
     void showSettings(){
         String[] options={"Liquid Glass — тёмное стекло","Liquid Glass — светлое стекло"};
-        new AlertDialog.Builder(this).setTitle("Оформление NEXUS").setItems(options,(d,n)->{
+        new AlertDialog.Builder(this).setTitle("Оформление SAKURA").setItems(options,(d,n)->{
             lightGlass=n==1;int panel=lightGlass?0x66ffffff:0x552a3444;int stroke=lightGlass?0x99ffffff:0x55ffffff;
             top.setBackground(shape(panel,stroke,18));bottom.setBackground(shape(panel,stroke,20));
             Toast.makeText(this,lightGlass?"Светлое стекло":"Тёмное стекло",Toast.LENGTH_SHORT).show();
