@@ -511,3 +511,62 @@ button:focus-visible{outline:2px solid color-mix(in srgb,var(--accent,#8da9d6) 7
 .wallpaper-preview.crimson-scene{background:linear-gradient(135deg,#09090d 0 45%,#86283d 47% 54%,#d8dce2 55% 57%,#151318 60%)}
 .wallpaper-preview.silver-dunes-scene{background:repeating-radial-gradient(ellipse at 20% 110%,#c9d0d9 0 3px,#515a66 6px 12px,#11151d 17px 30px)}
 .wallpaper-preview.noir-bloom-scene{background:repeating-conic-gradient(from 12deg at 50% 50%,#11151d 0deg 15deg,#8993a2 16deg 17deg,#202630 19deg 30deg)}
+
+
+/* Compact Windows controls — matched to the supplied NEXUS reference */
+.topbar{
+ height:52px!important;
+ padding:0 9px!important;
+ gap:8px!important;
+}
+.window-actions{
+ display:flex!important;
+ align-items:center!important;
+ gap:5px!important;
+ padding-left:5px;
+ margin-left:2px;
+ -webkit-app-region:no-drag;
+}
+.window-actions .win-btn{
+ width:24px!important;
+ min-width:24px!important;
+ height:23px!important;
+ min-height:23px!important;
+ padding:0!important;
+ margin:0!important;
+ display:grid!important;
+ place-items:center!important;
+ border-radius:4px!important;
+ border:1px solid rgba(255,255,255,.105)!important;
+ background:rgba(7,10,16,.22)!important;
+ color:rgba(226,233,243,.74)!important;
+ font-family:"Segoe UI",Arial,sans-serif!important;
+ font-size:12px!important;
+ font-weight:500!important;
+ line-height:1!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.055)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
+ backdrop-filter:blur(16px) saturate(170%)!important;
+ transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important;
+}
+.window-actions #minimize{font-size:13px!important;padding-bottom:4px!important}
+.window-actions #maximize{font-size:11px!important}
+.window-actions #close{
+ color:#d77c87!important;
+ border-color:rgba(211,83,103,.24)!important;
+ background:rgba(111,25,42,.13)!important;
+ font-size:14px!important;
+}
+.window-actions #minimize:hover,.window-actions #maximize:hover{
+ color:#fff!important;
+ background:rgba(145,166,193,.19)!important;
+ border-color:rgba(207,222,242,.38)!important;
+ box-shadow:0 0 12px rgba(173,198,231,.12),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.window-actions #close:hover{
+ color:#fff!important;
+ background:rgba(170,43,61,.72)!important;
+ border-color:rgba(255,133,149,.72)!important;
+ box-shadow:0 0 14px rgba(220,65,88,.28),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+.window-actions .win-btn:active{transform:scale(.94)!important}
