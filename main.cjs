@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, session, shell, dialog, safeStorage } = require('electron');
+const { app, BrowserWindow, ipcMain, session, shell, dialog, safeStorage, clipboard } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 
@@ -87,7 +87,7 @@ app.whenReady().then(() => {
   });
 
   ipcMain.handle('import:chrome-bookmarks', async () => {
-    const picked = await dialog.showOpenDialog(mainWindow, { title:'Выбери файл Bookmarks из профиля Chrome', properties:['openFile'], filters:[{name:'Chrome Bookmarks',extensions:['']},{name:'JSON',extensions:['json']}] });
+    const picked = await dialog.showOpenDialog(mainWindow, { title:'Выбери файл Bookmarks из профиля Chrome', properties:['openFile'] });
     if(picked.canceled || !picked.filePaths[0]) return { cancelled:true };
     try {
       const data=JSON.parse(fs.readFileSync(picked.filePaths[0],'utf8'));
@@ -118,7 +118,7 @@ app.whenReady().then(() => {
       return {ok:true, imported:added, total:merged.length};
     } catch(error) { return {ok:false,message:error.message}; }
   });
-  ipcMain.handle('vault:count', () => readVault().length);
+  ipcMain.handle('vault:count', () => readVault().length);\n  ipcMain.handle('vault:list', () => readVault().map((entry,index)=>({index,name:entry.name,url:entry.url,username:entry.username})));\n  ipcMain.handle('vault:copy-password', (_event,index) => { const entry=readVault()[Number(index)]; if(!entry) return {ok:false}; clipboard.writeText(entry.password); return {ok:true}; });
 
   ipcMain.handle('app:version', () => app.getVersion());
   ipcMain.handle('window:minimize', () => { if (mainWindow) mainWindow.minimize(); });
