@@ -1,15 +1,15 @@
-# NEXUS Browser 0.2.2
+# NEXUS Browser 0.3.0
 
 Electron/Chromium browser shell for Windows 10/11 x64.
 
-## 0.2.2
+## 0.3.0
 - Refined UI animations: tab transitions, hover/press feedback, animated home cards and subtle ambient glow.
 - Screenshot-inspired clock/date dock in the bottom-left corner of the start page.
 - Clock options: four visual styles, visibility, date, seconds, 12/24-hour format.
 - Optional manually configured HTTP, HTTPS or SOCKS5 proxy for the browser session. NEXUS does not supply a proxy service; enter only a trusted provider's endpoint.
 - Appearance preferences persist locally.
 
-## Build
+## 0.3.0\n- Mountain sunset wallpaper is now the default start-page background.\n- Added staggered start-page and interaction animations with reduced-motion support.\n- Added Chrome bookmark import from the Chrome Bookmarks JSON file.\n- Added Chrome password CSV import into an OS-encrypted local vault using Electron safeStorage. Imported passwords are not yet automatically filled into website forms.\n\n## Build
 ```powershell
 npm install
 npm run dist:win
