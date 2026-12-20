@@ -33,13 +33,13 @@ public class MainActivity extends Activity {
     }
     TextView button(String text){
         TextView v=new TextView(this);v.setText(text);v.setTextColor(fg);v.setTextSize(17);
-        v.setGravity(Gravity.CENTER);v.setBackground(shape(0x332a3444,0x446b7b91,13));
+        v.setGravity(Gravity.CENTER);v.setBackground(shape(0x44fff0f6,0x88fff0f6,13));
         v.setPadding(dp(10),dp(8),dp(10),dp(8));return v;
     }
     LinearLayout row(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.HORIZONTAL);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
     void click(TextView v,Runnable r){v.setOnClickListener(w->r.run());}
     @Override public void onCreate(Bundle b){
-        super.onCreate(b); getWindow().setStatusBarColor(Color.rgb(8,11,17));getWindow().setNavigationBarColor(Color.rgb(8,11,17));
+        super.onCreate(b); getWindow().setStatusBarColor(Color.rgb(91,48,70));getWindow().setNavigationBarColor(Color.rgb(48,29,46));
         prefs=getSharedPreferences("sakura",MODE_PRIVATE);
         for(String x:prefs.getStringSet("bookmarks",new HashSet<String>()))bookmarks.add(x);
         for(String x:prefs.getStringSet("history",new HashSet<String>()))history.add(x);
@@ -48,10 +48,10 @@ public class MainActivity extends Activity {
     void build(){
         root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(10),dp(8),dp(10),dp(6));
-        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xff111a28,0xff080b12,0xff151321}));
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xfff1c5d6,0xffd88fac,0xff39263b}));
         setContentView(root);
-        top=row(); top.setPadding(dp(5),dp(4),dp(5),dp(4));top.setBackground(shape(0x552a3444,0x55ffffff,18));
-        TextView brand=new TextView(this);brand.setText("✦ SAKURA");brand.setTextColor(fg);brand.setTypeface(null,Typeface.BOLD);brand.setTextSize(15);
+        top=row(); top.setPadding(dp(5),dp(4),dp(5),dp(4));top.setBackground(shape(0x44fff0f6,0x99fff0f6,18));
+        TextView brand=new TextView(this);brand.setText("🌸 SAKURA");brand.setTextColor(fg);brand.setTypeface(null,Typeface.BOLD);brand.setTextSize(15);
         top.addView(brand,new LinearLayout.LayoutParams(0,dp(42),1));
         tabCount=button("1");top.addView(tabCount,new LinearLayout.LayoutParams(dp(42),dp(38)));
         click(tabCount,()->showTabs());
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         TextView menu=button("⋯");LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(dp(40),dp(42));mp.leftMargin=dp(5);bar.addView(menu,mp);click(menu,()->showMenu(menu));
         root.addView(bar);
         webHost=new FrameLayout(this);LinearLayout.LayoutParams wp=new LinearLayout.LayoutParams(-1,0,1);wp.topMargin=dp(4);wp.bottomMargin=dp(7);root.addView(webHost,wp);
-        bottom=row();bottom.setGravity(Gravity.CENTER);bottom.setPadding(dp(8),dp(6),dp(8),dp(6));bottom.setBackground(shape(0x55232d3d,0x44ffffff,20));
+        bottom=row();bottom.setGravity(Gravity.CENTER);bottom.setPadding(dp(8),dp(6),dp(8),dp(6));bottom.setBackground(shape(0x44f9dce8,0x88fff0f6,20));
         String[] labels={"⌂","☆","◷","▣"};String[] actions={"home","bookmark","history","tabs"};
         for(int i=0;i<labels.length;i++){final String action=actions[i];TextView v=button(labels[i]);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(42),1);lp.setMargins(dp(4),0,dp(4),0);bottom.addView(v,lp);click(v,()->{if(action.equals("home"))showHome();else if(action.equals("bookmark"))addBookmark();else if(action.equals("history"))showList("История",history);else showTabs();});}
         root.addView(bottom,new LinearLayout.LayoutParams(-1,dp(54)));
@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
         current().loadUrl(q);
     }
     void showHome(){
-        String page="<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='margin:0;background:radial-gradient(ellipse at 70% 15%,#52647a88,transparent 35%),linear-gradient(145deg,#080b12,#1b2432 55%,#090b12);color:#f2f5fb;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center'><div style='padding:30px;border:1px solid #ffffff33;background:#ffffff12;border-radius:28px;backdrop-filter:blur(24px)'><div style='font-size:48px'>✦</div><h1 style='letter-spacing:8px'>SAKURA</h1><p style='color:#aab8ca'>Your world. Your way.</p><form action='https://duckduckgo.com/'><input name='q' placeholder='Поиск в интернете' style='padding:15px;border-radius:16px;border:1px solid #ffffff44;background:#ffffff20;color:white;width:80%'></form></div></body></html>";
+        String page="<html><meta name='viewport' content='width=device-width, initial-scale=1'><body style='margin:0;overflow:hidden;background:linear-gradient(180deg,#f8dce8 0%,#e9b5cb 43%,#8d5b78 76%,#302234 100%);color:#fff8fb;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;position:relative'><div style='position:absolute;inset:0;background:radial-gradient(ellipse at 75% 16%,#fff9,transparent 35%),linear-gradient(180deg,transparent 62%,#33223899)'></div><svg viewBox='0 0 420 760' preserveAspectRatio='xMidYMid slice' style='position:absolute;inset:0;width:100%;height:100%;opacity:.9'><path d='M320 760Q300 560 340 350Q360 220 310 90M340 400Q245 300 180 230M330 300Q390 220 420 180M320 520Q220 450 130 410' fill='none' stroke='#463044' stroke-width='24' stroke-linecap='round'/><g fill='#f8c3d8'><circle cx='310' cy='100' r='42'/><circle cx='350' cy='135' r='38'/><circle cx='270' cy='160' r='48'/><circle cx='190' cy='230' r='43'/><circle cx='150' cy='190' r='36'/><circle cx='395' cy='180' r='42'/><circle cx='370' cy='250' r='35'/><circle cx='235' cy='330' r='38'/><circle cx='120' cy='410' r='32'/></g><g fill='#fff0f6'><circle cx='290' cy='90' r='13'/><circle cx='350' cy='125' r='12'/><circle cx='270' cy='145' r='14'/><circle cx='185' cy='215' r='12'/><circle cx='400' cy='165' r='12'/></g><g fill='#fff5fa' opacity='.9'><circle cx='55' cy='140' r='4'/><circle cx='100' cy='270' r='5'/><circle cx='45' cy='370' r='3'/><circle cx='210' cy='90' r='4'/><circle cx='380' cy='350' r='4'/></g></svg><div style='position:relative;z-index:2;width:84%;padding:28px 20px;border:1px solid #fff9;background:#ffffff25;border-radius:30px;backdrop-filter:blur(24px);box-shadow:0 20px 70px #48273d55'><div style='font-size:44px;text-shadow:0 6px 25px #8d466a'>🌸</div><h1 style='letter-spacing:9px;font-size:30px;margin:12px 0'>SAKURA</h1><p style='color:#fff0f6;letter-spacing:2px;font-size:11px'>BROWSER · BLOSSOM EDITION</p><form action='https://duckduckgo.com/'><input name='q' placeholder='Поиск или адрес сайта' style='box-sizing:border-box;padding:16px;border-radius:18px;border:1px solid #fff9;background:#ffffff35;color:#542c43;width:100%;outline:none;font-size:15px'></form></div></body></html>";
         current().loadDataWithBaseURL("https://duckduckgo.com",page,"text/html","UTF-8",null);
         address.setText("");
     }
@@ -121,7 +121,7 @@ public class MainActivity extends Activity {
     void showSettings(){
         String[] options={"Liquid Glass — тёмное стекло","Liquid Glass — светлое стекло"};
         new AlertDialog.Builder(this).setTitle("Оформление SAKURA").setItems(options,(d,n)->{
-            lightGlass=n==1;int panel=lightGlass?0x66ffffff:0x552a3444;int stroke=lightGlass?0x99ffffff:0x55ffffff;
+            lightGlass=n==1;int panel=lightGlass?0x77ffffff:0x44fff0f6;int stroke=lightGlass?0xccffffff:0x88fff0f6;
             top.setBackground(shape(panel,stroke,18));bottom.setBackground(shape(panel,stroke,20));
             Toast.makeText(this,lightGlass?"Светлое стекло":"Тёмное стекло",Toast.LENGTH_SHORT).show();
         }).show();
