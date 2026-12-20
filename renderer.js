@@ -1,4 +1,41 @@
 const $ = (id) => document.getElementById(id);
+
+// Small, local Lucide subset: crisp SVGs, offline-ready, no icon font or CDN.
+const lucidePaths = {
+  'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  'refresh-cw':'<path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12"/><path d="M4 12l2.8 5a7 7 0 0 0 11.6-2"/>',
+  'bookmark':'<path d="m6 4 12 0v17l-6-4-6 4z"/>',
+  'key-round':'<circle cx="8" cy="15" r="5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L21 8"/>',
+  'panel-left':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
+  'sliders-horizontal':'<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/>',
+  'house':'<path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/>',
+  'send':'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  'message-circle':'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+  'play':'<path d="m6 3 14 9-14 9z"/>',
+  'radio':'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19 5a10 10 0 0 1 0 14"/><path d="M5 19A10 10 0 0 1 5 5"/>',
+  'settings':'<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/>',
+  'lock-keyhole':'<rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><circle cx="12" cy="15" r="1"/>',
+  'search':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  'plus':'<path d="M12 5v14"/><path d="M5 12h14"/>',
+  'globe':'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+  'clock':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  'x':'<path d="m18 6-12 12"/><path d="m6 6 12 12"/>'
+};
+function lucide(name,size=18){
+  const paths=lucidePaths[name];
+  return paths ? `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>` : '';
+}
+function applyLucideIcons(){
+  const set=(el,name,size=18)=>{if(el)el.innerHTML=lucide(name,size);};
+  [['back','arrow-left'],['forward','arrow-right'],['reload','refresh-cw'],['bookmark','bookmark'],['fillPassword','key-round'],['toggleSidebar','panel-left'],['customizeBtn','sliders-horizontal'],['newTab','plus']].forEach(([id,name])=>set($(id),name,17));
+  set(document.querySelector('.secure'),'lock-keyhole',15);
+  set(document.querySelector('#homeSearch > span'),'search',19);
+  const sideIcons={'home':'house','https://web.telegram.org/':'send','https://discord.com/app':'message-circle','https://www.youtube.com/':'play','https://www.twitch.tv/':'radio'};
+  document.querySelectorAll('.side-item[data-url]').forEach(el=>set(el.querySelector('span'),sideIcons[el.dataset.url]||'globe',18));
+  set($('bookmarksBtn')?.querySelector('span'),'bookmark',17);
+  set($('settingsBtn')?.querySelector('span'),'settings',17);
+}
 let tabs = [];
 let activeId = null;
 let nextId = 1;
@@ -75,7 +112,7 @@ function renderTabs(){
   tabsEl.innerHTML='';
   tabs.forEach(t=>{
     const b=document.createElement('button');b.className='tab'+(t.id===activeId?' active':'');
-    const dot=document.createElement('span');dot.textContent='✿';dot.style.color=t.id===activeId?'#ff9b83':'#73788d';
+    const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=lucide('globe',15);dot.style.color=t.id===activeId?'#ffb08d':'#85899e';
     const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'NEXUS Home':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
     b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
@@ -242,6 +279,8 @@ async function initializeNexus() {
 
   createTab();
 }
+
+applyLucideIcons();
 
 initializeNexus().catch(error => {
   console.error('NEXUS initialization failed:', error);
