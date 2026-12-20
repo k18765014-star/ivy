@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain, session, shell, dialog, safeStorage, clipboard } = require('electron');
+const initSqlJs = require('sql.js');
 const path = require('node:path');
 const fs = require('node:fs');
 
@@ -6,6 +7,9 @@ const APP_ID = 'app.nexus.browser';
 app.setAppUserModelId(APP_ID);
 let mainWindow;
 const passwordVaultFile = () => path.join(app.getPath('userData'), 'password-vault.enc');
+const importedHistoryFile = () => path.join(app.getPath('userData'), 'imported-chrome-history.json');
+function readImportedHistory(){ try{return JSON.parse(fs.readFileSync(importedHistoryFile(),'utf8'));}catch{return [];} }
+function writeImportedHistory(items){ fs.writeFileSync(importedHistoryFile(),JSON.stringify(items),{mode:0o600}); }
 
 function parseCsv(text) {
   const rows=[]; let row=[], cell='', quoted=false;
@@ -119,6 +123,38 @@ app.whenReady().then(() => {
     } catch(error) { return {ok:false,message:error.message}; }
   });
   ipcMain.handle('vault:count', () => readVault().length);\n  ipcMain.handle('vault:list', () => readVault().map((entry,index)=>({index,name:entry.name,url:entry.url,username:entry.username})));\n  ipcMain.handle('vault:copy-password', (_event,index) => { const entry=readVault()[Number(index)]; if(!entry) return {ok:false}; clipboard.writeText(entry.password); return {ok:true}; });
+
+
+  ipcMain.handle('import:chrome-history', async () => {
+    const picked = await dialog.showOpenDialog(mainWindow, { title:'Выбери копию файла History из профиля Chrome (закрой Chrome перед копированием)', properties:['openFile'] });
+    if(picked.canceled || !picked.filePaths[0]) return {cancelled:true};
+    try {
+      const SQL = await initSqlJs({locateFile:file=>path.join(path.dirname(require.resolve('sql.js')),file)});
+      const db = new SQL.Database(new Uint8Array(fs.readFileSync(picked.filePaths[0])));
+      const result = db.exec("SELECT url, title, last_visit_time, visit_count FROM urls WHERE url LIKE 'http://%' OR url LIKE 'https://%' ORDER BY last_visit_time DESC LIMIT 20000");
+      db.close();
+      const rows=result[0]?.values||[];
+      const items=rows.map(row=>({url:String(row[0]||''),title:String(row[1]||row[0]||''),lastVisit:Math.max(0,Math.floor((Number(row[2]||0)/1000000)-11644473600)),visitCount:Number(row[3]||0)}));
+      const merged=new Map(readImportedHistory().map(x=>[x.url,x]));
+      for(const item of items){const old=merged.get(item.url);merged.set(item.url,old?{...old,...item,visitCount:Math.max(old.visitCount||0,item.visitCount||0)}:item);}
+      const all=[...merged.values()].sort((a,b)=>b.lastVisit-a.lastVisit);
+      writeImportedHistory(all);
+      return {ok:true,imported:items.length,total:all.length};
+    } catch(error) { return {ok:false,message:'Не удалось прочитать историю Chrome. Закрой Chrome и выбери копию файла History. '+(error?.message||'')}; }
+  });
+  ipcMain.handle('history:list', () => readImportedHistory().slice(0,300).map(({url,title,lastVisit,visitCount})=>({url,title,lastVisit,visitCount})));
+  ipcMain.handle('vault:matching', (_event, origin) => {
+    let host; try{host=new URL(String(origin)).hostname.toLowerCase();}catch{return [];}
+    return readVault().map((entry,index)=>{let savedHost;try{savedHost=new URL(entry.url).hostname.toLowerCase();}catch{return null;}
+      return (host===savedHost || host.endsWith('.'+savedHost)) ? {index,name:entry.name,username:entry.username,url:entry.url} : null;
+    }).filter(Boolean);
+  });
+  ipcMain.handle('vault:get-credential', (_event,index,origin) => {
+    let requested;try{requested=new URL(String(origin)).origin;}catch{return {ok:false};}
+    const entry=readVault()[Number(index)];if(!entry)return {ok:false};
+    try{if(new URL(entry.url).origin!==requested)return {ok:false};}catch{return {ok:false};}
+    return {ok:true,username:entry.username,password:entry.password};
+  });
 
   ipcMain.handle('app:version', () => app.getVersion());
   ipcMain.handle('window:minimize', () => { if (mainWindow) mainWindow.minimize(); });
