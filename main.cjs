@@ -210,7 +210,18 @@ app.whenReady().then(() => {
   autoUpdater.on('download-progress', progress => mainWindow?.webContents.send('updates:status', {state:'downloading',percent:Math.round(progress.percent)}));
   autoUpdater.on('update-downloaded', info => mainWindow?.webContents.send('updates:status', {state:'downloaded',version:info.version}));
   autoUpdater.on('error', error => mainWindow?.webContents.send('updates:status', {state:'error',message:error?.message||'Ошибка обновления'}));
-  ipcMain.handle('updates:check', async () => { try { const result=await autoUpdater.checkForUpdates(); return {ok:true,version:result?.updateInfo?.version||app.getVersion()}; } catch(error) { return {ok:false,message:error?.message||'Не удалось проверить обновления'}; } });
+  ipcMain.handle('updates:check', async () => {
+    try {
+      const result=await autoUpdater.checkForUpdates();
+      return {ok:true,version:result?.updateInfo?.version||app.getVersion()};
+    } catch(error) {
+      const detail=String(error?.message||'');
+      const message=/releases\\.atom|status code 404|Not Found/i.test(detail)
+        ? 'Сервер обновлений недоступен. Репозиторий NEXUS закрытый, поэтому GitHub не отдаёт канал релизов приложению. Установленная версия продолжит работать; для автообновлений нужен публичный канал релизов.'
+        : (detail||'Не удалось проверить обновления.');
+      return {ok:false,message};
+    }
+  });
   ipcMain.handle('updates:download', async () => { try { await autoUpdater.downloadUpdate(); return {ok:true}; } catch(error) { return {ok:false,message:error?.message||'Не удалось скачать обновление'}; } });
   ipcMain.handle('updates:install', () => { autoUpdater.quitAndInstall(); return {ok:true}; });
   ipcMain.handle('app:version', () => app.getVersion());
