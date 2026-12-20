@@ -54,7 +54,7 @@ function applyAppearance(){
   document.documentElement.dataset.mode=appearance.mode;
   document.documentElement.style.setProperty('--ui-scale',appearance.scale/100);
   document.documentElement.style.setProperty('--home-opacity',appearance.opacity/100);
-  document.documentElement.style.setProperty('--custom-wallpaper', appearance.customWallpaper ? `url("${appearance.customWallpaper.replace(/["\\]/g,'')}")` : 'none');
+  document.documentElement.style.setProperty('--custom-wallpaper', appearance.customWallpaper ? `url(${JSON.stringify(appearance.customWallpaper)})` : 'none');
   document.body.classList.toggle('no-animations',!appearance.animations);
   document.body.classList.toggle('compact-cards',appearance.compact);
   $('clock').classList.toggle('hidden',!appearance.showClock);
