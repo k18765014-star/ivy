@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, session, shell, dialog, safeStorage, clipboard } = require('electron');
 const initSqlJs = require('sql.js');
+const { autoUpdater } = require('electron-updater');
 const path = require('node:path');
 const fs = require('node:fs');
 
@@ -158,6 +159,17 @@ app.whenReady().then(() => {
     return {ok:true,username:entry.username,password:entry.password};
   });
 
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('checking-for-update', () => mainWindow?.webContents.send('updates:status', {state:'checking'}));
+  autoUpdater.on('update-available', info => mainWindow?.webContents.send('updates:status', {state:'available',version:info.version}));
+  autoUpdater.on('update-not-available', info => mainWindow?.webContents.send('updates:status', {state:'latest',version:info.version}));
+  autoUpdater.on('download-progress', progress => mainWindow?.webContents.send('updates:status', {state:'downloading',percent:Math.round(progress.percent)}));
+  autoUpdater.on('update-downloaded', info => mainWindow?.webContents.send('updates:status', {state:'downloaded',version:info.version}));
+  autoUpdater.on('error', error => mainWindow?.webContents.send('updates:status', {state:'error',message:error?.message||'Ошибка обновления'}));
+  ipcMain.handle('updates:check', async () => { try { const result=await autoUpdater.checkForUpdates(); return {ok:true,version:result?.updateInfo?.version||app.getVersion()}; } catch(error) { return {ok:false,message:error?.message||'Не удалось проверить обновления'}; } });
+  ipcMain.handle('updates:download', async () => { try { await autoUpdater.downloadUpdate(); return {ok:true}; } catch(error) { return {ok:false,message:error?.message||'Не удалось скачать обновление'}; } });
+  ipcMain.handle('updates:install', () => { autoUpdater.quitAndInstall(); return {ok:true}; });
   ipcMain.handle('app:version', () => app.getVersion());
   ipcMain.handle('window:minimize', () => { if (mainWindow) mainWindow.minimize(); });
   ipcMain.handle('window:toggle-maximize', () => {
