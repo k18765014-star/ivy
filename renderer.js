@@ -171,6 +171,19 @@ async function refreshPasswordVault(){
     card.append(title,url,user,copy);list.append(card);
   });
 }
+$('importAllChrome').onclick=async()=>{
+  const status=$('profileImportStatus');
+  status.textContent='Ищем профили Chrome и переносим закладки с историей…';
+  const result=await window.nexus?.importChromeProfile();
+  if(!result?.ok){status.textContent=result?.message||'Не удалось перенести профиль Chrome.';return;}
+  const existing=JSON.parse(localStorage.getItem('nexus-bookmarks')||'[]');
+  const map=new Map(existing.map(x=>[x.url,x]));
+  (result.bookmarks||[]).forEach(item=>map.set(item.url,item));
+  localStorage.setItem('nexus-bookmarks',JSON.stringify([...map.values()]));
+  status.textContent=`Профилей обработано: ${result.profiles}. Закладок добавлено: ${result.bookmarkCount}. Записей истории: ${result.historyCount}.${result.historyErrors?' Не удалось прочитать историю некоторых профилей: '+result.historyErrors+'.':''}`;
+  refreshImportedHistory();
+  $('importStatus').textContent='Теперь можно перенести пароли из CSV Chrome.';
+};
 $('importBookmarks').onclick=async()=>{
   $('importStatus').textContent='Выбери файл Bookmarks из папки профиля Chrome…';
   const result=await window.nexus?.importChromeBookmarks();
