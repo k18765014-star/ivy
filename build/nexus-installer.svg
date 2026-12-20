@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="942" viewBox="0 0 492 942">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101b3c"/><stop offset=".48" stop-color="#5a3d68"/><stop offset=".78" stop-color="#ef895f"/><stop offset="1" stop-color="#f6bd79"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff4c4"/><stop offset="1" stop-color="#ffb16e" stop-opacity="0"/></radialGradient><linearGradient id="mount" x2="0" y2="1"><stop stop-color="#37476c"/><stop offset="1" stop-color="#111b32"/></linearGradient></defs>
+<rect width="492" height="942" fill="url(#sky)"/>
+<circle cx="248" cy="480" r="155" fill="url(#sun)"/><circle cx="248" cy="480" r="55" fill="#ffd39a" opacity=".92"/>
+<g fill="#fff" opacity=".72"><circle cx="55" cy="90" r="2"/><circle cx="390" cy="120" r="2"/><circle cx="320" cy="220" r="1.8"/><circle cx="112" cy="280" r="1.5"/><circle cx="430" cy="350" r="1.5"/><circle cx="180" cy="160" r="1.4"/></g>
+<path d="M0 620 110 470 190 565 286 390 390 550 492 430V942H0Z" fill="#283653" opacity=".86"/>
+<path d="m0 700 130-170 86 110 112-190 164 210v282H0Z" fill="url(#mount)"/>
+<path d="m286 450 42 79-31-18-20 18-21-26Z" fill="#e4c6bc" opacity=".72"/>
+<path d="M0 760q110-90 220-12t272-15v209H0Z" fill="#10192e"/>
+<text x="246" y="130" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="10">NEXUS</text>
+<text x="246" y="174" text-anchor="middle" fill="#f6d8ca" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">BROWSER</text>
+<path d="M190 830h112" stroke="#f3b77f" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<text x="246" y="880" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">YOUR WORLD. YOUR WAY.</text>
+</svg>
