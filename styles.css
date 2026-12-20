@@ -570,3 +570,44 @@ button:focus-visible{outline:2px solid color-mix(in srgb,var(--accent,#8da9d6) 7
  box-shadow:0 0 14px rgba(220,65,88,.28),inset 0 1px 0 rgba(255,255,255,.16)!important;
 }
 .window-actions .win-btn:active{transform:scale(.94)!important}
+
+/* SAKURA — complete cherry blossom visual identity */
+:root{--bg:#170f19;--panel:rgba(48,27,43,.34);--panel2:rgba(66,37,57,.38);--line:rgba(255,224,237,.22);--text:#fff5fa;--muted:#d0aebf;--purple:#e58ab4;--cyan:#f7bfd4;--pink:#ff8fbd;--accent:#f29bc2;--accent2:#f8c6d9}
+body{background:#160e19;color:#fff5fa}
+.app-shell{background:radial-gradient(ellipse at 68% 0%,#e9a6c72e,transparent 43%),linear-gradient(145deg,#160e19,#281526 52%,#130e19)}
+.topbar,.toolbar,.sidebar{background:rgba(35,19,33,.25)!important;border-color:#ffe4ef25!important;backdrop-filter:blur(32px) saturate(175%)}
+.brand-mark{background:linear-gradient(145deg,#fff1f7,#e98bb5 48%,#8d496d);color:#54283f;box-shadow:0 0 24px #f49bc65c}
+.brand>span{letter-spacing:4px}
+.tab.active,.side-item.active{background:linear-gradient(130deg,#f6b6d02c,#fff1f70b)!important;border-color:#ffd8e866!important;box-shadow:inset 0 -2px #f2a4c6,0 0 18px #ee9fc522!important}
+.icon-btn:hover,.win-btn:hover{background:#f4b4d22b!important;color:#fff!important}
+.win-btn.close:hover{background:#d64c7b!important}
+.address-wrap,.search-form,.quick-card,.hero,.customize-panel,.settings-panel,.setting-row{background:rgba(255,230,241,.075)!important;border-color:#ffe6f055!important;backdrop-filter:blur(34px) saturate(180%)}
+.address-wrap:focus-within{border-color:#f5a8c9!important;box-shadow:0 0 0 3px #f4a8c922!important}
+.go-btn,.search-form button{background:linear-gradient(135deg,#ffdce9,#e88bb4)!important;color:#562c42!important}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#f8d7e41a,#fff8fb08)!important}
+.hero h1 span{color:#ffb6d1!important;text-shadow:0 0 32px #ef9fc744}
+.hero-glow{background:radial-gradient(circle,#f6a8c955,transparent 70%)!important}
+.home{position:relative;isolation:isolate;background:transparent!important}
+.home:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse at 78% 12%,#ffe8f0 0%,#f3bfd0 16%,transparent 42%),
+linear-gradient(180deg,#eebed0 0%,#d98eae 44%,#62405b 76%,#241927 100%)}
+.home:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.94;background:
+radial-gradient(ellipse at 80% 34%,#fff5 0 1px,transparent 2px),
+radial-gradient(ellipse at 68% 40%,#fff7 0 2px,transparent 3px),
+radial-gradient(ellipse at 94% 53%,#fff8 0 2px,transparent 3px),
+linear-gradient(180deg,transparent 55%,#26172788 100%)}
+.home .home-top,.home .hero,.home .section-head,.home .quick-grid,.home .footer-note{position:relative;z-index:2}
+.quick-card{border-radius:20px!important;box-shadow:0 12px 36px #160c1830,inset 0 1px #fff5!important}
+.quick-card:hover{transform:translateY(-4px);border-color:#ffd8e8aa!important;box-shadow:0 18px 42px #1a0d1b55,inset 0 1px #fff8!important}
+.clock-glyph{filter:drop-shadow(0 8px 18px #7e345b77)}
+.clock-glyph .glyph-core{background:linear-gradient(145deg,#fff8fb,#f5b5d0 55%,#b96791)!important;color:#6b3450!important}
+.window-actions .win-btn{border:1px solid #ffe4ef38!important;background:#f9dbe812!important;backdrop-filter:blur(18px)}
+.window-actions #close{color:#ffb1c9!important}
+.wallpaper-preview.sakura-scene,.theme-preview.sakura-preview{background:
+radial-gradient(ellipse at 70% 22%,#fff8 0 8%,transparent 32%),
+linear-gradient(180deg,#f5cddd 0%,#dc9bb8 48%,#54405b 100%)}
+.wallpaper-preview.sakura-scene:after,.theme-preview.sakura-preview:after{content:"";display:block;width:75%;height:100%;margin-left:25%;background:
+radial-gradient(ellipse at 65% 20%,#f9d4e5 0 13%,transparent 14%),
+radial-gradient(ellipse at 35% 31%,#f4c1d7 0 18%,transparent 19%),
+radial-gradient(ellipse at 78% 40%,#eaa4c4 0 20%,transparent 21%),
+linear-gradient(105deg,transparent 42%,#443044 43% 49%,transparent 50%)}
