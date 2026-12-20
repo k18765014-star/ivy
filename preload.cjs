@@ -8,5 +8,5 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   setProxy: (url) => ipcRenderer.invoke('network:set-proxy', url),
   importChromeBookmarks: () => ipcRenderer.invoke('import:chrome-bookmarks'),
   importChromePasswords: () => ipcRenderer.invoke('import:chrome-passwords'),
-  passwordCount: () => ipcRenderer.invoke('vault:count')
+  passwordCount: () => ipcRenderer.invoke('vault:count'),\n  passwordList: () => ipcRenderer.invoke('vault:list'),\n  copyPassword: (index) => ipcRenderer.invoke('vault:copy-password', index)
 }));
