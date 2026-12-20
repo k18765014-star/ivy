@@ -5,5 +5,8 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   toggleMaximize: () => ipcRenderer.invoke('window:toggle-maximize'),
   close: () => ipcRenderer.invoke('window:close'),
   openExternal: (url) => ipcRenderer.invoke('app:open-external', url),
-  setProxy: (url) => ipcRenderer.invoke('network:set-proxy', url)
+  setProxy: (url) => ipcRenderer.invoke('network:set-proxy', url),
+  importChromeBookmarks: () => ipcRenderer.invoke('import:chrome-bookmarks'),
+  importChromePasswords: () => ipcRenderer.invoke('import:chrome-passwords'),
+  passwordCount: () => ipcRenderer.invoke('vault:count')
 }));
