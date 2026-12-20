@@ -9,7 +9,7 @@ Electron/Chromium browser shell for Windows 10/11 x64.
 - Optional manually configured HTTP, HTTPS or SOCKS5 proxy for the browser session. NEXUS does not supply a proxy service; enter only a trusted provider's endpoint.
 - Appearance preferences persist locally.
 
-## 0.3.0\n- Mountain sunset wallpaper is now the default start-page background.\n- Added staggered start-page and interaction animations with reduced-motion support.\n- Added Chrome bookmark import from the Chrome Bookmarks JSON file.\n- Added Chrome password CSV import into an OS-encrypted local vault using Electron safeStorage. Imported passwords are not yet automatically filled into website forms.\n\n## Build
+## 0.3.0\n- Mountain sunset wallpaper is now the default start-page background.\n- Added staggered start-page and interaction animations with reduced-motion support.\n- Added Chrome bookmark import from the Chrome Bookmarks JSON file.\n- Added Chrome password CSV import into an OS-encrypted local vault using Electron safeStorage, with a local list of saved logins and a copy-password action. Automatic form filling is not implemented yet.\n\n## Build
 ```powershell
 npm install
 npm run dist:win
