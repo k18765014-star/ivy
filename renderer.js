@@ -121,7 +121,41 @@ $('applyProxy').onclick=async()=>{
   if(result?.ok){localStorage.setItem(proxyKey,value);$('proxyStatus').textContent=result.message;tabs.forEach(t=>{if(t.view)t.view.reload();});}
   else $('proxyStatus').textContent=result?.message||'Прокси недоступен в этой сборке.';
 };
-async function refreshPasswordVault(){\n  const list=$('passwordList'); if(!list)return; list.replaceChildren();\n  const entries=await window.nexus?.passwordList().catch(()=>[] )||[];\n  if(!entries.length){list.textContent='Сохранённых паролей пока нет.';return;}\n  entries.forEach(entry=>{\n    const card=document.createElement('div');card.className='vault-entry';\n    const title=document.createElement('b');title.textContent=entry.name||entry.url;\n    const url=document.createElement('small');url.textContent=entry.url;\n    const user=document.createElement('span');user.textContent=entry.username||'Без имени пользователя';\n    const copy=document.createElement('button');copy.textContent='Копировать пароль';copy.onclick=async()=>{const result=await window.nexus?.copyPassword(entry.index);copy.textContent=result?.ok?'Скопировано':'Ошибка';setTimeout(()=>copy.textContent='Копировать пароль',1300);};\n    card.append(title,url,user,copy);list.append(card);\n  });\n}\n$('importBookmarks').onclick=async()=>{\n  $('importStatus').textContent='Выбери файл Bookmarks из папки профиля Chrome…';\n  const result=await window.nexus?.importChromeBookmarks();\n  if(result?.cancelled)return;\n  if(!result?.ok){$('importStatus').textContent=result?.message||'Не удалось импортировать закладки.';return;}\n  const existing=JSON.parse(localStorage.getItem('nexus-bookmarks')||'[]');\n  const map=new Map(existing.map(x=>[x.url,x]));\n  result.entries.forEach(x=>map.set(x.url,x));\n  localStorage.setItem('nexus-bookmarks',JSON.stringify([...map.values()]));\n  $('importStatus').textContent=`Импортировано закладок: ${result.count}. Всего: ${map.size}.`;\n};\n$('importPasswords').onclick=async()=>{\n  $('importStatus').textContent='Выбери CSV, экспортированный из Chrome…';\n  const result=await window.nexus?.importChromePasswords();\n  if(result?.cancelled)return;\n  if(!result?.ok){$('importStatus').textContent=result?.message||'Не удалось импортировать пароли.';return;}\n  $('importStatus').textContent=`Импортировано записей: ${result.imported}. В защищённом хранилище: ${result.total}.`;\n  refreshPasswordVault();\n};\nwindow.nexus?.passwordCount().then(n=>{$('importStatus').textContent=`Паролей в защищённом хранилище: ${n}.`;}).catch(()=>{});\nrefreshPasswordVault();\n$('disableProxy').onclick=async()=>{
+async function refreshPasswordVault(){
+  const list=$('passwordList'); if(!list)return; list.replaceChildren();
+  const entries=await window.nexus?.passwordList().catch(()=>[] )||[];
+  if(!entries.length){list.textContent='Сохранённых паролей пока нет.';return;}
+  entries.forEach(entry=>{
+    const card=document.createElement('div');card.className='vault-entry';
+    const title=document.createElement('b');title.textContent=entry.name||entry.url;
+    const url=document.createElement('small');url.textContent=entry.url;
+    const user=document.createElement('span');user.textContent=entry.username||'Без имени пользователя';
+    const copy=document.createElement('button');copy.textContent='Копировать пароль';copy.onclick=async()=>{const result=await window.nexus?.copyPassword(entry.index);copy.textContent=result?.ok?'Скопировано':'Ошибка';setTimeout(()=>copy.textContent='Копировать пароль',1300);};
+    card.append(title,url,user,copy);list.append(card);
+  });
+}
+$('importBookmarks').onclick=async()=>{
+  $('importStatus').textContent='Выбери файл Bookmarks из папки профиля Chrome…';
+  const result=await window.nexus?.importChromeBookmarks();
+  if(result?.cancelled)return;
+  if(!result?.ok){$('importStatus').textContent=result?.message||'Не удалось импортировать закладки.';return;}
+  const existing=JSON.parse(localStorage.getItem('nexus-bookmarks')||'[]');
+  const map=new Map(existing.map(x=>[x.url,x]));
+  result.entries.forEach(x=>map.set(x.url,x));
+  localStorage.setItem('nexus-bookmarks',JSON.stringify([...map.values()]));
+  $('importStatus').textContent=`Импортировано закладок: ${result.count}. Всего: ${map.size}.`;
+};
+$('importPasswords').onclick=async()=>{
+  $('importStatus').textContent='Выбери CSV, экспортированный из Chrome…';
+  const result=await window.nexus?.importChromePasswords();
+  if(result?.cancelled)return;
+  if(!result?.ok){$('importStatus').textContent=result?.message||'Не удалось импортировать пароли.';return;}
+  $('importStatus').textContent=`Импортировано записей: ${result.imported}. В защищённом хранилище: ${result.total}.`;
+  refreshPasswordVault();
+};
+window.nexus?.passwordCount().then(n=>{$('importStatus').textContent=`Паролей в защищённом хранилище: ${n}.`;}).catch(()=>{});
+refreshPasswordVault();
+$('disableProxy').onclick=async()=>{
   $('proxyStatus').textContent='Отключаем прокси…';
   const result=await window.nexus?.setProxy('');
   if(result?.ok){localStorage.removeItem(proxyKey);$('proxyAddress').value='';$('proxyStatus').textContent=result.message;tabs.forEach(t=>{if(t.view)t.view.reload();});}
