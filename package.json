@@ -2,7 +2,7 @@
   "name": "nexus-browser",
   "version": "0.1.0",
   "description": "NEXUS Browser - an original neon-styled desktop browser shell",
-  "main": "src/main.cjs",
+  "main": "main.cjs",
   "author": "NEXUS Browser",
   "license": "MIT",
   "scripts": {
