@@ -152,6 +152,27 @@ document.querySelectorAll('.wallpaper-choice').forEach(x=>x.onclick=()=>{updateA
 document.querySelectorAll('.clock-choice').forEach(x=>x.onclick=()=>updateAppearance('clock',x.dataset.clock));
 document.querySelectorAll('.mode-choice').forEach(x=>x.onclick=()=>updateAppearance('mode',x.dataset.mode));
 $('applyWallpaper').onclick=()=>{const url=$('customWallpaper').value.trim();if(/^https:\/\/.+/i.test(url)){updateAppearance('customWallpaper',url);updateAppearance('wallpaper','custom')}else alert('Укажи полный HTTPS-адрес изображения.')};
+$('wallpaperFile')?.addEventListener('change',event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Выбери файл изображения.');return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const image=new Image();
+    image.onload=()=>{
+      const scale=Math.min(1,1920/image.width,1080/image.height);
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+      const data=canvas.toDataURL('image/webp',.82);
+      try{updateAppearance('customWallpaper',data);updateAppearance('wallpaper','custom');$('customWallpaper').value='Локальные обои загружены';}
+      catch(error){alert('Не удалось сохранить обои. Попробуй изображение меньшего размера.');}
+    };
+    image.onerror=()=>alert('Не удалось открыть это изображение.');
+    image.src=reader.result;
+  };
+  reader.onerror=()=>alert('Не удалось прочитать файл изображения.');
+  reader.readAsDataURL(file);
+});
 [['showClock','showClock'],['showDate','showDate'],['showSeconds','showSeconds'],['hour24','hour24'],['animations','animations'],['compactCards','compact']].forEach(([id,key])=>$(id).onchange=e=>updateAppearance(key,e.target.checked));
 $('uiScale').oninput=e=>{appearance.scale=Number(e.target.value);$('scaleValue').textContent=appearance.scale+'%';document.documentElement.style.setProperty('--ui-scale',appearance.scale/100);saveAppearance()};
 $('bgOpacity').oninput=e=>{appearance.opacity=Number(e.target.value);$('opacityValue').textContent=appearance.opacity+'%';document.documentElement.style.setProperty('--home-opacity',appearance.opacity/100);saveAppearance()};
