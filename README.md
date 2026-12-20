@@ -1,59 +1,23 @@
-# NEXUS Browser 0.1.0
+# NEXUS Browser 0.2.1
 
-Оригинальная браузерная оболочка на Electron/Chromium с неоновой тёмной темой.
+Electron/Chromium browser shell for Windows 10/11 x64.
 
-## Возможности прототипа
+## 0.2.1
+- Refined UI animations: tab transitions, hover/press feedback, animated home cards and subtle ambient glow.
+- Screenshot-inspired clock/date dock in the bottom-left corner of the start page.
+- Clock options: four visual styles, visibility, date, seconds, 12/24-hour format.
+- Optional manually configured HTTP, HTTPS or SOCKS5 proxy for the browser session. NEXUS does not supply a proxy service; enter only a trusted provider's endpoint.
+- Appearance preferences persist locally.
 
-- Chromium webview, адресная строка, переходы назад/вперёд/обновление.
-- Вкладки: создание, переключение, закрытие.
-- Стартовая страница, поиск Google, быстрые ссылки.
-- Боковые быстрые ссылки на Telegram, Discord, YouTube и Twitch.
-- Локальные закладки через localStorage.
-- Экран настроек и часы.
-- Кастомная рамка окна: свернуть, развернуть, закрыть.
-- Конфигурация сборки NSIS installer и portable EXE.
-
-## Сборка на Windows 10/11 x64
-
-Требуется Node.js 20+ и доступ к npm registry при первой сборке.
-
+## Build
 ```powershell
 npm install
 npm run dist:win
 ```
+Windows artifacts are created in `release/`.
 
-Файлы появятся в `release/`:
+## GitHub Actions
+Push the project files to the repository and run the `NEXUS Windows Build` workflow. Download `NEXUS-Browser-0.2.0-Windows` from the workflow run's Artifacts section.
 
-- `NEXUS-Browser-0.1.0-x64.exe` — установщик NSIS.
-- `NEXUS-Browser-0.1.0-portable.exe` — portable-версия.
-
-Для запуска из исходников:
-
-```powershell
-npm install
-npm start
-```
-
-## Как получить готовые EXE через GitHub Actions
-
-1. Создай пустой репозиторий на GitHub.
-2. Распакуй архив проекта и загрузи все файлы в репозиторий (включая скрытую папку `.github`).
-3. Открой вкладку **Actions** и разреши запуск workflows, если GitHub попросит.
-4. Выбери **Build Windows installers** → **Run workflow**.
-5. После завершения открой запуск workflow и скачай артефакт `NEXUS-Browser-Windows-...`. Внутри будут установщик и portable EXE.
-
-Чтобы создать GitHub Release автоматически, создай и отправь тег вида `v0.1.0`.
-
-## Ограничения версии 0.1.0
-
-Это ранняя рабочая оболочка, а не готовая замена Chrome/Opera GX. Пока отсутствуют полноценная синхронизация, менеджер паролей, полноценный AdBlock, совместимость с Chrome Web Store, VPN, торренты, аппаратные лимиты RAM/CPU и подписанные автообновления. Наличие пункта в интерфейсе само по себе не означает, что функция реализована.
-
-## Перед публичным релизом
-
-- Реализовать строгую allowlist навигации и проверку URL/схем.
-- Пересмотреть `webview`-архитектуру и разделение storage partition для интеграций.
-- Ужесточить обработку permissions и открытие внешних окон.
-- Добавить полноценную CSP и тесты безопасности.
-- Добавить проверку загрузок и защиту от опасных файлов.
-- Обновлять Electron/Chromium оперативно.
-- Подписывать installer и обновления сертификатом издателя.
+## Notes
+The proxy setting only configures a proxy endpoint supplied by the user. It does not guarantee access to every blocked service; availability depends on the proxy provider, network policy, and target service. VPN, tracker blocking, password manager, sync, and Chrome Web Store support are not implemented yet.

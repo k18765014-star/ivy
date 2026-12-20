@@ -1,7 +1,7 @@
 {
   "name": "nexus-browser",
-  "version": "0.1.0",
-  "description": "NEXUS Browser - an original neon-styled desktop browser shell",
+  "version": "0.2.1",
+  "description": "NEXUS Browser 0.2.1 - animated customizable browser with optional user-configured proxy",
   "main": "main.cjs",
   "author": "NEXUS Browser",
   "license": "MIT",
@@ -18,16 +18,25 @@
     "appId": "app.nexus.browser",
     "productName": "NEXUS Browser",
     "asar": true,
-    "directories": { "output": "release", "buildResources": "build" },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
     "files": [
-  "main.cjs",
-  "preload.cjs",
-  "renderer.js",
-  "index.html",
-  "styles.css",
-  "package.json"
-],
-    "win": { "target": ["nsis", "portable"], "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}" },
+      "main.cjs",
+      "preload.cjs",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -35,6 +44,8 @@
       "createStartMenuShortcut": true,
       "perMachine": false
     },
-    "portable": { "artifactName": "NEXUS-Browser-${version}-portable.${ext}" }
+    "portable": {
+      "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
+    }
   }
 }

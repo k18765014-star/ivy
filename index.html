@@ -27,6 +27,7 @@
       </form>
       <button class="icon-btn" id="bookmark" title="Добавить закладку">☆</button>
       <button class="icon-btn" id="toggleSidebar" title="Боковая панель">▤</button>
+      <button class="icon-btn customize-trigger" id="customizeBtn" title="Оформление" aria-label="Открыть оформление">✦</button>
     </div>
     <div class="workspace">
       <aside class="sidebar" id="sidebar">
@@ -42,21 +43,82 @@
       </aside>
       <main class="content" id="content">
         <section class="home" id="home">
-          <div class="home-top"><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО В СЕТИ</div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
-          <div class="hero"><div class="hero-glow"></div><div class="hero-kicker">WELCOME TO YOUR SPACE</div><h1>Выйди за<br/><span>рамки обычного.</span></h1><p>Один браузер. Твои правила. Твой ритм.</p>
-            <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Найти что угодно в интернете..."/><button type="submit">Искать <b>↗</b></button></form>
+          <div class="home-top">
+            <div class="eyebrow">ТВОЁ ПРОСТРАНСТВО В СЕТИ</div>
+            <div class="clock-dock" id="clockDock"><span class="clock-glyph">◷</span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
+          </div>
+          <div class="hero"><div class="hero-glow"></div><div class="hero-kicker">WELCOME TO YOUR SPACE</div><h1>Добро пожаловать<br/><span>в NEXUS.</span></h1><p>Один браузер. Твои правила. Твой ритм.</p>
+            <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Поиск в интернете или адрес сайта..."/><button type="submit">Искать <b>↗</b></button></form>
           </div>
           <div class="section-head"><div><span class="eyebrow">БЫСТРЫЙ ДОСТУП</span><h2>Твои места</h2></div><span class="muted">Избранное пространство</span></div>
           <div class="quick-grid">
             <button class="quick-card" data-url="https://www.youtube.com/"><span class="quick-icon red">▶</span><b>YouTube</b><small>Видео и музыка</small></button>
-            <button class="quick-card" data-url="https://discord.com/app"><span class="quick-icon violet">◉</span><b>Discord</b><small>Общение</small></button>
+            <button class="quick-card" data-url="https://vk.com/"><span class="quick-icon violet">ᴠκ</span><b>VK</b><small>Сообщество</small></button>
             <button class="quick-card" data-url="https://web.telegram.org/"><span class="quick-icon blue">✈</span><b>Telegram</b><small>Сообщения</small></button>
-            <button class="quick-card" data-url="https://www.twitch.tv/"><span class="quick-icon pink">◈</span><b>Twitch</b><small>Прямые эфиры</small></button>
+            <button class="quick-card" data-url="https://github.com/"><span class="quick-icon pink">⌘</span><b>GitHub</b><small>Разработка</small></button>
+            <button class="quick-card" data-url="https://www.google.com/"><span class="quick-icon red">G</span><b>Google</b><small>Поиск</small></button>
+            <button class="quick-card" data-url="https://www.twitch.tv/"><span class="quick-icon violet">◈</span><b>Twitch</b><small>Стримы</small></button>
           </div>
-          <div class="footer-note">NEXUS BROWSER <span>•</span> BUILD 0.1.0</div>
+          <div class="footer-note">NEXUS BROWSER <span>•</span> BUILD 0.2.0</div>
         </section>
         <div class="webviews" id="webviews"></div>
-        <section class="settings-panel hidden" id="settingsPanel"><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h1>Настройки</h1><div class="setting-row"><div><b>Неоновая тема</b><small>Фиолетовый и циановый акценты</small></div><span class="pill on">Включено</span></div><div class="setting-row"><div><b>Анимации интерфейса</b><small>Плавные переходы и наведение</small></div><span class="pill on">Включено</span></div><div class="setting-row"><div><b>Версия приложения</b><small id="version">Загрузка...</small></div></div><p class="notice">Это ранняя сборка. Синхронизация, блокировка рекламы, полноценный менеджер паролей и управление ресурсами появятся в следующих версиях.</p></section>
+
+        <aside class="customize-panel hidden" id="customizePanel" aria-label="Панель оформления">
+          <div class="customize-head"><div><span class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</span><h2>Оформление</h2></div><button class="panel-close" id="closeCustomize" title="Закрыть">×</button></div>
+          <div class="mode-switch"><button class="mode-choice active" data-mode="normal">✿ Обычный</button><button class="mode-choice" data-mode="game">🎮 Game</button></div>
+          <nav class="custom-tabs" aria-label="Разделы оформления">
+            <button class="custom-tab active" data-tab="themes">Темы</button><button class="custom-tab" data-tab="wallpapers">Обои</button><button class="custom-tab" data-tab="clocks">Часы</button><button class="custom-tab" data-tab="details">Детали</button><button class="custom-tab" data-tab="network">Сеть</button>
+          </nav>
+          <div class="custom-content">
+            <section class="custom-section" data-section="themes">
+              <div class="choice-grid theme-grid">
+                <button class="theme-choice selected" data-theme="nexus"><span class="theme-preview nexus-preview"></span><b>NEXUS</b><small>Фиолетовый / циан</small></button>
+                <button class="theme-choice" data-theme="ocean"><span class="theme-preview ocean-preview"></span><b>Ocean</b><small>Синий / бирюза</small></button>
+                <button class="theme-choice" data-theme="sunset"><span class="theme-preview sunset-preview"></span><b>Sunset</b><small>Персик / розовый</small></button>
+                <button class="theme-choice" data-theme="forest"><span class="theme-preview forest-preview"></span><b>Forest</b><small>Зелёный / лайм</small></button>
+              </div>
+            </section>
+            <section class="custom-section hidden" data-section="wallpapers">
+              <div class="wallpaper-grid">
+                <button class="wallpaper-choice selected" data-wallpaper="aurora"><span class="wallpaper-preview aurora"></span><b>Северное сияние</b></button>
+                <button class="wallpaper-choice" data-wallpaper="sunset"><span class="wallpaper-preview mountain-sunset"></span><b>Горный закат</b></button>
+                <button class="wallpaper-choice" data-wallpaper="midnight"><span class="wallpaper-preview midnight"></span><b>Полночь</b></button>
+                <button class="wallpaper-choice" data-wallpaper="minimal"><span class="wallpaper-preview minimal"></span><b>Минимализм</b></button>
+              </div>
+              <label class="field-label" for="customWallpaper">Свои обои по URL</label><div class="inline-field"><input id="customWallpaper" placeholder="https://example.com/image.jpg"/><button id="applyWallpaper">Применить</button></div>
+            </section>
+            <section class="custom-section hidden" data-section="clocks">
+              <div class="clock-options">
+                <button class="clock-choice selected" data-clock="orbit"><span class="clock-demo orbit-demo">◷ 07:07</span><small>Орбита</small></button>
+                <button class="clock-choice" data-clock="glass"><span class="clock-demo glass-demo">07:07</span><small>Стекло</small></button>
+                <button class="clock-choice" data-clock="digital"><span class="clock-demo digital-demo">07 : 07</span><small>Табло</small></button>
+                <button class="clock-choice" data-clock="outline"><span class="clock-demo outline-demo">07:07</span><small>Контур</small></button>
+              </div>
+              <label class="toggle-row"><span>Показывать часы</span><input type="checkbox" id="showClock" checked><i></i></label>
+              <label class="toggle-row"><span>День недели и дата</span><input type="checkbox" id="showDate" checked><i></i></label>
+              <label class="toggle-row"><span>Секунды</span><input type="checkbox" id="showSeconds"><i></i></label>
+              <label class="toggle-row"><span>24-часовой формат</span><input type="checkbox" id="hour24" checked><i></i></label>
+            </section>
+            <section class="custom-section hidden" data-section="details">
+              <label class="range-row"><span>Масштаб интерфейса <b id="scaleValue">100%</b></span><input id="uiScale" type="range" min="85" max="120" value="100"></label>
+              <label class="range-row"><span>Прозрачность фона <b id="opacityValue">100%</b></span><input id="bgOpacity" type="range" min="65" max="100" value="100"></label>
+              <label class="toggle-row"><span>Анимации интерфейса</span><input type="checkbox" id="animations" checked><i></i></label>
+              <label class="toggle-row"><span>Компактные карточки</span><input type="checkbox" id="compactCards"><i></i></label>
+              <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
+            </section>
+            <section class="custom-section hidden" data-section="network">
+              <div class="network-info">Если провайдер или сеть ограничивает доступ к отдельным сайтам, можно указать адрес собственного доверенного HTTP(S) или SOCKS5-прокси. NEXUS не предоставляет прокси-сервер.</div>
+              <label class="field-label" for="proxyAddress">Адрес прокси-сервера</label>
+              <input class="network-input" id="proxyAddress" placeholder="socks5://127.0.0.1:1080" spellcheck="false"/>
+              <button class="network-apply" id="applyProxy">Применить прокси</button>
+              <button class="reset-button" id="disableProxy">Отключить прокси</button>
+              <div class="network-status" id="proxyStatus">Прокси не настроен</div>
+              <div class="network-footnote">Используй только прокси, которому доверяешь. Прокси может видеть IP-адреса сайтов и незашифрованные данные. Для сайтов с HTTPS содержимое защищено TLS.</div>
+            </section>
+          </div>
+        </aside>
+
+        <section class="settings-panel hidden" id="settingsPanel"><div class="eyebrow">НАСТРОЙКИ</div><h1>Настройки</h1><div class="setting-row"><div><b>Версия приложения</b><small id="version">Загрузка...</small></div></div><p class="notice">NEXUS Browser 0.2.0 — ранняя версия. Расширенные функции приватности, синхронизация и управление ресурсами появятся в следующих обновлениях.</p></section>
       </main>
     </div>
   </div>

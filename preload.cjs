@@ -4,5 +4,6 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   minimize: () => ipcRenderer.invoke('window:minimize'),
   toggleMaximize: () => ipcRenderer.invoke('window:toggle-maximize'),
   close: () => ipcRenderer.invoke('window:close'),
-  openExternal: (url) => ipcRenderer.invoke('app:open-external', url)
+  openExternal: (url) => ipcRenderer.invoke('app:open-external', url),
+  setProxy: (url) => ipcRenderer.invoke('network:set-proxy', url)
 }));

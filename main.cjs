@@ -41,6 +41,25 @@ app.whenReady().then(() => {
     const allowed = new Set(['fullscreen', 'media', 'notifications', 'clipboard-read']);
     callback(allowed.has(permission));
   });
+  ipcMain.handle('network:set-proxy', async (_event, proxyUrl) => {
+    try {
+      const value = String(proxyUrl || '').trim();
+      const proxyConfig = value
+        ? (() => {
+            const parsed = new URL(value);
+            if (!['http:', 'https:', 'socks5:'].includes(parsed.protocol) || !parsed.hostname || !parsed.port) {
+              throw new Error('Use http://host:port, https://host:port or socks5://host:port');
+            }
+            return { proxyRules: `${parsed.protocol}//${parsed.hostname}:${parsed.port}` };
+          })()
+        : { mode: 'direct' };
+      await session.defaultSession.setProxy(proxyConfig);
+      await session.fromPartition('persist:nexus-default').setProxy(proxyConfig);
+      return { ok: true, enabled: Boolean(value), message: value ? 'Прокси применён. Перезагрузи открытые вкладки.' : 'Прокси отключён.' };
+    } catch (error) {
+      return { ok: false, message: error?.message || 'Не удалось применить прокси.' };
+    }
+  });
   ipcMain.handle('app:version', () => app.getVersion());
   ipcMain.handle('window:minimize', () => { if (mainWindow) mainWindow.minimize(); });
   ipcMain.handle('window:toggle-maximize', () => {
