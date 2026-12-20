@@ -15,7 +15,8 @@
     "electron": "^35.2.0",
     "electron-builder": "^26.0.12",
     "sharp": "^0.34.3",
-    "bmp-js": "^0.1.0"
+    "bmp-js": "^0.1.0",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "app.nexus.browser",
@@ -38,7 +39,8 @@
         "nsis",
         "portable"
       ],
-      "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}"
+      "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}",
+      "icon": "build/nexus.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -51,7 +53,9 @@
       "deleteAppDataOnUninstall": false,
       "artifactName": "NEXUS-Browser-${version}-setup.${ext}",
       "installerSidebar": "build/nexus-sidebar.bmp",
-      "include": "build/installer.nsh"
+      "include": "build/installer.nsh",
+      "installerHeader": "build/nexus-header.bmp",
+      "installerHeaderIcon": "build/nexus.ico"
     },
     "portable": {
       "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
