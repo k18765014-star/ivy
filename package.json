@@ -1,9 +1,9 @@
 {
-  "name": "sakura-browser",
+  "name": "harakiri-browser",
   "version": "0.5.0",
-  "description": "SAKURA Browser - cherry blossom edition",
+  "description": "HARAKIRI - cherry blossom edition",
   "main": "main.cjs",
-  "author": "SAKURA Browser",
+  "author": "HARAKIRI",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "app.nexus.browser",
-    "productName": "SAKURA Browser",
+    "productName": "HARAKIRI",
     "asar": true,
     "directories": {
       "output": "release",
@@ -39,7 +39,7 @@
         "nsis",
         "portable"
       ],
-      "artifactName": "SAKURA-Browser-${version}-${arch}.${ext}",
+      "artifactName": "HARAKIRI-${version}-${arch}.${ext}",
       "icon": "build/nexus.ico"
     },
     "nsis": {
@@ -48,17 +48,17 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "perMachine": false,
-      "shortcutName": "SAKURA Browser",
-      "uninstallDisplayName": "SAKURA Browser",
+      "shortcutName": "HARAKIRI",
+      "uninstallDisplayName": "HARAKIRI",
       "deleteAppDataOnUninstall": false,
-      "artifactName": "SAKURA-Browser-${version}-setup.${ext}",
+      "artifactName": "HARAKIRI-${version}-setup.${ext}",
       "installerSidebar": "build/nexus-sidebar.bmp",
       "include": "build/installer.nsh",
       "installerHeader": "build/nexus-header.bmp",
       "installerHeaderIcon": "build/nexus.ico"
     },
     "portable": {
-      "artifactName": "SAKURA-Browser-${version}-portable.${ext}"
+      "artifactName": "HARAKIRI-${version}-portable.${ext}"
     },
     "publish": [
       {
