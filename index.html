@@ -108,7 +108,9 @@
               <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
             </section>
             <section class="custom-section hidden" data-section="import">
-              <div class="network-info">Перенеси закладки и сохранённые пароли из Google Chrome. Пароли импортируются из CSV, экспортированного самим Chrome, и хранятся локально в зашифрованном хранилище Windows.</div>
+              <div class="network-info">Перенос профиля Chrome: NEXUS автоматически найдёт профили и импортирует закладки и историю. Для паролей выбери CSV-экспорт Chrome. Активные входы на сайтах (cookies) автоматически не переносятся — на части сайтов потребуется войти снова.</div>
+              <button class="network-apply" id="importAllChrome">Перенести профиль Chrome</button>
+              <div class="network-status" id="profileImportStatus">Chrome будет просканирован в стандартной папке Windows.</div>
               <button class="network-apply" id="importBookmarks">Импортировать закладки Chrome</button>
               <button class="network-apply" id="importPasswords">Импортировать пароли Chrome (CSV)</button>
               <button class="network-apply" id="importHistory">Импортировать историю Chrome</button>
