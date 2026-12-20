@@ -5,7 +5,7 @@ let nextId = 1;
 const tabsEl = $('tabs'), webviewsEl = $('webviews'), homeEl = $('home'), settingsEl = $('settingsPanel');
 const appearanceKey = 'nexus-appearance-v2';
 const proxyKey = 'nexus-proxy-url';
-const defaults = {theme:'nexus',wallpaper:'aurora',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
+const defaults = {theme:'nexus',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
 let appearance = {...defaults, ...readAppearance()};
 
 function readAppearance(){try{return JSON.parse(localStorage.getItem(appearanceKey)||'{}')}catch{return {}}}
@@ -121,7 +121,7 @@ $('applyProxy').onclick=async()=>{
   if(result?.ok){localStorage.setItem(proxyKey,value);$('proxyStatus').textContent=result.message;tabs.forEach(t=>{if(t.view)t.view.reload();});}
   else $('proxyStatus').textContent=result?.message||'Прокси недоступен в этой сборке.';
 };
-$('disableProxy').onclick=async()=>{
+$('importBookmarks').onclick=async()=>{\n  $('importStatus').textContent='Выбери файл Bookmarks из папки профиля Chrome…';\n  const result=await window.nexus?.importChromeBookmarks();\n  if(result?.cancelled)return;\n  if(!result?.ok){$('importStatus').textContent=result?.message||'Не удалось импортировать закладки.';return;}\n  const existing=JSON.parse(localStorage.getItem('nexus-bookmarks')||'[]');\n  const map=new Map(existing.map(x=>[x.url,x]));\n  result.entries.forEach(x=>map.set(x.url,x));\n  localStorage.setItem('nexus-bookmarks',JSON.stringify([...map.values()]));\n  $('importStatus').textContent=`Импортировано закладок: ${result.count}. Всего: ${map.size}.`;\n};\n$('importPasswords').onclick=async()=>{\n  $('importStatus').textContent='Выбери CSV, экспортированный из Chrome…';\n  const result=await window.nexus?.importChromePasswords();\n  if(result?.cancelled)return;\n  if(!result?.ok){$('importStatus').textContent=result?.message||'Не удалось импортировать пароли.';return;}\n  $('importStatus').textContent=`Импортировано записей: ${result.imported}. В защищённом хранилище: ${result.total}.`;\n};\nwindow.nexus?.passwordCount().then(n=>{$('importStatus').textContent=`Паролей в защищённом хранилище: ${n}.`;}).catch(()=>{});\n$('disableProxy').onclick=async()=>{
   $('proxyStatus').textContent='Отключаем прокси…';
   const result=await window.nexus?.setProxy('');
   if(result?.ok){localStorage.removeItem(proxyKey);$('proxyAddress').value='';$('proxyStatus').textContent=result.message;tabs.forEach(t=>{if(t.view)t.view.reload();});}
