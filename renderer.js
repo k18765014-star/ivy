@@ -257,7 +257,9 @@ function tick(){
   $('clock').textContent=time;
   $('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
-tick();setInterval(tick,1000);\n$('clockGlyph')?.addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width;const y=(e.clientY-r.top-r.height/2)/r.height;e.currentTarget.style.setProperty('--tilt-x',`${-y*18}deg`);e.currentTarget.style.setProperty('--tilt-y',`${x*18}deg`);});\n$('clockGlyph')?.addEventListener('pointerleave',e=>{e.currentTarget.style.setProperty('--tilt-x','0deg');e.currentTarget.style.setProperty('--tilt-y','0deg');});
+tick();setInterval(tick,1000);
+$('clockGlyph')?.addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width;const y=(e.clientY-r.top-r.height/2)/r.height;e.currentTarget.style.setProperty('--tilt-x',`${-y*18}deg`);e.currentTarget.style.setProperty('--tilt-y',`${x*18}deg`);});
+$('clockGlyph')?.addEventListener('pointerleave',e=>{e.currentTarget.style.setProperty('--tilt-x','0deg');e.currentTarget.style.setProperty('--tilt-y','0deg');});
 applyAppearance();
 
 const updateStatus=$('updateStatus');
