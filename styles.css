@@ -248,3 +248,60 @@ body.no-animations .clock-dock,body.no-animations .quick-card,body.no-animations
 :root[data-mode="game"] .clock-glyph i{border-color:#7af7ff}
 :root[data-mode="game"] .clock-glyph b{border-color:#b37aff}
 body.no-animations .clock-glyph,body.no-animations .clock-glyph i,body.no-animations .clock-glyph b{animation:none!important}
+
+
+/* Signature themes: Liquid Chrome and Monochrome Anime */
+:root[data-theme="liquid"]{
+  --bg:#08090b;--panel:#111316;--panel2:#191c20;--line:#34383e;
+  --text:#f4f6f8;--muted:#9299a2;--purple:#c7ccd2;--cyan:#ffffff;
+  --accent:#dce1e6;--accent2:#8d969f;--scene-glow:#dce1e6;
+}
+:root[data-theme="anime"]{
+  --bg:#101012;--panel:#19181b;--panel2:#242125;--line:#44383c;
+  --text:#f5f1f1;--muted:#aaa0a3;--purple:#8e2638;--cyan:#d7c8ca;
+  --accent:#a6384b;--accent2:#e1cdd0;--scene-glow:#8e2638;
+}
+:root[data-wallpaper="liquid"] .home:before{
+  background:
+    radial-gradient(ellipse at 50% 42%,#59616b55 0,transparent 36%),
+    linear-gradient(145deg,#050608 0%,#171a1f 34%,#030405 58%,#242930 76%,#070809 100%);
+}
+:root[data-wallpaper="liquid"] .home:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.72;
+  background:repeating-radial-gradient(ellipse at 76% 18%,transparent 0 38px,#cbd1d822 40px 43px,transparent 46px 78px);
+  mask-image:linear-gradient(130deg,#000 0%,transparent 72%);
+}
+:root[data-wallpaper="anime"] .home:before{
+  background:
+    radial-gradient(ellipse at 76% 30%,#5a303955 0,transparent 35%),
+    linear-gradient(120deg,#08090b 0%,#222124 48%,#100e10 100%);
+}
+:root[data-wallpaper="anime"] .home:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background:linear-gradient(115deg,transparent 0 44%,#d8d1d21a 44.2% 44.5%,transparent 45%),
+    radial-gradient(ellipse at 18% 82%,#7d293b44,transparent 36%);
+}
+.theme-preview.liquid-preview,.wallpaper-preview.liquid-scene{
+  background:repeating-radial-gradient(ellipse at 75% 15%,#dfe3e8 0 2px,#111316 5px 15px,#08090b 20px 30px);
+}
+.theme-preview.anime-preview,.wallpaper-preview.anime-scene{
+  background:linear-gradient(135deg,#111012 0 48%,#6f2738 49% 53%,#d0c8ca 54% 57%,#181619 58% 100%);
+}
+:root[data-theme="liquid"] .brand-mark,:root[data-theme="liquid"] .clock-glyph{
+  background:linear-gradient(135deg,#f3f5f7,#656d76);color:#090a0c;border-color:#e4e8ec;
+  box-shadow:0 0 22px #cbd2da55,inset 0 0 12px #fff5;
+}
+:root[data-theme="anime"] .brand-mark{
+  background:linear-gradient(135deg,#9b3146,#241c21);color:#fff;
+  box-shadow:0 0 20px #9b314655;
+}
+:root[data-theme="liquid"] .clock-glyph{color:#f0f3f6;border-color:#d6dce2}
+:root[data-theme="anime"] .clock-glyph{color:#e2cbd0;border-color:#a6384b}
+:root[data-theme="liquid"] .win-btn.close:hover,:root[data-theme="anime"] .win-btn.close:hover{
+  background:var(--accent);color:#101012;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+:root[data-theme="anime"] .win-btn.close:hover{background:#a6384b;color:white}
+:root[data-theme="liquid"] .hero{border-color:#ffffff30;background:linear-gradient(120deg,#14171cdd,#08090bdd)}
+:root[data-theme="anime"] .hero{border-color:#8e263866;background:linear-gradient(120deg,#21191ddd,#100f12ee)}
+:root[data-theme="liquid"] .hero h1 span{background:linear-gradient(90deg,#fff,#aab3bd);-webkit-background-clip:text;background-clip:text}
+:root[data-theme="anime"] .hero h1 span{background:linear-gradient(90deg,#f1dfe2,#a6384b);-webkit-background-clip:text;background-clip:text}
