@@ -113,7 +113,7 @@ function renderTabs(){
   tabs.forEach(t=>{
     const b=document.createElement('button');b.className='tab'+(t.id===activeId?' active':'');
     const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=lucide('globe',15);dot.style.color=t.id===activeId?'#ffb08d':'#85899e';
-    const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'SAKURA Home':(t.title||new URL(t.url).hostname);
+    const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'HARAKIRI Home':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
     b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
   });
@@ -288,17 +288,17 @@ const checkUpdates=$('checkUpdates'),downloadUpdate=$('downloadUpdate'),installU
 function showUpdateState(data){
  if(!data||!updateStatus)return;
  if(data.state==='checking')updateStatus.textContent='Проверяем наличие новой версии…';
- if(data.state==='available'){updateStatus.textContent='Доступна новая версия SAKURA '+data.version+'.';downloadUpdate.classList.remove('hidden');}
- if(data.state==='latest')updateStatus.textContent='Установлена последняя версия SAKURA '+data.version+'.';
+ if(data.state==='available'){updateStatus.textContent='Доступна новая версия HARAKIRI '+data.version+'.';downloadUpdate.classList.remove('hidden');}
+ if(data.state==='latest')updateStatus.textContent='Установлена последняя версия HARAKIRI '+data.version+'.';
  if(data.state==='downloading')updateStatus.textContent='Загрузка обновления: '+data.percent+'%';
- if(data.state==='downloaded'){updateStatus.textContent='SAKURA '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
+ if(data.state==='downloaded'){updateStatus.textContent='HARAKIRI '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
  if(data.state==='error')updateStatus.textContent='Ошибка обновления: '+data.message;
 }
 window.nexus?.onUpdateStatus(showUpdateState);
 checkUpdates?.addEventListener('click',async()=>{updateStatus.textContent='Проверяем обновления…';checkUpdates.disabled=true;const result=await window.nexus?.checkUpdates();checkUpdates.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось проверить обновления.';});
 downloadUpdate?.addEventListener('click',async()=>{downloadUpdate.disabled=true;const result=await window.nexus?.downloadUpdate();downloadUpdate.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось скачать обновление.';});
 installUpdate?.addEventListener('click',()=>window.nexus?.installUpdate());
-async function initializeSakura() {
+async function initializeHarakiri() {
   $('version').textContent = await window.nexus?.version().catch(() => '0.5.0') || '0.5.0';
   const profilePath = await window.nexus?.profilePath().catch(() => 'Путь недоступен');
   $('profilePath').textContent = profilePath || 'Путь недоступен';
@@ -324,7 +324,7 @@ async function initializeSakura() {
 
 applyLucideIcons();
 
-initializeSakura().catch(error => {
-  console.error('SAKURA initialization failed:', error);
+initializeHarakiri().catch(error => {
+  console.error('HARAKIRI initialization failed:', error);
   createTab();
 });
