@@ -42,7 +42,7 @@ let nextId = 1;
 const tabsEl = $('tabs'), webviewsEl = $('webviews'), homeEl = $('home'), settingsEl = $('settingsPanel');
 const appearanceKey = 'nexus-appearance-v2';
 const proxyKey = 'nexus-proxy-url';
-const defaults = {theme:'nexus',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
+const defaults = {theme:'sakura',wallpaper:'sakura',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
 let appearance = {...defaults, ...readAppearance()};
 
 function readAppearance(){try{return JSON.parse(localStorage.getItem(appearanceKey)||'{}')}catch{return {}}}
@@ -113,7 +113,7 @@ function renderTabs(){
   tabs.forEach(t=>{
     const b=document.createElement('button');b.className='tab'+(t.id===activeId?' active':'');
     const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=lucide('globe',15);dot.style.color=t.id===activeId?'#ffb08d':'#85899e';
-    const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'NEXUS Home':(t.title||new URL(t.url).hostname);
+    const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'SAKURA Home':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
     b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
   });
@@ -141,7 +141,7 @@ document.querySelectorAll('.custom-tab').forEach(btn=>btn.addEventListener('clic
   document.querySelectorAll('.custom-tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.custom-section').forEach(x=>x.classList.toggle('hidden',x.dataset.section!==btn.dataset.tab));
 }));
-const scenicThemes={nexus:'aurora',ocean:'ocean',sunset:'sunset',forest:'forest',liquid:'liquid',anime:'anime'};
+const scenicThemes={sakura:'sakura',ocean:'ocean',sunset:'sunset',forest:'forest',liquid:'liquid',anime:'anime'};
 document.querySelectorAll('.theme-choice').forEach(x=>x.onclick=()=>{
   appearance.theme=x.dataset.theme;
   appearance.wallpaper=scenicThemes[x.dataset.theme]||'aurora';
@@ -288,17 +288,17 @@ const checkUpdates=$('checkUpdates'),downloadUpdate=$('downloadUpdate'),installU
 function showUpdateState(data){
  if(!data||!updateStatus)return;
  if(data.state==='checking')updateStatus.textContent='Проверяем наличие новой версии…';
- if(data.state==='available'){updateStatus.textContent='Доступна новая версия NEXUS '+data.version+'.';downloadUpdate.classList.remove('hidden');}
- if(data.state==='latest')updateStatus.textContent='Установлена последняя версия NEXUS '+data.version+'.';
+ if(data.state==='available'){updateStatus.textContent='Доступна новая версия SAKURA '+data.version+'.';downloadUpdate.classList.remove('hidden');}
+ if(data.state==='latest')updateStatus.textContent='Установлена последняя версия SAKURA '+data.version+'.';
  if(data.state==='downloading')updateStatus.textContent='Загрузка обновления: '+data.percent+'%';
- if(data.state==='downloaded'){updateStatus.textContent='NEXUS '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
+ if(data.state==='downloaded'){updateStatus.textContent='SAKURA '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
  if(data.state==='error')updateStatus.textContent='Ошибка обновления: '+data.message;
 }
 window.nexus?.onUpdateStatus(showUpdateState);
 checkUpdates?.addEventListener('click',async()=>{updateStatus.textContent='Проверяем обновления…';checkUpdates.disabled=true;const result=await window.nexus?.checkUpdates();checkUpdates.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось проверить обновления.';});
 downloadUpdate?.addEventListener('click',async()=>{downloadUpdate.disabled=true;const result=await window.nexus?.downloadUpdate();downloadUpdate.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось скачать обновление.';});
 installUpdate?.addEventListener('click',()=>window.nexus?.installUpdate());
-async function initializeNexus() {
+async function initializeSakura() {
   $('version').textContent = await window.nexus?.version().catch(() => '0.5.0') || '0.5.0';
   const profilePath = await window.nexus?.profilePath().catch(() => 'Путь недоступен');
   $('profilePath').textContent = profilePath || 'Путь недоступен';
@@ -324,7 +324,7 @@ async function initializeNexus() {
 
 applyLucideIcons();
 
-initializeNexus().catch(error => {
-  console.error('NEXUS initialization failed:', error);
+initializeSakura().catch(error => {
+  console.error('SAKURA initialization failed:', error);
   createTab();
 });
