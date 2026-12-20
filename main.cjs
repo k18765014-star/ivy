@@ -97,7 +97,7 @@ app.whenReady().then(() => {
     if (!fs.existsSync(userData)) return { ok:false, message:'Профиль Google Chrome не найден в стандартной папке Windows.' };
     try {
       const profiles = fs.readdirSync(userData, { withFileTypes:true })
-        .filter(entry => entry.isDirectory() && (entry.name === 'Default' || /^Profile \\d+$/.test(entry.name)))
+        .filter(entry => entry.isDirectory() && (entry.name === 'Default' || /^Profile \d+$/.test(entry.name)))
         .map(entry => path.join(userData, entry.name));
       const bookmarkMap = new Map();
       const historyMap = new Map(readImportedHistory().map(item => [item.url,item]));
