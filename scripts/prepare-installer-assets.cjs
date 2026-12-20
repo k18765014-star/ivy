@@ -12,11 +12,11 @@ const path = require('path');
     .flatten({ background: '#17213b' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   fs.writeFileSync(path.join(dir, 'nexus-sidebar.bmp'),
     bmp.encode({ data: sidebar.data, width: sidebar.info.width, height: sidebar.info.height }).data);
-  const mark = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#f8b77c"/><stop offset="1" stop-color="#8b5a85"/></linearGradient></defs><rect width="256" height="256" rx="56" fill="#121b33"/><path d="M28 178 88 91l35 47 43-65 62 105v34H28Z" fill="url(#g)"/><path d="M78 187V68h25l50 71V68h25v119h-24l-51-72v72Z" fill="#fff"/></svg>');
+  const mark = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#8291a4"/><stop offset=".5" stop-color="#f7fbff"/><stop offset=".78" stop-color="#586574"/><stop offset="1" stop-color="#dce6f2"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#344252"/><stop offset="1" stop-color="#080c13"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#b)"/><rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M56 190V66h29l86 82V66h29v124h-28L85 108v82Z" fill="url(#g)"/><path d="M30 46Q128 4 226 46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/></svg>');
   const iconPng = path.join(dir, 'nexus-icon.png');
   await sharp(mark).resize(256,256).png().toFile(iconPng);
   fs.writeFileSync(path.join(dir, 'nexus.ico'), await pngToIco(iconPng));
-  const header = await sharp(mark).resize(150,57,{fit:'contain',background:'#121b33'}).flatten({background:'#121b33'}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const header = await sharp(mark).resize(150,57,{fit:'contain',background:'#121b33'}).flatten({background:'#101722'}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   fs.writeFileSync(path.join(dir, 'nexus-header.bmp'), bmp.encode({data:header.data,width:header.info.width,height:header.info.height}).data);
   console.log('Prepared NEXUS sidebar, header and application icon.');
 })().catch(error => { console.error(error); process.exit(1); });
