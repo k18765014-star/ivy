@@ -7,9 +7,9 @@ const APP_ID = 'app.nexus.browser';
 app.setAppUserModelId(APP_ID);
 let mainWindow;
 const passwordVaultFile = () => path.join(app.getPath('userData'), 'password-vault.enc');
-const importedHistoryFile = () => path.join(app.getPath('userData'), 'imported-chrome-history.json');
-function readImportedHistory(){ try{return JSON.parse(fs.readFileSync(importedHistoryFile(),'utf8'));}catch{return [];} }
-function writeImportedHistory(items){ fs.writeFileSync(importedHistoryFile(),JSON.stringify(items),{mode:0o600}); }
+const importedHistoryFile = () => path.join(app.getPath('userData'), 'imported-chrome-history.enc');
+function readImportedHistory(){ try{if(!safeStorage.isEncryptionAvailable() || !fs.existsSync(importedHistoryFile())) return [];return JSON.parse(safeStorage.decryptString(fs.readFileSync(importedHistoryFile())));}catch{return [];} }
+function writeImportedHistory(items){ if(!safeStorage.isEncryptionAvailable()) throw new Error('Системное шифрование недоступно на этом устройстве.');fs.writeFileSync(importedHistoryFile(),safeStorage.encryptString(JSON.stringify(items)),{mode:0o600}); }
 
 function parseCsv(text) {
   const rows=[]; let row=[], cell='', quoted=false;
