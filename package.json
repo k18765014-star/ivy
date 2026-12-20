@@ -1,7 +1,7 @@
 {
   "name": "nexus-browser",
-  "version": "0.3.0",
-  "description": "NEXUS Browser 0.3.0 - animated customizable browser with optional user-configured proxy",
+  "version": "0.4.0",
+  "description": "NEXUS Browser 0.4.0 - Chrome migration, local password autofill and optional user-configured proxy",
   "main": "main.cjs",
   "author": "NEXUS Browser",
   "license": "MIT",
@@ -47,5 +47,8 @@
     "portable": {
       "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
     }
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
   }
 }
