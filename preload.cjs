@@ -10,5 +10,9 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   importChromePasswords: () => ipcRenderer.invoke('import:chrome-passwords'),
   passwordCount: () => ipcRenderer.invoke('vault:count'),
   passwordList: () => ipcRenderer.invoke('vault:list'),
-  copyPassword: (index) => ipcRenderer.invoke('vault:copy-password', index)
+  copyPassword: (index) => ipcRenderer.invoke('vault:copy-password', index),
+  matchingPasswords: (origin) => ipcRenderer.invoke('vault:matching', origin),
+  getCredential: (index, origin) => ipcRenderer.invoke('vault:get-credential', index, origin),
+  importChromeHistory: () => ipcRenderer.invoke('import:chrome-history'),
+  importedHistory: () => ipcRenderer.invoke('history:list')
 }));
