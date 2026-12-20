@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('nexus', Object.freeze({
   version: () => ipcRenderer.invoke('app:version'),
+  profilePath: () => ipcRenderer.invoke('profile:path'),
+  openProfile: () => ipcRenderer.invoke('profile:open'),
   checkUpdates: () => ipcRenderer.invoke('updates:check'),
   downloadUpdate: () => ipcRenderer.invoke('updates:download'),
   installUpdate: () => ipcRenderer.invoke('updates:install'),
