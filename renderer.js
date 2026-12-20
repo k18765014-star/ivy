@@ -155,6 +155,36 @@ $('importPasswords').onclick=async()=>{
 };
 window.nexus?.passwordCount().then(n=>{$('importStatus').textContent=`Паролей в защищённом хранилище: ${n}.`;}).catch(()=>{});
 refreshPasswordVault();
+
+$('fillPassword').onclick=async()=>{
+  const tab=currentTab(); if(!tab?.view || tab.url==='home'){alert('Сначала открой сайт, для которого нужно заполнить пароль.');return;}
+  const matches=await window.nexus?.matchingPasswords(tab.url)||[];
+  if(!matches.length){alert('Для этого сайта нет сохранённых паролей.');return;}
+  const selected=matches.length===1?matches[0]:matches[Number(prompt('Выбери учётную запись:\n'+matches.map((x,i)=>`${i+1}. ${x.username||x.name||x.url}`).join('\n')+'\n\nВведи номер:'))-1];
+  if(!selected)return;
+  const credential=await window.nexus?.getCredential(selected.index,tab.url);
+  if(!credential?.ok){alert('Не удалось получить пароль для этого сайта.');return;}
+  const payload=JSON.stringify(credential);
+  try{
+    await tab.view.executeJavaScript(`(()=>{const data=${payload};const visible=e=>!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length);const fields=[...document.querySelectorAll('input')].filter(visible);const pass=fields.find(e=>e.type==='password');if(!pass)return 'password-field-not-found';const user=fields.find(e=>e!==pass&&(/user|email|login/i.test((e.name||'')+' '+(e.id||'')+' '+(e.autocomplete||''))||e.type==='email'))||fields.find(e=>e!==pass&&/text/i.test(e.type));const set=(el,value)=>{if(!el)return;const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};set(user,data.username);set(pass,data.password);return 'filled';})()`);
+  }catch(error){alert('Не удалось заполнить форму: '+error.message);return;}
+};
+async function refreshImportedHistory(){
+  const list=$('historyList');if(!list)return;list.replaceChildren();
+  const items=await window.nexus?.importedHistory().catch(()=>[])||[];
+  $('historyStatus').textContent=items.length?`Импортированных записей в списке: ${items.length}.`:'История Chrome ещё не импортирована.';
+  items.slice(0,100).forEach(item=>{const b=document.createElement('button');b.className='vault-entry history-entry';const title=document.createElement('b');title.textContent=item.title||item.url;const url=document.createElement('small');url.textContent=item.url;b.append(title,url);b.onclick=()=>createTab(item.url,item.title);list.append(b);});
+}
+$('importHistory').onclick=async()=>{
+  $('historyStatus').textContent='Выбери копию файла History из папки профиля Chrome…';
+  const result=await window.nexus?.importChromeHistory();
+  if(result?.cancelled)return;
+  if(!result?.ok){$('historyStatus').textContent=result?.message||'Импорт истории не удался.';return;}
+  $('historyStatus').textContent=`Импортировано: ${result.imported}. Всего записей: ${result.total}.`;
+  refreshImportedHistory();
+};
+refreshImportedHistory();
+
 $('disableProxy').onclick=async()=>{
   $('proxyStatus').textContent='Отключаем прокси…';
   const result=await window.nexus?.setProxy('');
