@@ -249,9 +249,7 @@ app.whenReady().then(() => {
     } catch { return false; }
   });
   createWindow();
-  if (app.isPackaged) {
-    setTimeout(() => { if (!autoUpdater.isDownloading && !autoUpdater.isUpdateDownloaded) autoUpdater.checkForUpdates().catch(() => {}); }, 7000);
-  }
+  // Startup update checks are intentionally user-triggered while the release feed is private.
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
 
