@@ -623,3 +623,14 @@ linear-gradient(180deg,transparent 62%,#21172599 100%)}
 #home .hero-kicker,#home .eyebrow{color:#ffe8f1}
 #home .clock{color:#fff8fb;text-shadow:0 4px 24px #733c5f88}
 #home .quick-card{background:#fff2!important;border:1px solid #fff8!important;backdrop-filter:blur(24px) saturate(155%)}
+
+
+/* HARAKIRI layout + wallpaper fixes */
+.topbar{min-width:0;overflow:hidden}.brand{flex:0 0 128px;min-width:0}
+.tabs{flex:1 1 0;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.tab{flex:0 1 210px;min-width:0}.tab-title{min-width:0}.add-tab,.window-actions{flex:0 0 auto}.window-actions{margin-left:auto}
+@media(max-width:680px){.topbar{gap:5px;padding-inline:6px!important}.brand{flex-basis:34px;width:34px}.brand>span{display:none}.tab{flex-basis:112px;padding-inline:7px;gap:5px}.window-actions{gap:2px}.window-actions .win-btn{width:21px!important;min-width:21px!important}}
+:root[data-wallpaper="custom"] #home:before{background-image:linear-gradient(180deg,rgba(8,13,28,.16),rgba(8,13,28,.48)),var(--custom-wallpaper)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+:root[data-wallpaper="liquid"] #home:before{background:radial-gradient(ellipse at 70% 20%,#e7edf255,transparent 30%),repeating-radial-gradient(ellipse at 70% 18%,#dce2e8 0 2px,#252b33 5px 13px,#080a0d 18px 28px),linear-gradient(135deg,#050608,#252b33 48%,#08090c)!important}
+:root[data-wallpaper="anime"] #home:before{background:radial-gradient(ellipse at 72% 28%,#a6384b55,transparent 32%),linear-gradient(145deg,#09090c 0%,#252027 52%,#100e12 100%)!important}
+#home:before{background-size:cover}
