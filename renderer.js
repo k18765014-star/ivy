@@ -141,7 +141,7 @@ document.querySelectorAll('.custom-tab').forEach(btn=>btn.addEventListener('clic
   document.querySelectorAll('.custom-tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.custom-section').forEach(x=>x.classList.toggle('hidden',x.dataset.section!==btn.dataset.tab));
 }));
-const scenicThemes={nexus:'aurora',ocean:'ocean',sunset:'sunset',forest:'forest'};
+const scenicThemes={nexus:'aurora',ocean:'ocean',sunset:'sunset',forest:'forest',liquid:'liquid',anime:'anime'};
 document.querySelectorAll('.theme-choice').forEach(x=>x.onclick=()=>{
   appearance.theme=x.dataset.theme;
   appearance.wallpaper=scenicThemes[x.dataset.theme]||'aurora';
