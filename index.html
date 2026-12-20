@@ -59,7 +59,7 @@
             <button class="quick-card" data-url="https://www.google.com/"><span class="quick-icon red">G</span><b>Google</b><small>Поиск</small></button>
             <button class="quick-card" data-url="https://www.twitch.tv/"><span class="quick-icon violet">◈</span><b>Twitch</b><small>Стримы</small></button>
           </div>
-          <div class="footer-note">NEXUS BROWSER <span>•</span> BUILD 0.2.2</div>
+          <div class="footer-note">NEXUS BROWSER <span>•</span> BUILD 0.3.0</div>
         </section>
         <div class="webviews" id="webviews"></div>
 
@@ -67,7 +67,7 @@
           <div class="customize-head"><div><span class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</span><h2>Оформление</h2></div><button class="panel-close" id="closeCustomize" title="Закрыть">×</button></div>
           <div class="mode-switch"><button class="mode-choice active" data-mode="normal">✿ Обычный</button><button class="mode-choice" data-mode="game">🎮 Game</button></div>
           <nav class="custom-tabs" aria-label="Разделы оформления">
-            <button class="custom-tab active" data-tab="themes">Темы</button><button class="custom-tab" data-tab="wallpapers">Обои</button><button class="custom-tab" data-tab="clocks">Часы</button><button class="custom-tab" data-tab="details">Детали</button><button class="custom-tab" data-tab="network">Сеть</button>
+            <button class="custom-tab active" data-tab="themes">Темы</button><button class="custom-tab" data-tab="wallpapers">Обои</button><button class="custom-tab" data-tab="clocks">Часы</button><button class="custom-tab" data-tab="details">Детали</button><button class="custom-tab" data-tab="network">Сеть</button><button class="custom-tab" data-tab="import">Импорт</button>
           </nav>
           <div class="custom-content">
             <section class="custom-section" data-section="themes">
@@ -106,7 +106,7 @@
               <label class="toggle-row"><span>Компактные карточки</span><input type="checkbox" id="compactCards"><i></i></label>
               <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
             </section>
-            <section class="custom-section hidden" data-section="network">
+            <section class="custom-section hidden" data-section="import">\n              <div class="network-info">Перенеси закладки и сохранённые пароли из Google Chrome. Пароли импортируются из CSV, экспортированного самим Chrome, и хранятся локально в зашифрованном хранилище Windows.</div>\n              <button class="network-apply" id="importBookmarks">Импортировать закладки Chrome</button>\n              <button class="network-apply" id="importPasswords">Импортировать пароли Chrome (CSV)</button>\n              <div class="network-status" id="importStatus">Паролей в защищённом хранилище: проверяем…</div>\n              <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. NEXUS пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>\n            </section>\n            <section class="custom-section hidden" data-section="network">
               <div class="network-info">Если провайдер или сеть ограничивает доступ к отдельным сайтам, можно указать адрес собственного доверенного HTTP(S) или SOCKS5-прокси. NEXUS не предоставляет прокси-сервер.</div>
               <label class="field-label" for="proxyAddress">Адрес прокси-сервера</label>
               <input class="network-input" id="proxyAddress" placeholder="socks5://127.0.0.1:1080" spellcheck="false"/>
@@ -118,7 +118,7 @@
           </div>
         </aside>
 
-        <section class="settings-panel hidden" id="settingsPanel"><div class="eyebrow">НАСТРОЙКИ</div><h1>Настройки</h1><div class="setting-row"><div><b>Версия приложения</b><small id="version">Загрузка...</small></div></div><p class="notice">NEXUS Browser 0.2.2 — ранняя версия. Расширенные функции приватности, синхронизация и управление ресурсами появятся в следующих обновлениях.</p></section>
+        <section class="settings-panel hidden" id="settingsPanel"><div class="eyebrow">НАСТРОЙКИ</div><h1>Настройки</h1><div class="setting-row"><div><b>Версия приложения</b><small id="version">Загрузка...</small></div></div><p class="notice">NEXUS Browser 0.3.0 — ранняя версия. Расширенные функции приватности, синхронизация и управление ресурсами появятся в следующих обновлениях.</p></section>
       </main>
     </div>
   </div>
