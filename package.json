@@ -1,7 +1,7 @@
 {
   "name": "nexus-browser",
-  "version": "0.4.0",
-  "description": "NEXUS Browser 0.4.0 - Chrome migration, local password autofill and optional user-configured proxy",
+  "version": "0.5.0",
+  "description": "NEXUS Browser 0.5.0 - branded Windows installer and in-app updates",
   "main": "main.cjs",
   "author": "NEXUS Browser",
   "license": "MIT",
@@ -42,13 +42,24 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "perMachine": false
+      "perMachine": false,
+      "shortcutName": "NEXUS Browser",
+      "uninstallDisplayName": "NEXUS Browser"
     },
     "portable": {
       "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "k18765014-star",
+        "repo": "3333",
+        "releaseType": "release"
+      }
+    ]
   },
   "dependencies": {
-    "sql.js": "^1.13.0"
+    "sql.js": "^1.13.0",
+    "electron-updater": "^6.6.2"
   }
 }
