@@ -1,6 +1,11 @@
-# NEXUS Browser 0.4.0
+# NEXUS Browser 0.5.0
 
 Electron/Chromium browser shell for Windows 10/11 x64.
+
+## 0.5.0
+- Added in-app update check, download progress, and restart-to-install controls powered by electron-updater.
+- Added GitHub Releases publishing on version tags (`v*`) for the NSIS installer and updater metadata.
+- Added NEXUS update center in Settings and clearer installer metadata.
 
 ## 0.4.0
 - Added manual, origin-matched password autofill from the encrypted local vault. Filling is user-triggered and never submits forms.
@@ -32,3 +37,11 @@ Push to `main` or manually run the `NEXUS Windows Build` workflow. Download `NEX
 
 ## Notes
 The proxy setting only configures a proxy endpoint supplied by the user. It does not guarantee access to every blocked service; availability depends on the proxy provider, network policy, and target service. VPN, tracker blocking, password synchronization, and Chrome Web Store support are not implemented yet.
+
+
+## Publishing an auto-update release
+1. Update the version in `package.json`.
+2. Commit and push to `main`.
+3. Create and push a matching version tag, for example `v0.5.0`.
+4. GitHub Actions builds the Windows NSIS installer and publishes the installer, `latest.yml`, and blockmaps to the GitHub Release.
+5. Installed NSIS builds can check, download, and install later releases from Settings. The portable build is not configured for in-app replacement updates.
