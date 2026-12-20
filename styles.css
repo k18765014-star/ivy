@@ -195,3 +195,10 @@ body.no-animations .clock-dock,body.no-animations .quick-card,body.no-animations
 #downloadUpdate{background:#263f59;color:#d9f1ff;border:1px solid #6ab8db55}
 #installUpdate{background:#245c4b;color:#d6ffed;border:1px solid #61d5a155}
 .settings-panel{padding-bottom:50px}
+
+/* Lucide icon alignment: quiet, consistent line icons in browser controls. */
+.icon-btn svg,.side-item span svg,.secure svg,.tab-icon svg,.search-form>span svg{display:block;flex:none;margin:auto}
+.side-item span{display:grid;place-items:center;min-height:22px}
+.tab-icon{display:grid;place-items:center;flex:none;width:17px;height:20px}
+.secure{display:grid;place-items:center;flex:none}
+.search-form>span{display:grid;place-items:center;flex:none;color:#aab0c7}
