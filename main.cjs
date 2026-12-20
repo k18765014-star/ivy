@@ -15,7 +15,7 @@ function parseCsv(text) {
   const rows=[]; let row=[], cell='', quoted=false;
   for(let i=0;i<text.length;i++) { const ch=text[i];
     if(quoted) { if(ch==='"' && text[i+1]==='"'){cell+='"';i++;} else if(ch==='"') quoted=false; else cell+=ch; }
-    else if(ch==='"') quoted=true; else if(ch===','){row.push(cell);cell='';} else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell='';} else if(ch!=='\\r') cell+=ch;
+    else if(ch==='"') quoted=true; else if(ch===','){row.push(cell);cell='';} else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell='';} else if(ch!=='\r') cell+=ch;
   }
   row.push(cell); if(row.some(x=>x!=='')) rows.push(row); return rows;
 }
@@ -122,7 +122,9 @@ app.whenReady().then(() => {
       return {ok:true, imported:added, total:merged.length};
     } catch(error) { return {ok:false,message:error.message}; }
   });
-  ipcMain.handle('vault:count', () => readVault().length);\n  ipcMain.handle('vault:list', () => readVault().map((entry,index)=>({index,name:entry.name,url:entry.url,username:entry.username})));\n  ipcMain.handle('vault:copy-password', (_event,index) => { const entry=readVault()[Number(index)]; if(!entry) return {ok:false}; clipboard.writeText(entry.password); return {ok:true}; });
+  ipcMain.handle('vault:count', () => readVault().length);
+  ipcMain.handle('vault:list', () => readVault().map((entry,index)=>({index,name:entry.name,url:entry.url,username:entry.username})));
+  ipcMain.handle('vault:copy-password', (_event,index) => { const entry=readVault()[Number(index)]; if(!entry) return {ok:false}; clipboard.writeText(entry.password); return {ok:true}; });
 
 
   ipcMain.handle('import:chrome-history', async () => {
