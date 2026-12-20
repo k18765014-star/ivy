@@ -139,9 +139,26 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 applyAppearance();
-window.nexus?.version().then(v=>$('version').textContent=v).catch(()=>{$('version').textContent='0.2.1';});
-const savedProxy = localStorage.getItem(proxyKey);
-if (savedProxy && window.nexus?.setProxy) {
-  window.nexus.setProxy(savedProxy).then(result => { if (!result?.ok) $('proxyStatus').textContent = result?.message || 'Не удалось восстановить прокси.'; });
+
+async function initializeNexus() {
+  $('version').textContent = await window.nexus?.version().catch(() => '0.2.2') || '0.2.2';
+
+  // Apply the saved proxy before creating the first webview, so the first
+  // navigation cannot race ahead of the proxy configuration.
+  const savedProxy = localStorage.getItem(proxyKey);
+  if (savedProxy && window.nexus?.setProxy) {
+    const result = await window.nexus.setProxy(savedProxy);
+    if (!result?.ok) {
+      $('proxyStatus').textContent = result?.message || 'Не удалось восстановить прокси.';
+    } else {
+      $('proxyStatus').textContent = 'Сохранённый прокси применён.';
+    }
+  }
+
+  createTab();
 }
-createTab();
+
+initializeNexus().catch(error => {
+  console.error('NEXUS initialization failed:', error);
+  createTab();
+});
