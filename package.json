@@ -7,12 +7,14 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis portable --x64 --publish never",
-    "dist:dir": "electron-builder --dir"
+    "dist:win": "npm run prepare:installer && electron-builder --win nsis portable --x64 --publish never",
+    "dist:dir": "electron-builder --dir",
+    "prepare:installer": "node scripts/prepare-installer-assets.cjs"
   },
   "devDependencies": {
     "electron": "^35.2.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.34.3"
   },
   "build": {
     "appId": "app.nexus.browser",
@@ -45,7 +47,10 @@
       "perMachine": false,
       "shortcutName": "NEXUS Browser",
       "uninstallDisplayName": "NEXUS Browser",
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "NEXUS-Browser-${version}-setup.${ext}",
+      "installerSidebar": "build/nexus-sidebar.bmp",
+      "include": "build/installer.nsh"
     },
     "portable": {
       "artifactName": "NEXUS-Browser-${version}-portable.${ext}"
