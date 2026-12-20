@@ -151,3 +151,20 @@ body.no-animations .clock-dock,body.no-animations .quick-card,body.no-animations
 .custom-tab{white-space:nowrap}
 [data-section="import"] .network-apply{margin:8px 0 2px}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
+
+/* Mountain-sunset landscape: layered ridgelines under a warm dusk sky */
+:root[data-wallpaper="sunset"] .home:before{
+ background:
+  radial-gradient(ellipse at 18% 63%,#ffb17e 0,transparent 27%),
+  radial-gradient(ellipse at 76% 57%,#ff8b79 0,transparent 30%),
+  linear-gradient(180deg,#07518d 0%,#087bb4 42%,#f68c78 65%,#f7b083 72%,#274f78 100%),
+  linear-gradient(158deg,transparent 57%,#244d75 57.3%,#244d75 68%,transparent 68.3%),
+  linear-gradient(202deg,transparent 59%,#163b61 59.3%,#163b61 73%,transparent 73.3%),
+  linear-gradient(165deg,transparent 66%,#0b2949 66.3%,#0b2949 100%);
+}
+:root[data-wallpaper="sunset"] .home:after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.72;
+ background:
+  linear-gradient(180deg,transparent 70%,#071d35 100%),
+  linear-gradient(165deg,transparent 66%,#183b61 66.2%,#183b61 80%,transparent 80.2%);
+}
