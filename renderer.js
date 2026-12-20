@@ -204,6 +204,21 @@ function tick(){
 tick();setInterval(tick,1000);
 applyAppearance();
 
+const updateStatus=$('updateStatus');
+const checkUpdates=$('checkUpdates'),downloadUpdate=$('downloadUpdate'),installUpdate=$('installUpdate');
+function showUpdateState(data){
+ if(!data||!updateStatus)return;
+ if(data.state==='checking')updateStatus.textContent='Проверяем наличие новой версии…';
+ if(data.state==='available'){updateStatus.textContent='Доступна новая версия NEXUS '+data.version+'.';downloadUpdate.classList.remove('hidden');}
+ if(data.state==='latest')updateStatus.textContent='Установлена последняя версия NEXUS '+data.version+'.';
+ if(data.state==='downloading')updateStatus.textContent='Загрузка обновления: '+data.percent+'%';
+ if(data.state==='downloaded'){updateStatus.textContent='NEXUS '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
+ if(data.state==='error')updateStatus.textContent='Ошибка обновления: '+data.message;
+}
+window.nexus?.onUpdateStatus(showUpdateState);
+checkUpdates?.addEventListener('click',async()=>{updateStatus.textContent='Проверяем обновления…';checkUpdates.disabled=true;const result=await window.nexus?.checkUpdates();checkUpdates.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось проверить обновления.';});
+downloadUpdate?.addEventListener('click',async()=>{downloadUpdate.disabled=true;const result=await window.nexus?.downloadUpdate();downloadUpdate.disabled=false;if(!result?.ok)updateStatus.textContent=result?.message||'Не удалось скачать обновление.';});
+installUpdate?.addEventListener('click',()=>window.nexus?.installUpdate());
 async function initializeNexus() {
   $('version').textContent = await window.nexus?.version().catch(() => '0.2.2') || '0.2.2';
 
