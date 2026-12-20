@@ -1,0 +1,33 @@
+{
+  "name": "nexus-browser",
+  "version": "0.1.0",
+  "description": "NEXUS Browser - an original neon-styled desktop browser shell",
+  "main": "src/main.cjs",
+  "author": "NEXUS Browser",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.nexus.browser",
+    "productName": "NEXUS Browser",
+    "asar": true,
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"], "artifactName": "NEXUS-Browser-${version}-${arch}.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false
+    },
+    "portable": { "artifactName": "NEXUS-Browser-${version}-portable.${ext}" }
+  }
+}

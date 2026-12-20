@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:; connect-src https:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">N</div><span>NEXUS</span></div>
+      <div class="tabs" id="tabs"></div>
+      <button class="icon-btn add-tab" id="newTab" title="Новая вкладка">+</button>
+      <div class="window-actions"><button class="win-btn" id="minimize" title="Свернуть">—</button><button class="win-btn" id="maximize" title="Развернуть">□</button><button class="win-btn close" id="close" title="Закрыть">×</button></div>
+    </header>
+    <div class="toolbar">
+      <div class="nav-actions">
+        <button class="icon-btn" id="back" title="Назад">‹</button>
+        <button class="icon-btn" id="forward" title="Вперёд">›</button>
+        <button class="icon-btn" id="reload" title="Обновить">↻</button>
+      </div>
+      <form class="address-wrap" id="addressForm">
+        <span class="secure">⌑</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Введите адрес или поисковый запрос" />
+        <button class="go-btn" type="submit">Перейти</button>
+      </form>
+      <button class="icon-btn" id="bookmark" title="Добавить закладку">☆</button>
+      <button class="icon-btn" id="toggleSidebar" title="Боковая панель">▤</button>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-label">РАБОЧЕЕ</div>
+        <button class="side-item active" data-url="home"><span>⌂</span><small>Главная</small></button>
+        <button class="side-item" data-url="https://web.telegram.org/"><span>✈</span><small>Telegram</small></button>
+        <button class="side-item" data-url="https://discord.com/app"><span>◉</span><small>Discord</small></button>
+        <button class="side-item" data-url="https://www.youtube.com/"><span>▶</span><small>YouTube</small></button>
+        <button class="side-item" data-url="https://www.twitch.tv/"><span>◈</span><small>Twitch</small></button>
+        <div class="side-spacer"></div>
+        <button class="side-item" id="bookmarksBtn"><span>☆</span><small>Закладки</small></button>
+        <button class="side-item" id="settingsBtn"><span>⚙</span><small>Настройки</small></button>
+      </aside>
+      <main class="content" id="content">
+        <section class="home" id="home">
+          <div class="home-top"><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО В СЕТИ</div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
+          <div class="hero"><div class="hero-glow"></div><div class="hero-kicker">WELCOME TO YOUR SPACE</div><h1>Выйди за<br/><span>рамки обычного.</span></h1><p>Один браузер. Твои правила. Твой ритм.</p>
+            <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Найти что угодно в интернете..."/><button type="submit">Искать <b>↗</b></button></form>
+          </div>
+          <div class="section-head"><div><span class="eyebrow">БЫСТРЫЙ ДОСТУП</span><h2>Твои места</h2></div><span class="muted">Избранное пространство</span></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-url="https://www.youtube.com/"><span class="quick-icon red">▶</span><b>YouTube</b><small>Видео и музыка</small></button>
+            <button class="quick-card" data-url="https://discord.com/app"><span class="quick-icon violet">◉</span><b>Discord</b><small>Общение</small></button>
+            <button class="quick-card" data-url="https://web.telegram.org/"><span class="quick-icon blue">✈</span><b>Telegram</b><small>Сообщения</small></button>
+            <button class="quick-card" data-url="https://www.twitch.tv/"><span class="quick-icon pink">◈</span><b>Twitch</b><small>Прямые эфиры</small></button>
+          </div>
+          <div class="footer-note">NEXUS BROWSER <span>•</span> BUILD 0.1.0</div>
+        </section>
+        <div class="webviews" id="webviews"></div>
+        <section class="settings-panel hidden" id="settingsPanel"><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h1>Настройки</h1><div class="setting-row"><div><b>Неоновая тема</b><small>Фиолетовый и циановый акценты</small></div><span class="pill on">Включено</span></div><div class="setting-row"><div><b>Анимации интерфейса</b><small>Плавные переходы и наведение</small></div><span class="pill on">Включено</span></div><div class="setting-row"><div><b>Версия приложения</b><small id="version">Загрузка...</small></div></div><p class="notice">Это ранняя сборка. Синхронизация, блокировка рекламы, полноценный менеджер паролей и управление ресурсами появятся в следующих версиях.</p></section>
+      </main>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
