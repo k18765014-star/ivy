@@ -44,7 +44,7 @@ const path = require('path');
 
   const header = await sharp(svg).resize(150, 57, { fit: 'contain', background: '#171717' })
     .flatten({ background: '#171717' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  fs.writeFileSync(path.join(dir, 'sakura-header.bmp'),
+  fs.writeFileSync(path.join(dir, 'nexus-header.bmp'),
     bmp.encode({ data: header.data, width: header.info.width, height: header.info.height }).data);
 
   console.log('Prepared HARAKIRI installer artwork and application icon.');
