@@ -127,6 +127,13 @@
               <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. HARAKIRI пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>
             </section>
             <section class="custom-section hidden" data-section="network">
+              <div class="shield-card">
+                <div class="shield-title"><b>Защита от рекламы</b><label class="shield-toggle"><input type="checkbox" id="shieldEnabled" checked><span></span></label></div>
+                <p>Блокирует известные рекламные и трекинговые домены на уровне сетевых запросов. Некоторые объявления могут оставаться.</p>
+                <div class="inline-field"><input id="shieldAllowDomain" placeholder="example.com"/><button id="shieldAllowButton">Исключить сайт</button></div>
+                <div id="shieldAllowList" class="shield-allow-list"></div>
+                <small id="shieldStatus">Загрузка настроек защиты…</small>
+              </div>
               <div class="network-info">Если провайдер или сеть ограничивает доступ к отдельным сайтам, можно указать адрес собственного доверенного HTTP(S) или SOCKS5-прокси. HARAKIRI не предоставляет прокси-сервер.</div>
               <label class="field-label" for="proxyAddress">Адрес прокси-сервера</label>
               <input class="network-input" id="proxyAddress" placeholder="socks5://127.0.0.1:1080" spellcheck="false"/>
