@@ -678,3 +678,12 @@ linear-gradient(174deg,transparent 0 70%,#291321 70.5% 100%);}
 #addShortcut .quick-icon{background:#090a12!important}
 @media(max-width:850px){.downloads-panel{width:235px}.home{padding-right:245px}.quick-grid{gap:9px}.quick-icon{width:40px;height:40px}.tab{min-width:100px}}
 @media(max-width:620px){.downloads-panel{width:210px}.home{padding-right:0}.downloads-panel{width:min(250px,80vw)}.clover-brand{top:20%}.search-form{top:37%}.quick-grid{top:50%;gap:7px}.quick-card{width:46px}.quick-icon{width:38px;height:38px}}
+
+
+:root[data-wallpaper="sunset"] .home:before{background:
+radial-gradient(ellipse at 11% 68%,#ffb32a 0 5%,#f47724 11%,transparent 29%),
+linear-gradient(180deg,#39162e 0%,#772a3b 27%,#c14b31 50%,#8d3540 70%,#2d1729 100%)}
+:root[data-wallpaper="sunset"] .home:after{background:
+linear-gradient(180deg,transparent 58%,#5a2635a8 59%,#211321e8 100%),
+linear-gradient(178deg,transparent 0 75%,#271522 75.5% 100%),
+radial-gradient(ellipse at 11% 70%,#ffd05a88 0 3%,transparent 16%)}
