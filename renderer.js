@@ -48,7 +48,7 @@ let browserSettings=readBrowserSettings();
 function saveBrowserSettings(){localStorage.setItem(settingsKey,JSON.stringify(browserSettings));}
 function saveSession(){try{localStorage.setItem(sessionKey,JSON.stringify({active:tabs.findIndex(t=>t.id===activeId),tabs:tabs.map(t=>({url:t.url,title:t.title}))}));}catch{}}
 const proxyKey = 'nexus-proxy-url';
-const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:'',tabShape:'soft',buttonShape:'soft',tileShape:'soft',outlineStyle:'flow',outlineWidth:1,outlineGlow:35,outlineSpeed:5,worldCity:'Europe/Amsterdam'};
+const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:'',tabShape:'soft',buttonShape:'soft',tileShape:'soft',outlineStyle:'flow',outlineWidth:1,outlineGlow:35,outlineSpeed:5,worldCity:'Europe/Amsterdam',syncPalette:true,customAccent:'',customAccent2:''};
 let appearance = {...defaults, ...readAppearance()};
 // One-time migration from the old Sakura start page to the requested Clover sunset.
 if (appearance.theme === 'sakura' || appearance.wallpaper === 'aurora') {
@@ -71,6 +71,9 @@ function applyAppearance(){
   document.documentElement.style.setProperty('--ivy-outline-width',(appearance.outlineWidth||1)+'px');
   document.documentElement.style.setProperty('--ivy-outline-glow',(appearance.outlineGlow??35)/100);
   document.documentElement.style.setProperty('--ivy-outline-speed',(appearance.outlineSpeed||5)+'s');
+  document.documentElement.style.setProperty('--user-accent',appearance.customAccent||'');
+  document.documentElement.style.setProperty('--user-accent2',appearance.customAccent2||'');
+  $('customAccent').value=appearance.customAccent||'#d978a5';$('customAccent2').value=appearance.customAccent2||'#f7c4da';$('syncPalette').checked=appearance.syncPalette!==false;
   for(const [id,key] of [['tabShape','tabShape'],['buttonShape','buttonShape'],['tileShape','tileShape'],['outlineStyle','outlineStyle'],['outlineWidth','outlineWidth'],['outlineGlow','outlineGlow'],['outlineSpeed','outlineSpeed']]){const el=$(id);if(el)el.value=String(appearance[key]??defaults[key]);}
   $('outlineWidthValue').textContent=(appearance.outlineWidth||1)+' px';
   $('outlineGlowValue').textContent=(appearance.outlineGlow??35)+'%';
@@ -103,6 +106,12 @@ function updateAppearance(key,value){appearance[key]=value;saveAppearance();appl
 [['outlineWidth','outlineWidth',' px'],['outlineGlow','outlineGlow','%'],['outlineSpeed','outlineSpeed',' с']].forEach(([id,key,unit])=>$(id)?.addEventListener('input',e=>{appearance[key]=Number(e.target.value);document.documentElement.style.setProperty(key==='outlineWidth'?'--ivy-outline-width':key==='outlineGlow'?'--ivy-outline-glow':'--ivy-outline-speed',key==='outlineWidth'?appearance[key]+'px':key==='outlineGlow'?appearance[key]/100:appearance[key]+'s');$(id+'Value').textContent=appearance[key]+unit;saveAppearance();}));
 
 $('worldCity')?.addEventListener('change',e=>{updateAppearance('worldCity',e.target.value);});
+
+$('customAccent')?.addEventListener('input',e=>updateAppearance('customAccent',e.target.value));
+$('customAccent2')?.addEventListener('input',e=>updateAppearance('customAccent2',e.target.value));
+$('syncPalette')?.addEventListener('change',e=>updateAppearance('syncPalette',e.target.checked));
+$('resetPalette')?.addEventListener('click',()=>{updateAppearance('customAccent','');updateAppearance('customAccent2','');});
+
 function normalizeAddress(value) {
   const text = value.trim();
   if (!text) return 'https://www.google.com';
@@ -227,7 +236,7 @@ document.querySelectorAll('.theme-choice').forEach(x=>x.onclick=()=>{
   appearance.customWallpaper='';
   saveAppearance();applyAppearance();tick();
 });
-document.querySelectorAll('.wallpaper-choice').forEach(x=>x.onclick=()=>{updateAppearance('wallpaper',x.dataset.wallpaper);updateAppearance('customWallpaper','')});
+document.querySelectorAll('.wallpaper-choice').forEach(x=>x.onclick=()=>{updateAppearance('wallpaper',x.dataset.wallpaper);updateAppearance('customWallpaper','');if(appearance.syncPalette){const map={sakura:'sakura',ocean:'ocean',sunset:'sunset',forest:'forest',liquid:'liquid',anime:'anime',midnight:'midnight'};if(map[x.dataset.wallpaper])updateAppearance('theme',map[x.dataset.wallpaper]);}});
 document.querySelectorAll('.clock-choice').forEach(x=>x.onclick=()=>updateAppearance('clock',x.dataset.clock));
 document.querySelectorAll('.mode-choice').forEach(x=>x.onclick=()=>updateAppearance('mode',x.dataset.mode));
 $('applyWallpaper').onclick=()=>{const url=$('customWallpaper').value.trim();if(/^https:\/\/.+/i.test(url)){updateAppearance('customWallpaper',url);updateAppearance('wallpaper','custom')}else alert('Укажи полный HTTPS-адрес изображения.')};
