@@ -123,7 +123,7 @@ function renderTabs(){
     const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=t.url==='home'?'✿':lucide('globe',15);dot.style.color=t.id===activeId?'#ff8a35':'#85899e';
     const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'Новая вкладка':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
-    b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
+    b.draggable=true;b.ondblclick=()=>closeTab(t.id);b.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));b.classList.add('dragging');};b.ondragend=()=>b.classList.remove('dragging');b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));const a=tabs.findIndex(x=>x.id===from),z=tabs.findIndex(x=>x.id===t.id);if(a>=0&&z>=0){const [moved]=tabs.splice(a,1);tabs.splice(z,0,moved);renderTabs();}};b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
   });
 }
 function closeTab(id){
@@ -512,13 +512,13 @@ document.querySelectorAll('[data-widget]').forEach(x=>x.addEventListener('click'
 renderWidget();
 document.addEventListener('keydown',e=>{
  const mod=e.ctrlKey||e.metaKey;
- if(mod&&e.key.toLowerCase()==='l'){e.preventDefault();$('address').focus();$('address').select();}
+ if(mod&&e.shiftKey&&e.key.toLowerCase()==='t'){e.preventDefault();const old=closedTabs.pop();if(old)createTab(old.url,old.title);}
+ else if(mod&&e.key.toLowerCase()==='l'){e.preventDefault();$('address').focus();$('address').select();}
  else if(mod&&e.key.toLowerCase()==='t'){e.preventDefault();createTab();}
  else if(mod&&e.key.toLowerCase()==='w'){e.preventDefault();if(currentTab())closeTab(activeId);}
  else if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();$('bookmark').click();}
  else if(mod&&e.key.toLowerCase()==='h'){e.preventDefault();showRailPanel('history');}
  else if(mod&&e.key.toLowerCase()==='j'){e.preventDefault();showRailPanel('downloads');}
- else if(mod&&e.shiftKey&&e.key.toLowerCase()==='t'){e.preventDefault();const old=closedTabs.pop();if(old)createTab(old.url,old.title);}
  else if(mod&&e.shiftKey&&e.key.toLowerCase()==='g'){e.preventDefault();updateAppearance('mode',appearance.mode==='game'?'normal':'game');}
  else if(e.key==='Escape'){ $('libraryPanel').classList.add('hidden');$('widgetPopover').classList.add('hidden');$('downloadsPanel').classList.add('hidden');$('customizePanel').classList.add('hidden');}
 });
