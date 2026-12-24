@@ -71,8 +71,8 @@ sealed partial class Browser
         if(exiting||filterStarted)return;
         if(shellAttempt>=3){
             StartupLog("shell failed to initialize");
-            if(test||MessageBox.Show(this,"Главная страница Клевера не загрузилась. Попробовать ещё раз?",
-                "Клевер",MessageBoxButtons.RetryCancel,MessageBoxIcon.Warning)!=DialogResult.Retry){
+            if(test||MessageBox.Show(this,"Главная страница IVY не загрузилась. Попробовать ещё раз?",
+                "IVY",MessageBoxButtons.RetryCancel,MessageBoxIcon.Warning)!=DialogResult.Retry){
                 if(test)Environment.ExitCode=1;
                 Close();return;
             }
