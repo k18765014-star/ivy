@@ -92,7 +92,7 @@ sealed class Greeting : Control
         using var label=new Font("Segoe UI",size*.226f,FontStyle.Regular,GraphicsUnit.Pixel);
         using var center=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center};
         g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-        g.DrawString("Клевер",name,Brushes.White,origin.X,origin.Y+size*1.17f,center);
+        g.DrawString("IVY",name,Brushes.White,origin.X,origin.Y+size*1.17f,center);
         string greeting=DateTime.Now.Hour switch{<5=>"Доброй ночи",<12=>"Доброе утро",<18=>"Добрый день",<23=>"Добрый вечер",_=>"Доброй ночи"};
         float line=origin.Y+size*1.88f;
         g.DrawString(greeting,label,Brushes.White,origin.X,line,center);
