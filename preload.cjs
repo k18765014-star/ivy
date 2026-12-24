@@ -26,5 +26,9 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   onDownloadsChanged: (callback) => { const listener=(_event,data)=>callback(data); ipcRenderer.on('downloads:changed',listener); return () => ipcRenderer.removeListener('downloads:changed',listener); },
   cancelDownload: (id) => ipcRenderer.invoke('downloads:cancel',id),
   openDownload: (id) => ipcRenderer.invoke('downloads:open',id),
-  showDownload: (id) => ipcRenderer.invoke('downloads:show',id)
+  showDownload: (id) => ipcRenderer.invoke('downloads:show',id),
+  shieldSettings: () => ipcRenderer.invoke('shield:get'),
+  setShieldEnabled: (enabled) => ipcRenderer.invoke('shield:set-enabled',enabled),
+  allowShieldDomain: (domain) => ipcRenderer.invoke('shield:allow-domain',domain),
+  removeShieldDomain: (domain) => ipcRenderer.invoke('shield:remove-domain',domain)
 }));
