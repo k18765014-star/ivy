@@ -20,21 +20,21 @@ static class Program
     {
         ApplicationConfiguration.Initialize();
         bool test = args.Contains("--smoke") || args.Contains("--bench") || args.Contains("--startup-check") || args.Contains("--frames");
-        string instance = @"Local\Klever_Desktop" + (test ? "_test" : "");
+        string instance = @"Local\IVY_Desktop" + (test ? "_test" : "");
         using var mutex = new Mutex(true, instance, out bool first);
         using var wake = new EventWaitHandle(false, EventResetMode.AutoReset, instance + "_show", out bool canWake);
         if (!first)
         {
             if (!canWake) wake.Set();
-            else MessageBox.Show("Закройте окно предыдущей версии Клевера и повторите запуск.", "Клевер");
+            else MessageBox.Show("Закройте окно предыдущей версии IVY и повторите запуск.", "IVY");
             return;
         }
         try
         {
-            var profile = test ? Path.Combine(Path.GetTempPath(), "Klever-test-" + Guid.NewGuid())
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Klever", "Profile");
+            var profile = test ? Path.Combine(Path.GetTempPath(), "IVY-test-" + Guid.NewGuid())
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "IVY", "Profile");
             if(args.Contains("--startup-check") && Guid.TryParse(args.Last(),out var checkId))
-                profile=Path.Combine(Path.GetTempPath(),"Klever-launch-check-"+checkId);
+                profile=Path.Combine(Path.GetTempPath(),"IVY-launch-check-"+checkId);
             Directory.CreateDirectory(profile);
             using var browser = new Browser(profile, test);
             var listener = ThreadPool.RegisterWaitForSingleObject(wake, (_, _) =>
@@ -46,7 +46,7 @@ static class Program
             Application.Run(browser);
             listener.Unregister(null);
         }
-        catch (Exception ex) { MessageBox.Show(ex.Message, "Клевер"); }
+        catch (Exception ex) { MessageBox.Show(ex.Message, "IVY"); }
     }
 }
 
