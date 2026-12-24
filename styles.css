@@ -858,3 +858,22 @@ radial-gradient(ellipse at 11% 70%,#ffd05a88 0 3%,transparent 16%)}
 body.no-animations .ivy-brand-mark,body.no-animations .tab.active:after{animation:none!important}
 body.no-animations .quick-card,body.no-animations .quick-icon,body.no-animations .klever-rail button,body.no-animations .tab,body.no-animations .icon-btn{transition:none!important}
 @media(prefers-reduced-motion:reduce){.ivy-brand-mark,.tab.active:after{animation:none!important}.quick-card,.quick-icon,.klever-rail button,.tab,.icon-btn{transition:none!important}}
+
+/* IVY full browser settings and high-density pinned rail */
+.settings-group{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#191b28dd,#11131bdd);display:flex;flex-direction:column;gap:12px}
+.settings-group h2{margin:0 0 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e5a078}
+.settings-group .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #ffffff0c}
+.settings-group .setting-row:last-of-type{border-bottom:0}
+.settings-group .setting-row>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.settings-group .setting-row b{font-size:12px;color:var(--text)}
+.settings-group .setting-row small,.settings-group>.network-status{font-size:10px;line-height:1.45;color:var(--muted)}
+.settings-group select{max-width:170px;min-width:130px;padding:8px 10px;border:1px solid #414354;border-radius:8px;background:#11131d;color:#eee}
+.settings-inline{display:flex;gap:8px;flex-wrap:wrap}
+.settings-group input[type=checkbox]{accent-color:#75ce8c;width:17px;height:17px;flex-shrink:0}
+.settings-group .network-apply,.settings-group .reset-button{min-height:34px}
+.klever-rail .rail-pins{max-height:calc(100% - 230px);overflow-y:auto;overscroll-behavior:contain;padding:3px 0}
+.klever-rail .rail-pin{flex:0 0 32px;cursor:grab}
+.klever-rail .rail-pin:active{cursor:grabbing}
+body.lightweight-mode *,body.lightweight-mode *:before,body.lightweight-mode *:after{animation:none!important;transition:none!important;backdrop-filter:none!important;box-shadow:none!important}
+body.lightweight-mode .app-shell{background:var(--bg)!important}
+body.lightweight-mode .quick-card:hover{transform:none!important}
