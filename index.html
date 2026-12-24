@@ -9,29 +9,10 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">H</div><span>HARAKIRI</span></div>
-      <div class="tabs" id="tabs"></div>
-      <button class="icon-btn add-tab" id="newTab" title="Новая вкладка">+</button>
-      <div class="window-actions"><button class="win-btn" id="minimize" title="Свернуть">—</button><button class="win-btn" id="maximize" title="Развернуть">□</button><button class="win-btn close" id="close" title="Закрыть">×</button></div>
-    </header>
-    <div class="toolbar">
-      <div class="nav-actions">
-        <button class="icon-btn" id="back" title="Назад">‹</button>
-        <button class="icon-btn" id="forward" title="Вперёд">›</button>
-        <button class="icon-btn" id="reload" title="Обновить">↻</button>
-      </div>
-      <form class="address-wrap" id="addressForm">
-        <span class="secure">⌑</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Введите адрес или поисковый запрос" />
-        <button class="go-btn" type="submit">Перейти</button>
-      </form>
-      <button class="icon-btn" id="bookmark" title="Добавить закладку">☆</button>
-      <button class="icon-btn" id="fillPassword" title="Найти сохранённый пароль для этого сайта">🔑</button>
-      <button class="icon-btn" id="toggleSidebar" title="Боковая панель">▤</button>
-      <button class="icon-btn customize-trigger" id="customizeBtn" title="Оформление" aria-label="Открыть оформление">✦</button>
-    </div>
+    <header class="topbar"><div class="tabs" id="tabs"></div><button class="icon-btn add-tab" id="newTab" title="Новая вкладка">+</button><div class="window-actions"><button class="win-btn" id="minimize" title="Свернуть">—</button><button class="win-btn" id="maximize" title="Развернуть">□</button><button class="win-btn close" id="close" title="Закрыть">×</button></div></header>
+    <div class="toolbar"><div class="nav-actions"><button class="icon-btn" id="back" title="Назад">‹</button><button class="icon-btn" id="forward" title="Вперёд">›</button><button class="icon-btn" id="reload" title="Обновить">↻</button></div><form class="address-wrap" id="addressForm"><span class="secure">⌑</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Поиск или адрес сайта"/></form><button class="icon-btn" id="bookmark" title="Добавить закладку">☆</button><button class="icon-btn" id="fillPassword" title="Пароли">🔑</button><button class="icon-btn" id="toggleDownloads" title="Загрузки">⇩</button><button class="icon-btn customize-trigger" id="customizeBtn" title="Оформление">✿</button></div>
     <div class="workspace">
-      <aside class="sidebar" id="sidebar">
+      <aside class="sidebar hidden" id="sidebar">
         <div class="side-label">РАБОЧЕЕ</div>
         <button class="side-item active" data-url="home"><span>⌂</span><small>Главная</small></button>
         <button class="side-item" data-url="https://web.telegram.org/"><span>✈</span><small>Telegram</small></button>
@@ -43,26 +24,26 @@
         <button class="side-item" id="settingsBtn"><span>⚙</span><small>Настройки</small></button>
       </aside>
       <main class="content" id="content">
-        <section class="home" id="home">
-          <div class="home-top">
-            <div class="eyebrow">ТВОЁ ПРОСТРАНСТВО В СЕТИ</div>
-            <div class="clock-dock" id="clockDock"><span class="clock-glyph" id="clockGlyph" aria-label="HARAKIRI emblem"><span class="glyph-core">✿</span><i></i><b></b></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
-          </div>
-          <div class="hero"><div class="hero-glow"></div><div class="hero-kicker">WELCOME TO YOUR SPACE</div><h1>Добро пожаловать<br/><span>в HARAKIRI.</span></h1><p>Один браузер. Твои правила. Твой ритм.</p>
-            <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Поиск в интернете или адрес сайта..."/><button type="submit">Искать <b>↗</b></button></form>
-          </div>
-          <div class="section-head"><div><span class="eyebrow">БЫСТРЫЙ ДОСТУП</span><h2>Твои места</h2></div><span class="muted">Избранное пространство</span></div>
+        <section class="home" id="home"><div class="clover-brand"><span class="clover-mark">✿</span><h1>КЛЕВЕР</h1></div>
+          <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Поиск в интернете или адрес сайта..."/><button type="submit" aria-label="Искать">⌕</button></form>
           <div class="quick-grid">
-            <button class="quick-card" data-url="https://www.youtube.com/"><span class="quick-icon red">▶</span><b>YouTube</b><small>Видео и музыка</small></button>
-            <button class="quick-card" data-url="https://vk.com/"><span class="quick-icon violet">ᴠκ</span><b>VK</b><small>Сообщество</small></button>
-            <button class="quick-card" data-url="https://web.telegram.org/"><span class="quick-icon blue">✈</span><b>Telegram</b><small>Сообщения</small></button>
-            <button class="quick-card" data-url="https://github.com/"><span class="quick-icon pink">⌘</span><b>GitHub</b><small>Разработка</small></button>
-            <button class="quick-card" data-url="https://www.google.com/"><span class="quick-icon red">G</span><b>Google</b><small>Поиск</small></button>
-            <button class="quick-card" data-url="https://www.twitch.tv/"><span class="quick-icon violet">◈</span><b>Twitch</b><small>Стримы</small></button>
+            <button class="quick-card" data-url="https://www.youtube.com/"><span class="quick-icon red">▶</span><b>YouTube</b></button>
+            <button class="quick-card" data-url="https://vk.com/"><span class="quick-icon blue">ᴠκ</span><b>VK</b></button>
+            <button class="quick-card" data-url="https://web.telegram.org/"><span class="quick-icon blue">➤</span><b>Telegram</b></button>
+            <button class="quick-card" data-url="https://github.com/"><span class="quick-icon dark">●</span><b>GitHub</b></button>
+            <button class="quick-card" data-url="https://ya.ru/"><span class="quick-icon red">Я</span><b>Яндекс</b></button>
+            <button class="quick-card" id="addShortcut"><span class="quick-icon add">+</span><b>Добавить</b></button>
           </div>
-          <div class="footer-note">HARAKIRI BROWSER <span>•</span> BUILD 0.5.0</div>
+          <div class="clock-dock" id="clockDock"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
         </section>
         <div class="webviews" id="webviews"></div>
+        <aside class="downloads-panel" id="downloadsPanel">
+          <div class="downloads-head"><h2>Загрузки</h2><button class="panel-close" id="closeDownloads" title="Закрыть">×</button></div>
+          <label class="download-search"><span>⌕</span><input id="downloadSearch" placeholder="Поиск по файлам"/></label>
+          <div class="download-filters"><button class="active" data-download-filter="all">Все</button><button data-download-filter="active">Активные</button><button data-download-filter="done">Готовые</button></div>
+          <div class="download-list" id="downloadList"><div class="downloads-empty"><span>⇩</span><b>Список пуст</b><small>Новые загрузки появятся здесь.</small></div></div>
+          <div class="downloads-foot">Архив WebView2</div>
+        </aside>
 
         <aside class="customize-panel hidden" id="customizePanel" aria-label="Панель оформления">
           <div class="customize-head"><div><span class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</span><h2>Оформление</h2></div><button class="panel-close" id="closeCustomize" title="Закрыть">×</button></div>
