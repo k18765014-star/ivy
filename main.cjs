@@ -181,7 +181,7 @@ app.whenReady().then(() => {
     return true;
   });
 
-  ipcMain.handle('data:clear-sites', async () => { const options={storages:['cookies','localstorage','indexdb','serviceworkers','cachestorage','filesystem','websql']}; await browserSession.clearStorageData(options); await session.defaultSession.clearStorageData(options); return {ok:true}; });
+  ipcMain.handle('data:clear-sites', async () => { const options={storages:['cookies','localstorage','indexdb','serviceworkers','cachestorage','filesystem','websql']}; await browserSession.clearStorageData(options); return {ok:true}; });
 
   ipcMain.handle('network:set-proxy', async (_event, proxyUrl) => {
     try {
