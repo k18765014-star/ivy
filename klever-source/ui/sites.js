@@ -56,13 +56,13 @@ function pins(){
   button.onclick=()=>goPinned(item);
   button.onauxclick=e=>{if(e.button===1)send("newUrl",item.url)};
   button.oncontextmenu=e=>{e.preventDefault();editPin(i)};
-  button.ondragstart=e=>{e.dataTransfer.setData("application/x-klever-site",String(i));e.dataTransfer.effectAllowed="move"};
-  button.ondragover=e=>{if(e.dataTransfer.types.includes("application/x-klever-site")){e.preventDefault();button.classList.add("drop")}};
+  button.ondragstart=e=>{e.dataTransfer.setData("application/x-ivy-site",String(i));e.dataTransfer.effectAllowed="move"};
+  button.ondragover=e=>{if(e.dataTransfer.types.includes("application/x-ivy-site")){e.preventDefault();button.classList.add("drop")}};
   button.ondragleave=()=>button.classList.remove("drop");
   button.ondragend=()=>$$(".drop").forEach(n=>n.classList.remove("drop"));
   button.ondrop=e=>{
    e.preventDefault();button.classList.remove("drop");
-   const from=e.dataTransfer.getData("application/x-klever-site");
+   const from=e.dataTransfer.getData("application/x-ivy-site");
    if(!/^\d+$/.test(from)||!p.pins[+from]||+from===i)return;
    p.pins.splice(i,0,p.pins.splice(+from,1)[0]);pins();save();
   };
