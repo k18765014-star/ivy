@@ -42,7 +42,7 @@ let nextId = 1;
 const tabsEl = $('tabs'), webviewsEl = $('webviews'), homeEl = $('home'), settingsEl = $('settingsPanel');
 const appearanceKey = 'nexus-appearance-v2';
 const proxyKey = 'nexus-proxy-url';
-const defaults = {theme:'sakura',wallpaper:'sakura',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
+const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
 let appearance = {...defaults, ...readAppearance()};
 
 function readAppearance(){try{return JSON.parse(localStorage.getItem(appearanceKey)||'{}')}catch{return {}}}
