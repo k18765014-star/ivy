@@ -907,3 +907,12 @@ body.lightweight-mode .quick-card:hover{transform:none!important}
 .design-selects select,.design-controls select{min-width:0;width:100%;padding:7px;border-radius:7px;border:1px solid #414354;background:#11131d;color:#eee;font-size:10px}
 body.no-animations :root[data-outline="flow"] .tab.active:after{animation:none}
 @media(prefers-reduced-motion:reduce){:root[data-outline="flow"] .tab.active:after{animation:none}}
+
+:root[data-theme="midnight"]{--bg:#080f1c;--panel:#101c2c;--panel2:#17283b;--line:#2b4560;--text:#eef6ff;--muted:#91a9c2;--purple:#4e8ecb;--cyan:#9dd7ff;--accent:#4e8ecb;--accent2:#a9dcff;--scene-glow:#4e8ecb}
+.midnight-preview{background:linear-gradient(145deg,#071326,#173c67,#78b6d7)}
+:root[data-wallpaper="midnight"] .home:before{background:radial-gradient(ellipse at 70% 22%,#8bc9e055,transparent 28%),linear-gradient(160deg,#061225 0%,#102b4c 48%,#254e6d 100%)}
+:root[data-clock="horizon"] .clock{position:relative;color:#fff;text-shadow:0 2px 18px #ffb47e99}
+:root[data-clock="horizon"] .clock:before{content:"";display:inline-block;width:17px;height:17px;margin-right:8px;vertical-align:-2px;border-radius:50%;background:linear-gradient(180deg,#ffc27d 50%,#e87566 50%);box-shadow:0 0 15px #ffb47e88}
+:root[data-clock="world"] .clock{color:#c6e8ff;text-shadow:0 0 15px #70bfff66}
+.world-time{font-size:9px;color:#a8c9e6;letter-spacing:.04em;margin-top:3px}
+.horizon-demo{color:#ffb47e}.world-demo{color:#a9dcff}
