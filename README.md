@@ -2,6 +2,13 @@
 
 Electron/Chromium browser shell for Windows 10/11 x64.
 
+## IVY full browser feature set
+- Clover-inspired browser chrome and interactive panels, configurable shapes and animated outlines.
+- Seven themes, custom wallpapers, six clock styles, timezone clock, focus timer, weekly calendar and memo.
+- Search engine selection, session restore, safe background-tab parking, bookmark pin rail and draggable shortcuts.
+- Expanded network shield using an attributed EasyList/RU AdList exact-domain subset; see `filters/NOTICE.md`.
+- Download pause/resume, per-tab context actions, and keyboard navigation.
+
 ## 0.5.0
 - Added in-app update check, download progress, and restart-to-install controls powered by electron-updater.
 - Added GitHub Releases publishing on version tags (`v*`) for the NSIS installer and updater metadata.
