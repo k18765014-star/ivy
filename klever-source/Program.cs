@@ -32,7 +32,7 @@ static class Program
         try
         {
             var profile = test ? Path.Combine(Path.GetTempPath(), "IVY-test-" + Guid.NewGuid())
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "IVY", "Profile");
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "NEXUS");
             if(args.Contains("--startup-check") && Guid.TryParse(args.Last(),out var checkId))
                 profile=Path.Combine(Path.GetTempPath(),"IVY-launch-check-"+checkId);
             Directory.CreateDirectory(profile);
