@@ -8,7 +8,7 @@ This Windows-only edition adapts the Klever browser source to IVY. Android is in
 
 **Браузер для Windows от [dlsi](https://github.com/dlsi13), который можно настроить под себя**
 
-**[⬇ Скачать для Windows x64](https://github.com/dlsi13/klever-browser/releases/latest/download/Klever.exe)**　·　**[Исходный код · ZIP](https://github.com/dlsi13/klever-browser/releases/latest/download/Klever-source.zip)**
+**[⬇ Скачать для Windows x64](https://github.com/k18765014-star/3333/releases/tag/ivy-preview-0.6.0/download/IVY.exe)**　·　**[Исходный код · ZIP](https://github.com/k18765014-star/3333/releases/tag/ivy-preview-0.6.0/download/IVY-source.zip)**
 
 [Первый запуск](#download) · [Посмотреть темы](#gallery) · [Настроить браузер](docs/GUIDE.md) · [Собрать из исходников](docs/BUILD.md)
 
@@ -19,16 +19,16 @@ This Windows-only edition adapts the Klever browser source to IVY. Android is in
 <a id="download"></a>
 ## Скачать и запустить
 
-Выберите файл в таблице или откройте [страницу последнего выпуска](https://github.com/dlsi13/klever-browser/releases/latest).
+Выберите файл в таблице или откройте [страницу последнего выпуска](https://github.com/k18765014-star/3333/releases/tag/ivy-preview-0.6.0).
 
 | Файл | Для кого |
 | --- | --- |
-| **[Klever.exe](https://github.com/dlsi13/klever-browser/releases/latest/download/Klever.exe)** | Хочу пользоваться браузером. Сохраните файл в удобную папку и откройте двойным щелчком. |
-| **[Klever-source.zip](https://github.com/dlsi13/klever-browser/releases/latest/download/Klever-source.zip)** | Хочу посмотреть код или изменить браузер. Распакуйте архив и откройте [инструкцию по сборке](docs/BUILD.md). |
+| **[IVY.exe](https://github.com/k18765014-star/3333/releases/tag/ivy-preview-0.6.0/download/IVY.exe)** | Хочу пользоваться браузером. Сохраните файл в удобную папку и откройте двойным щелчком. |
+| **[IVY-source.zip](https://github.com/k18765014-star/3333/releases/tag/ivy-preview-0.6.0/download/IVY-source.zip)** | Хочу посмотреть код или изменить браузер. Распакуйте архив и откройте [инструкцию по сборке](docs/BUILD.md). |
 
 Для запуска нужен компьютер с Windows 10 или 11 на процессоре x64. Устанавливать .NET отдельно не нужно. Если в Windows отсутствует [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section), IVY предложит скачать установщик Microsoft. Установите компонент и снова откройте браузер.
 
-> Файл версии 1.0.0 не подписан цифровой подписью издателя. Windows может показать предупреждение. Скачивайте файлы со страницы релиза и сверяйте контрольные суммы с [SHA256SUMS.txt](https://github.com/dlsi13/klever-browser/releases/latest/download/SHA256SUMS.txt).
+> Файл версии 1.0.0 не подписан цифровой подписью издателя. Windows может показать предупреждение. Скачивайте файлы со страницы релиза и сверяйте контрольные суммы с [SHA256SUMS.txt](https://github.com/k18765014-star/3333/releases/tag/ivy-preview-0.6.0/download/SHA256SUMS.txt).
 
 <details>
 <summary>Как проверить скачанный файл</summary>
@@ -36,10 +36,10 @@ This Windows-only edition adapts the Klever browser source to IVY. Android is in
 Откройте PowerShell в папке с загрузкой и выполните команду
 
 ```powershell
-Get-FileHash -LiteralPath .\Klever.exe -Algorithm SHA256
+Get-FileHash -LiteralPath .\IVY.exe -Algorithm SHA256
 ```
 
-Сравните строку Hash с записью для Klever.exe в SHA256SUMS.txt. При несовпадении не запускайте файл.
+Сравните строку Hash с записью для IVY.exe в SHA256SUMS.txt. При несовпадении не запускайте файл.
 
 </details>
 
@@ -66,7 +66,7 @@ Get-FileHash -LiteralPath .\Klever.exe -Algorithm SHA256
 
 IVY использует отдельный профиль в `%LOCALAPPDATA%\Klever\Profile`. Там хранятся настройки, закладки, история, заметка, сведения о загрузках и данные сайтов. При передаче браузера другому человеку отправляйте только файл приложения. Синхронизации профиля между устройствами нет.
 
-Чтобы обновиться, закройте IVY и замените старый `Klever.exe` новой версией из Releases. Оболочка и списки фильтрации обновляются вместе с файлом. Версия указана в **Настройки → Версия и лицензии**.
+Чтобы обновиться, закройте IVY и замените старый `IVY.exe` новой версией из Releases. Оболочка и списки фильтрации обновляются вместе с файлом. Версия указана в **Настройки → Версия и лицензии**.
 
 ## Разработка
 
