@@ -97,11 +97,12 @@ function normalizeAddress(value) {
 function currentTab(){ return tabs.find(t=>t.id===activeId); }
 function createTab(url='home', title='Новая вкладка', background=false) {
   const id=nextId++;
-  const tab={id,url,title,view:null}; tabs.push(tab);
+  const tab={id,url,title,view:null,lastActive:Date.now(),scrollY:0,parked:false,keepAlive:false}; tabs.push(tab);
   if(url!=='home') attachWebview(tab);
   renderTabs(); if(!background)activateTab(id); else saveSession(); return tab;
 }
 function attachWebview(tab){
+  tab.parked=false;
   const view=document.createElement('webview');
   view.setAttribute('src',tab.url); view.setAttribute('allowpopups','');
   view.setAttribute('partition','persist:nexus-default');
@@ -110,12 +111,14 @@ function attachWebview(tab){
   view.addEventListener('did-navigate',e=>{tab.url=e.url;if(activeId===tab.id)$('address').value=e.url;recordVisit(tab);});
   view.addEventListener('did-navigate-in-page',e=>{tab.url=e.url;if(activeId===tab.id)$('address').value=e.url;});
   view.addEventListener('dom-ready',()=>{if(activeId===tab.id)$('address').value=tab.url;});
+  view.addEventListener('did-finish-load',()=>{if(tab.scrollY>0){const y=tab.scrollY;view.executeJavaScript('window.scrollTo(0,'+Math.max(0,Math.floor(y))+')').catch(()=>{});tab.scrollY=0;}});
   view.addEventListener('new-window',e=>createTab(e.url));
   webviewsEl.appendChild(view); tab.view=view;
 }
 function activateTab(id){
   $('libraryPanel')?.classList.add('hidden');
-  activeId=id; const tab=currentTab(); if(!tab)return; saveSession();
+  const previous=currentTab();if(previous&&previous.id!==id)previous.lastActive=Date.now();
+  activeId=id; const tab=currentTab(); if(!tab)return; tab.lastActive=Date.now();if(tab.url!=='home'&&!tab.view)attachWebview(tab);saveSession();
   tabs.forEach(t=>{if(t.view)t.view.classList.toggle('active',t.id===id);});
   const isHome=tab.url==='home'; homeEl.classList.toggle('hidden',!isHome);
   webviewsEl.style.display=isHome?'none':'block'; settingsEl.classList.add('hidden');
@@ -129,16 +132,59 @@ function renderTabs(){
     const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=t.url==='home'?'✿':lucide('globe',15);dot.style.color=t.id===activeId?'#ff8a35':'#85899e';
     const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'Новая вкладка':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
-    b.draggable=true;b.ondblclick=()=>closeTab(t.id);b.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));b.classList.add('dragging');};b.ondragend=()=>b.classList.remove('dragging');b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));const a=tabs.findIndex(x=>x.id===from),z=tabs.findIndex(x=>x.id===t.id);if(a>=0&&z>=0){const [moved]=tabs.splice(a,1);tabs.splice(z,0,moved);renderTabs();}};b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
+    b.draggable=true;b.oncontextmenu=e=>{e.preventDefault();showTabMenu(t,e.clientX,e.clientY);};b.ondblclick=()=>closeTab(t.id);b.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));b.classList.add('dragging');};b.ondragend=()=>b.classList.remove('dragging');b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));const a=tabs.findIndex(x=>x.id===from),z=tabs.findIndex(x=>x.id===t.id);if(a>=0&&z>=0){const [moved]=tabs.splice(a,1);tabs.splice(z,0,moved);renderTabs();}};b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
   });
 }
+
+const SAFE_TO_PARK_SCRIPT=`(()=>{
+ if(document.readyState!=='complete'||window.opener||document.pictureInPictureElement||document.querySelector('iframe,frame,object,embed,[contenteditable]:not([contenteditable=false]),[role=textbox],input[type=file],canvas'))return -1;
+ for(const m of document.querySelectorAll('audio,video'))if(!m.paused||m.srcObject)return -1;
+ for(const i of document.querySelectorAll('input,textarea,option')){
+  if(i.tagName==='OPTION'){if(i.selected!==i.defaultSelected)return -1}
+  else if(i.type!=='hidden'&&(i.value!==i.defaultValue||i.checked!==i.defaultChecked||(i.type==='password'&&i.value)))return -1;
+ }
+ return Math.max(0,Math.round(scrollY));
+})()`;
+async function sweepBackgroundTabs(){
+ const sleep=Number(browserSettings.tabSleep),limit=Number(browserSettings.tabLimit);
+ if(!sleep)return;
+ const loaded=tabs.filter(t=>t.view&&t.url!=='home').length;
+ const candidates=tabs.filter(t=>t.id!==activeId&&t.view&&!t.keepAlive).sort((a,b)=>(a.lastActive||0)-(b.lastActive||0));
+ for(const tab of candidates){
+  const age=(Date.now()-(tab.lastActive||Date.now()))/60000;
+  if(age<sleep&&!(limit>0&&loaded>limit))continue;
+  const view=tab.view;if(!view)continue;
+  try{
+   const result=await view.executeJavaScript(SAFE_TO_PARK_SCRIPT);
+   if(!Number.isFinite(result)||result<0||tab.id===activeId||tab.keepAlive||tab.view!==view)continue;
+   tab.scrollY=result;tab.view=null;tab.parked=true;view.remove();
+   renderTabs();
+  }catch{}
+ }
+}
+setInterval(()=>{sweepBackgroundTabs();},15000);
+window.addEventListener('beforeunload',saveSession);
+function showTabMenu(tab,x,y){
+ let menu=$('tabContextMenu');if(!menu){menu=document.createElement('div');menu.id='tabContextMenu';menu.className='ivy-context-menu';document.body.append(menu);}
+ menu.replaceChildren();
+ const add=(label,fn,disabled=false)=>{const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.onclick=()=>{menu.classList.add('hidden');fn();};menu.append(b);};
+ add('Открыть дубликат',()=>createTab(tab.url,tab.title),tab.url==='home');
+ add(tab.keepAlive?'Снять защиту от выгрузки':'Не выгружать вкладку',()=>{tab.keepAlive=!tab.keepAlive;});
+ add(tab.view?.isAudioMuted?.()?'Включить звук':'Выключить звук',()=>{if(tab.view)tab.view.setAudioMuted(!tab.view.isAudioMuted());},!tab.view);
+ add('Закрыть остальные вкладки',()=>tabs.filter(t=>t.id!==tab.id).map(t=>t.id).forEach(closeTab),tabs.length<2);
+ add('Закрыть вкладки справа',()=>{const index=tabs.indexOf(tab);tabs.slice(index+1).map(t=>t.id).forEach(closeTab);},tabs.indexOf(tab)===tabs.length-1);
+ add('Закрыть вкладку',()=>closeTab(tab.id));
+ menu.style.left=Math.max(8,Math.min(x,innerWidth-205))+'px';menu.style.top=Math.max(8,Math.min(y,innerHeight-245))+'px';menu.classList.remove('hidden');
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#tabContextMenu'))$('tabContextMenu')?.classList.add('hidden');});
+
 function closeTab(id){
   const idx=tabs.findIndex(t=>t.id===id);if(idx<0)return;
   const [removed]=tabs.splice(idx,1);closedTabs.push({url:removed.url,title:removed.title});if(closedTabs.length>20)closedTabs.shift();if(removed.view)removed.view.remove();
   if(!tabs.length){createTab();return;}
   if(activeId===id)activateTab(tabs[Math.max(0,idx-1)].id);else renderTabs();saveSession();
 }
-function navigate(value){const tab=currentTab();if(!tab)return;const url=normalizeAddress(value);tab.url=url;tab.title='Загрузка…';saveSession();if(!tab.view)attachWebview(tab);else tab.view.src=url;activateTab(tab.id);}
+function navigate(value){const tab=currentTab();if(!tab)return;const url=normalizeAddress(value);tab.url=url;tab.title='Загрузка…';tab.parked=false;saveSession();if(!tab.view)attachWebview(tab);else tab.view.src=url;activateTab(tab.id);}
 $('newTab').onclick=()=>createTab();
 $('addressForm').onsubmit=e=>{e.preventDefault();navigate($('address').value);};
 $('homeSearch').onsubmit=e=>{e.preventDefault();navigate($('homeQuery').value);};
