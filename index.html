@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:; connect-src https:;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HARAKIRI Browser</title>
+  <title>IVY Browser</title>
+  <link rel="icon" type="image/svg+xml" href="ivy-tree.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,7 +16,7 @@
 
       <main class="content" id="content">
         <nav class="klever-rail" id="kleverRail" aria-label="Навигация">
-          <button class="rail-brand" data-rail="home" title="Новая вкладка">✿</button>
+          <button class="rail-brand ivy-rail-mark" data-rail="home" title="IVY — новая вкладка"><span aria-hidden="true">${treeSvg}</span></button>
           <span class="rail-separator"></span>
           <button class="rail-action active" data-rail="home" title="Главная">⌂</button>
           <button class="rail-action" data-rail="bookmarks" title="Закладки">☆</button>
@@ -26,13 +27,23 @@
           <button class="rail-action" data-rail="appearance" title="Оформление">◐</button>
         </nav>
         <aside class="library-panel hidden" id="libraryPanel">
-          <div class="library-head"><div><small id="libraryEyebrow">HARAKIRI</small><h2 id="libraryTitle">Закладки</h2></div><button class="panel-close" id="closeLibrary" title="Закрыть">×</button></div>
+          <div class="library-head"><div><small id="libraryEyebrow">IVY</small><h2 id="libraryTitle">Закладки</h2></div><button class="panel-close" id="closeLibrary" title="Закрыть">×</button></div>
           <label class="library-search">⌕ <input id="librarySearch" placeholder="Поиск по названию или адресу"/></label>
           <div class="library-actions"><button id="libraryAddCurrent">＋ Добавить текущую</button><button id="libraryClearHistory" class="hidden">Очистить историю</button></div>
           <div class="library-list" id="libraryList"></div>
-          <div class="library-foot" id="libraryFoot">Локальные данные HARAKIRI</div>
+          <div class="library-foot" id="libraryFoot">Локальные данные IVY</div>
         </aside>
-        <section class="home" id="home"><div class="clover-brand"><span class="clover-mark">✿</span><h1>КЛЕВЕР</h1></div>
+        <section class="home" id="home"><div class="clover-brand"><span class="clover-mark ivy-brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<defs><linearGradient id="leaf" x1="20" y1="10" x2="105" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#b9f18a"/><stop offset=".48" stop-color="#57c779"/><stop offset="1" stop-color="#16875f"/></linearGradient><linearGradient id="trunk" x1="52" y1="35" x2="76" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#d5b17b"/><stop offset="1" stop-color="#8a593b"/></linearGradient></defs>
+<path d="M63 113C58 91 69 75 62 57C57 43 63 28 65 16" stroke="url(#trunk)" stroke-width="8" stroke-linecap="round"/>
+<path d="M63 72C47 66 36 53 27 38M65 61C82 53 91 40 99 26M62 88C44 84 32 78 20 66M67 82C85 77 99 66 109 52" stroke="url(#trunk)" stroke-width="5" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#d4ffba" stroke-opacity=".38" stroke-width="1.2">
+<path d="M24 39C7 37 8 19 24 12C41 14 43 31 24 39Z"/><path d="M42 56C25 57 20 42 32 31C49 32 54 46 42 56Z"/>
+<path d="M99 28C84 25 83 9 98 4C114 9 115 23 99 28Z"/><path d="M83 51C68 49 67 34 80 26C96 31 98 44 83 51Z"/>
+<path d="M20 68C4 70 0 55 12 45C29 47 33 60 20 68Z"/><path d="M108 54C94 52 92 38 104 30C120 34 122 47 108 54Z"/>
+<path d="M37 88C21 91 15 77 26 66C43 67 49 80 37 88Z"/><path d="M91 78C78 76 76 62 89 55C104 59 105 72 91 78Z"/>
+</g><path d="M40 118Q64 109 88 118" stroke="#8a593b" stroke-width="5" stroke-linecap="round"/>
+</svg></span><h1>IVY</h1></div>
           <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Поиск в интернете или адрес сайта..."/><button type="submit" aria-label="Искать">⌕</button></form>
           <div class="quick-grid">
             <button class="quick-card" data-url="https://www.youtube.com/"><span class="quick-icon red">▶</span><b>YouTube</b></button>
@@ -114,7 +125,7 @@
               <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
             </section>
             <section class="custom-section hidden" data-section="import">
-              <div class="network-info">Перенос профиля Chrome: HARAKIRI автоматически найдёт профили и импортирует закладки и историю. Для паролей выбери CSV-экспорт Chrome. Активные входы на сайтах (cookies) автоматически не переносятся — на части сайтов потребуется войти снова.</div>
+              <div class="network-info">Перенос профиля Chrome: IVY автоматически найдёт профили и импортирует закладки и историю. Для паролей выбери CSV-экспорт Chrome. Активные входы на сайтах (cookies) автоматически не переносятся — на части сайтов потребуется войти снова.</div>
               <button class="network-apply" id="importAllChrome">Перенести профиль Chrome</button>
               <div class="network-status" id="profileImportStatus">Chrome будет просканирован в стандартной папке Windows.</div>
               <button class="network-apply" id="importBookmarks">Импортировать закладки Chrome</button>
@@ -124,7 +135,7 @@
               <div class="password-vault" id="historyList"></div>
               <div class="network-status" id="importStatus">Паролей в защищённом хранилище: проверяем…</div>
               <div class="password-vault" id="passwordList"></div>
-              <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. HARAKIRI пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>
+              <div class="network-footnote">Экспортированный CSV содержит пароли открытым текстом. Удали его после импорта. IVY пока сохраняет пароли в защищённом хранилище; автоматическое заполнение форм сайтов — отдельная следующая функция.</div>
             </section>
             <section class="custom-section hidden" data-section="network">
               <div class="shield-card">
@@ -134,7 +145,7 @@
                 <div id="shieldAllowList" class="shield-allow-list"></div>
                 <small id="shieldStatus">Загрузка настроек защиты…</small>
               </div>
-              <div class="network-info">Если провайдер или сеть ограничивает доступ к отдельным сайтам, можно указать адрес собственного доверенного HTTP(S) или SOCKS5-прокси. HARAKIRI не предоставляет прокси-сервер.</div>
+              <div class="network-info">Если провайдер или сеть ограничивает доступ к отдельным сайтам, можно указать адрес собственного доверенного HTTP(S) или SOCKS5-прокси. IVY не предоставляет прокси-сервер.</div>
               <label class="field-label" for="proxyAddress">Адрес прокси-сервера</label>
               <input class="network-input" id="proxyAddress" placeholder="socks5://127.0.0.1:1080" spellcheck="false"/>
               <button class="network-apply" id="applyProxy">Применить прокси</button>
@@ -146,12 +157,12 @@
         </aside>
 
         <section class="settings-panel hidden" id="settingsPanel"><div class="eyebrow">НАСТРОЙКИ</div><h1>Настройки</h1><div class="setting-row"><div><b>Версия приложения</b><small id="version">Загрузка...</small></div></div>
-          <div class="update-card profile-card"><div class="update-brand"><span class="update-mark">H</span><div><b>ПАПКА ПРОФИЛЯ HARAKIRI</b><small>Закладки, настройки, история и данные сайтов</small></div></div><p id="profilePath">Путь к профилю загружается…</p><div class="update-actions"><button id="openProfile" class="network-apply">Открыть папку HARAKIRI</button></div><small class="profile-note">Данные профиля хранятся отдельно от программы и сохраняются при обновлении. Не удаляй эту папку, если хочешь сохранить свои данные.</small></div>
-          <div class="update-card"><div class="update-brand"><span class="update-mark">H</span><div><b>HARAKIRI UPDATE CENTER</b><small>Обновления браузера</small></div></div>
-            <p id="updateStatus">Проверяй обновления HARAKIRI, не выходя из браузера.</p>
+          <div class="update-card profile-card"><div class="update-brand"><span class="update-mark">H</span><div><b>ПАПКА ПРОФИЛЯ IVY</b><small>Закладки, настройки, история и данные сайтов</small></div></div><p id="profilePath">Путь к профилю загружается…</p><div class="update-actions"><button id="openProfile" class="network-apply">Открыть папку IVY</button></div><small class="profile-note">Данные профиля хранятся отдельно от программы и сохраняются при обновлении. Не удаляй эту папку, если хочешь сохранить свои данные.</small></div>
+          <div class="update-card"><div class="update-brand"><span class="update-mark">H</span><div><b>IVY UPDATE CENTER</b><small>Обновления браузера</small></div></div>
+            <p id="updateStatus">Проверяй обновления IVY, не выходя из браузера.</p>
             <div class="update-actions"><button id="checkUpdates" class="network-apply">Проверить обновления</button><button id="downloadUpdate" class="network-apply hidden">Скачать обновление</button><button id="installUpdate" class="network-apply hidden">Перезапустить и обновить</button></div>
           </div>
-          <p class="notice">HARAKIRI Browser 0.5.0. Обновления загружаются из официальных GitHub Releases проекта. Устанавливай только официальные сборки.</p></section>
+          <p class="notice">IVY Browser 0.5.0. Обновления загружаются из официальных GitHub Releases проекта. Устанавливай только официальные сборки.</p></section>
       </main>
     </div>
   </div>

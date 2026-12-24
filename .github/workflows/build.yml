@@ -1,4 +1,4 @@
-name: HARAKIRI Windows Build and Release
+name: IVY Windows Build and Release
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: HARAKIRI Latest Build
+          name: IVY Latest Build
           target_commitish: main
           prerelease: true
           generate_release_notes: false

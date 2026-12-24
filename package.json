@@ -1,9 +1,9 @@
 {
-  "name": "harakiri-browser",
+  "name": "ivy-browser",
   "version": "0.5.0",
-  "description": "HARAKIRI - cherry blossom edition",
+  "description": "IVY - cherry blossom edition",
   "main": "main.cjs",
-  "author": "HARAKIRI",
+  "author": "IVY",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -19,8 +19,8 @@
     "png-to-ico": "^2.1.8"
   },
   "build": {
-    "appId": "app.nexus.browser",
-    "productName": "HARAKIRI",
+    "appId": "app.ivy.browser",
+    "productName": "IVY",
     "asar": true,
     "directories": {
       "output": "release",
@@ -39,7 +39,7 @@
         "nsis",
         "portable"
       ],
-      "artifactName": "HARAKIRI-${version}-${arch}.${ext}",
+      "artifactName": "IVY-${version}-${arch}.${ext}",
       "icon": "build/nexus.ico"
     },
     "nsis": {
@@ -48,17 +48,17 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "perMachine": false,
-      "shortcutName": "HARAKIRI",
-      "uninstallDisplayName": "HARAKIRI",
+      "shortcutName": "IVY",
+      "uninstallDisplayName": "IVY",
       "deleteAppDataOnUninstall": false,
-      "artifactName": "HARAKIRI-${version}-setup.${ext}",
+      "artifactName": "IVY-${version}-setup.${ext}",
       "installerSidebar": "build/nexus-sidebar.bmp",
       "include": "build/installer.nsh",
       "installerHeader": "build/nexus-header.bmp",
       "installerHeaderIcon": "build/nexus.ico"
     },
     "portable": {
-      "artifactName": "HARAKIRI-${version}-portable.${ext}"
+      "artifactName": "IVY-${version}-portable.${ext}"
     },
     "publish": [
       {

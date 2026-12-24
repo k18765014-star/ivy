@@ -8,30 +8,18 @@ const path = require('path');
   const dir = path.join(__dirname, '..', 'build');
   fs.mkdirSync(dir, { recursive: true });
 
-  // Self-contained HARAKIRI emblem: no missing external artwork is required
-  // for the Windows build. The supplied project tree artwork can replace it later.
-  const svg = Buffer.from(`
-    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#f2f2f2"/><stop offset="1" stop-color="#c9c9c9"/>
-        </linearGradient>
-      </defs>
-      <rect width="512" height="512" rx="72" fill="url(#bg)"/>
-      <g fill="#090909" stroke="#090909" stroke-linecap="round" stroke-linejoin="round">
-        <path stroke-width="28" d="M253 420 C235 355 260 305 248 251 C238 196 257 145 252 92"/>
-        <path stroke-width="18" d="M249 285 C205 248 171 217 125 193 M250 248 C294 212 331 178 370 132 M249 208 C211 174 194 137 185 92 M256 181 C292 148 310 111 319 75"/>
-        <path stroke-width="14" d="M177 229 L130 229 L92 202 M207 250 L176 282 L132 289 M300 210 L346 218 L389 197 M292 161 L333 137 L348 99 M198 169 L157 151 L126 116 M305 146 L348 150 L383 127"/>
-        <path stroke-width="10" d="M128 193 L105 161 L78 150 M132 289 L103 315 L75 313 M370 132 L396 101 L414 71 M346 218 L386 245 L420 241 M185 92 L166 61 L170 35 M319 75 L343 49 L344 25"/>
-      </g>
-      <g fill="#b10f1b">
-        <path d="M246 258 C237 300 257 332 249 365 C245 384 267 397 266 422 C265 435 246 437 243 421 C240 387 221 374 226 342 C231 311 217 284 225 257Z"/>
-        <path d="M364 172 C349 190 342 208 323 219 C308 228 300 242 294 257 C286 231 299 211 317 198 C337 184 343 168 364 172Z"/>
-        <path d="M115 315 C102 328 101 344 96 365 C91 348 89 329 101 315Z"/>
-        <path d="M401 267 C393 282 395 299 389 315 C381 296 383 279 401 267Z"/>
-      </g>
-      <path d="M92 450 Q256 420 420 450" fill="none" stroke="#090909" stroke-width="18" stroke-linecap="round"/>
-    </svg>`);
+  // IVY tree emblem: a clean botanical mark used by the app and Windows installer.
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<defs><linearGradient id="leaf" x1="20" y1="10" x2="105" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#b9f18a"/><stop offset=".48" stop-color="#57c779"/><stop offset="1" stop-color="#16875f"/></linearGradient><linearGradient id="trunk" x1="52" y1="35" x2="76" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#d5b17b"/><stop offset="1" stop-color="#8a593b"/></linearGradient></defs>
+<path d="M63 113C58 91 69 75 62 57C57 43 63 28 65 16" stroke="url(#trunk)" stroke-width="8" stroke-linecap="round"/>
+<path d="M63 72C47 66 36 53 27 38M65 61C82 53 91 40 99 26M62 88C44 84 32 78 20 66M67 82C85 77 99 66 109 52" stroke="url(#trunk)" stroke-width="5" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#d4ffba" stroke-opacity=".38" stroke-width="1.2">
+<path d="M24 39C7 37 8 19 24 12C41 14 43 31 24 39Z"/><path d="M42 56C25 57 20 42 32 31C49 32 54 46 42 56Z"/>
+<path d="M99 28C84 25 83 9 98 4C114 9 115 23 99 28Z"/><path d="M83 51C68 49 67 34 80 26C96 31 98 44 83 51Z"/>
+<path d="M20 68C4 70 0 55 12 45C29 47 33 60 20 68Z"/><path d="M108 54C94 52 92 38 104 30C120 34 122 47 108 54Z"/>
+<path d="M37 88C21 91 15 77 26 66C43 67 49 80 37 88Z"/><path d="M91 78C78 76 76 62 89 55C104 59 105 72 91 78Z"/>
+</g><path d="M40 118Q64 109 88 118" stroke="#8a593b" stroke-width="5" stroke-linecap="round"/>
+</svg>`);
 
   const sidebar = await sharp(svg).resize(164, 314, { fit: 'contain', background: '#171717' })
     .flatten({ background: '#171717' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -47,5 +35,5 @@ const path = require('path');
   fs.writeFileSync(path.join(dir, 'nexus-header.bmp'),
     bmp.encode({ data: header.data, width: header.info.width, height: header.info.height }).data);
 
-  console.log('Prepared HARAKIRI installer artwork and application icon.');
+  console.log('Prepared IVY tree artwork and application icon.');
 })().catch(error => { console.error(error); process.exit(1); });
