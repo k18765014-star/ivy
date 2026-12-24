@@ -296,10 +296,10 @@ const checkUpdates=$('checkUpdates'),downloadUpdate=$('downloadUpdate'),installU
 function showUpdateState(data){
  if(!data||!updateStatus)return;
  if(data.state==='checking')updateStatus.textContent='Проверяем наличие новой версии…';
- if(data.state==='available'){updateStatus.textContent='Доступна новая версия HARAKIRI '+data.version+'.';downloadUpdate.classList.remove('hidden');}
- if(data.state==='latest')updateStatus.textContent='Установлена последняя версия HARAKIRI '+data.version+'.';
+ if(data.state==='available'){updateStatus.textContent='Доступна новая версия IVY '+data.version+'.';downloadUpdate.classList.remove('hidden');}
+ if(data.state==='latest')updateStatus.textContent='Установлена последняя версия IVY '+data.version+'.';
  if(data.state==='downloading')updateStatus.textContent='Загрузка обновления: '+data.percent+'%';
- if(data.state==='downloaded'){updateStatus.textContent='HARAKIRI '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
+ if(data.state==='downloaded'){updateStatus.textContent='IVY '+data.version+' загружен и готов к установке.';downloadUpdate.classList.add('hidden');installUpdate.classList.remove('hidden');}
  if(data.state==='error')updateStatus.textContent='Ошибка обновления: '+data.message;
 }
 window.nexus?.onUpdateStatus(showUpdateState);
@@ -333,7 +333,7 @@ async function initializeHarakiri() {
 applyLucideIcons();
 
 initializeHarakiri().catch(error => {
-  console.error('HARAKIRI initialization failed:', error);
+  console.error('IVY initialization failed:', error);
   createTab();
 });
 
