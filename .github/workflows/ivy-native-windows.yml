@@ -4,8 +4,11 @@ on:
   push:
     branches:
       - main
-      - plan-b-klever-port
   workflow_dispatch:
+
+concurrency:
+  group: ivy-native-windows-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
