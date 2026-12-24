@@ -112,8 +112,8 @@ function renderTabs(){
   tabsEl.innerHTML='';
   tabs.forEach(t=>{
     const b=document.createElement('button');b.className='tab'+(t.id===activeId?' active':'');
-    const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=lucide('globe',15);dot.style.color=t.id===activeId?'#ffb08d':'#85899e';
-    const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'HARAKIRI Home':(t.title||new URL(t.url).hostname);
+    const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=t.url==='home'?'✿':lucide('globe',15);dot.style.color=t.id===activeId?'#ff8a35':'#85899e';
+    const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'Новая вкладка':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
     b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
   });
@@ -328,3 +328,92 @@ initializeHarakiri().catch(error => {
   console.error('HARAKIRI initialization failed:', error);
   createTab();
 });
+
+
+// Clover-style shortcuts and a live native downloads panel.
+const downloadsPanel = $('downloadsPanel');
+let downloadEntries = [];
+let downloadFilter = 'all';
+function renderDownloads() {
+  const list = $('downloadList');
+  if (!list) return;
+  list.replaceChildren();
+  const query = ($('downloadSearch')?.value || '').trim().toLowerCase();
+  const visible = downloadEntries.filter(entry => {
+    const active = entry.state === 'progressing';
+    const matchesFilter = downloadFilter === 'all' || (downloadFilter === 'active' ? active : !active);
+    return matchesFilter && (!query || String(entry.filename || '').toLowerCase().includes(query));
+  });
+  if (!visible.length) {
+    const empty = document.createElement('div'); empty.className = 'downloads-empty';
+    const icon = document.createElement('span'); icon.textContent = '⇩';
+    const title = document.createElement('b'); title.textContent = query ? 'Ничего не найдено' : 'Список пуст';
+    const note = document.createElement('small'); note.textContent = query ? 'Измени поисковый запрос.' : 'Новые загрузки появятся здесь.';
+    empty.append(icon,title,note); list.append(empty); return;
+  }
+  visible.slice().reverse().forEach(entry => {
+    const card = document.createElement('div'); card.className = 'download-item';
+    const title = document.createElement('strong'); title.textContent = entry.filename || 'Загрузка';
+    const state = document.createElement('small');
+    const percent = entry.total > 0 ? Math.min(100, Math.round(entry.received / entry.total * 100)) : 0;
+    state.textContent = entry.state === 'completed' ? 'Завершено' : entry.state === 'progressing' ? (entry.total ? percent + '% · ' : '') + formatBytes(entry.received) + (entry.total ? ' из ' + formatBytes(entry.total) : '') : entry.state === 'cancelled' ? 'Отменено' : 'Прервано';
+    card.append(title,state);
+    if (entry.state === 'progressing') {
+      const track = document.createElement('div'); track.className = 'download-progress';
+      const fill = document.createElement('i'); fill.style.width = percent + '%'; track.append(fill); card.append(track);
+    }
+    const actions = document.createElement('div'); actions.className = 'download-actions';
+    if (entry.state === 'completed') {
+      const open = document.createElement('button'); open.textContent = 'Открыть'; open.onclick = () => window.nexus?.openDownload(entry.id);
+      const show = document.createElement('button'); show.textContent = 'В папке'; show.onclick = () => window.nexus?.showDownload(entry.id);
+      actions.append(open,show);
+    } else if (entry.state === 'progressing') {
+      const cancel = document.createElement('button'); cancel.textContent = 'Отменить'; cancel.onclick = () => window.nexus?.cancelDownload(entry.id);
+      actions.append(cancel);
+    }
+    if (actions.childElementCount) card.append(actions);
+    list.append(card);
+  });
+}
+function formatBytes(bytes) {
+  const n = Number(bytes || 0);
+  if (n < 1024) return n + ' Б';
+  if (n < 1024*1024) return (n/1024).toFixed(1) + ' КБ';
+  if (n < 1024*1024*1024) return (n/1024/1024).toFixed(1) + ' МБ';
+  return (n/1024/1024/1024).toFixed(2) + ' ГБ';
+}
+$('toggleDownloads')?.addEventListener('click', () => downloadsPanel?.classList.toggle('hidden'));
+$('closeDownloads')?.addEventListener('click', () => downloadsPanel?.classList.add('hidden'));
+$('downloadSearch')?.addEventListener('input', renderDownloads);
+document.querySelectorAll('[data-download-filter]').forEach(button => button.addEventListener('click', () => {
+  downloadFilter = button.dataset.downloadFilter;
+  document.querySelectorAll('[data-download-filter]').forEach(x => x.classList.toggle('active', x === button));
+  renderDownloads();
+}));
+window.nexus?.downloads().then(items => { downloadEntries = items || []; renderDownloads(); }).catch(() => {});
+window.nexus?.onDownloadsChanged(items => { downloadEntries = items || []; renderDownloads(); });
+
+function renderCustomShortcuts() {
+  const grid = document.querySelector('.quick-grid');
+  if (!grid) return;
+  grid.querySelectorAll('.user-shortcut').forEach(node => node.remove());
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem('nexus-shortcuts') || '[]'); } catch {}
+  items.forEach(item => {
+    const button = document.createElement('button'); button.className = 'quick-card user-shortcut';
+    const icon = document.createElement('span'); icon.className = 'quick-icon dark'; icon.textContent = item.icon || '↗';
+    const label = document.createElement('b'); label.textContent = item.title;
+    button.append(icon,label); button.addEventListener('click', () => createTab(item.url,item.title));
+    grid.insertBefore(button,$('addShortcut'));
+  });
+}
+$('addShortcut')?.addEventListener('click', () => {
+  const title = prompt('Название сайта:'); if (!title?.trim()) return;
+  const raw = prompt('Адрес сайта (например, https://example.com):'); if (!raw?.trim()) return;
+  const url = normalizeAddress(raw);
+  if (!/^https?:\/\//i.test(url)) { alert('Нужен адрес сайта HTTP или HTTPS.'); return; }
+  let items = []; try { items = JSON.parse(localStorage.getItem('nexus-shortcuts') || '[]'); } catch {}
+  items.push({title:title.trim(),url,icon:title.trim().slice(0,1).toUpperCase()});
+  localStorage.setItem('nexus-shortcuts',JSON.stringify(items)); renderCustomShortcuts();
+});
+renderCustomShortcuts();
