@@ -133,7 +133,7 @@ $('back').onclick=()=>{const v=currentTab()?.view;if(v?.canGoBack())v.goBack();}
 $('forward').onclick=()=>{const v=currentTab()?.view;if(v?.canGoForward())v.goForward();};
 $('reload').onclick=()=>{const v=currentTab()?.view;if(v)v.reload();else activateTab(activeId);};
 $('bookmark').onclick=()=>{const t=currentTab();if(t&&t.url!=='home'){const list=JSON.parse(localStorage.getItem('nexus-bookmarks')||'[]');if(!list.some(x=>x.url===t.url)){list.push({url:t.url,title:t.title});localStorage.setItem('nexus-bookmarks',JSON.stringify(list));$('bookmark').textContent='★';setTimeout(()=>$('bookmark').textContent='☆',900);}}};
-$('toggleSidebar').onclick=()=>{$('sidebar').classList.toggle('collapsed');$('sidebar').style.width=$('sidebar').classList.contains('collapsed')?'0':'76px';$('sidebar').style.padding=$('sidebar').classList.contains('collapsed')?'0':'17px 8px';};
+$('toggleSidebar')?.addEventListener('click',()=>{$('sidebar')?.classList.toggle('collapsed');});
 $('settingsBtn').onclick=()=>{homeEl.classList.add('hidden');webviewsEl.style.display='none';settingsEl.classList.remove('hidden');$('customizePanel').classList.add('hidden');};
 $('customizeBtn').onclick=()=>{$('customizePanel').classList.toggle('hidden');settingsEl.classList.add('hidden');};
 $('closeCustomize').onclick=()=> $('customizePanel').classList.add('hidden');
