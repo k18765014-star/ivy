@@ -58,7 +58,7 @@
             <div class="widget-switches"><button data-widget="time" class="active">Часы</button><button data-widget="focus">Фокус</button><button data-widget="week">Неделя</button><button data-widget="memo">Заметка</button></div>
             <div id="widgetBody"></div>
           </div>
-          <div class="clock-dock" id="clockDock" title="Настроить виджет"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
+          <div class="clock-dock" id="clockDock" title="Настроить виджет"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div><div class="world-time hidden" id="worldTime"></div></div></div>
         </section>
         <div class="webviews" id="webviews"></div>
         <aside class="downloads-panel" id="downloadsPanel">
@@ -84,6 +84,7 @@
                 <button class="theme-choice" data-theme="forest"><span class="theme-preview forest-preview"></span><b>Forest</b><small>Лесная долина</small></button>
                 <button class="theme-choice" data-theme="liquid"><span class="theme-preview liquid-preview"></span><b>Liquid Chrome</b><small>Чёрный хром · серебро</small></button>
                 <button class="theme-choice" data-theme="anime"><span class="theme-preview anime-preview"></span><b>Monochrome Anime</b><small>Монохром · бордо</small></button>
+                <button class="theme-choice" data-theme="midnight"><span class="theme-preview midnight-preview"></span><b>Midnight</b><small>Ночная синь · холодный свет</small></button>
               </div>
             </section>
             <section class="custom-section hidden" data-section="wallpapers">
@@ -111,11 +112,14 @@
                 <button class="clock-choice" data-clock="glass"><span class="clock-demo glass-demo">07:07</span><small>Стекло</small></button>
                 <button class="clock-choice" data-clock="digital"><span class="clock-demo digital-demo">07 : 07</span><small>Табло</small></button>
                 <button class="clock-choice" data-clock="outline"><span class="clock-demo outline-demo">07:07</span><small>Контур</small></button>
+                <button class="clock-choice" data-clock="horizon"><span class="clock-demo horizon-demo">◒ 07:07</span><small>Горизонт</small></button>
+                <button class="clock-choice" data-clock="world"><span class="clock-demo world-demo">◎ 07:07</span><small>Мировое время</small></button>
               </div>
               <label class="toggle-row"><span>Показывать часы</span><input type="checkbox" id="showClock" checked><i></i></label>
               <label class="toggle-row"><span>День недели и дата</span><input type="checkbox" id="showDate" checked><i></i></label>
               <label class="toggle-row"><span>Секунды</span><input type="checkbox" id="showSeconds"><i></i></label>
               <label class="toggle-row"><span>24-часовой формат</span><input type="checkbox" id="hour24" checked><i></i></label>
+              <label class="field-label" for="worldCity">Второй часовой пояс</label><select id="worldCity" class="network-input"><option value="Europe/Amsterdam">Амстердам</option><option value="Europe/London">Лондон</option><option value="America/New_York">Нью-Йорк</option><option value="Asia/Tokyo">Токио</option><option value="Asia/Dubai">Дубай</option><option value="Australia/Sydney">Сидней</option></select>
             </section>
             <section class="custom-section hidden" data-section="details">
               <label class="range-row"><span>Масштаб интерфейса <b id="scaleValue">100%</b></span><input id="uiScale" type="range" min="85" max="120" value="100"></label>
