@@ -458,7 +458,7 @@ function renderDownloads() {
   const visible = downloadEntries.filter(entry => {
     const active = entry.state === 'progressing' || entry.state === 'paused';
     const matchesFilter = downloadFilter === 'all' || (downloadFilter === 'active' ? active : !active);
-    return matchesFilter && (!query || String(entry.filename || '').toLowerCase().includes(query));
+    return matchesFilter && (!query || (String(entry.filename || '')+' '+String(entry.url||'')).toLowerCase().includes(query));
   });
   if (!visible.length) {
     const empty = document.createElement('div'); empty.className = 'downloads-empty';
@@ -473,7 +473,7 @@ function renderDownloads() {
     const state = document.createElement('small');
     const percent = entry.total > 0 ? Math.min(100, Math.round(entry.received / entry.total * 100)) : 0;
     state.textContent = entry.state === 'completed' ? 'Завершено' : entry.state === 'progressing' ? (entry.total ? percent + '% · ' : '') + formatBytes(entry.received) + (entry.total ? ' из ' + formatBytes(entry.total) : '') : entry.state === 'paused' ? 'Приостановлено · '+formatBytes(entry.received) : entry.state === 'cancelled' ? 'Отменено' : 'Прервано';
-    card.append(title,state);
+    card.append(title,state);if(entry.url){const source=document.createElement('small');try{source.textContent=new URL(entry.url).hostname;}catch{source.textContent=entry.url;}source.className='download-source';card.append(source);}
     if (entry.state === 'progressing' || entry.state === 'paused') {
       const track = document.createElement('div'); track.className = 'download-progress';
       const fill = document.createElement('i'); fill.style.width = percent + '%'; track.append(fill); card.append(track);
@@ -491,6 +491,7 @@ function renderDownloads() {
       const resume=document.createElement('button');resume.textContent='Продолжить';resume.onclick=()=>window.nexus?.resumeDownload(entry.id);
       const cancel=document.createElement('button');cancel.textContent='Отменить';cancel.onclick=()=>window.nexus?.cancelDownload(entry.id);actions.append(resume,cancel);
     }
+    const remove=document.createElement('button');remove.textContent='Убрать из списка';remove.onclick=()=>window.nexus?.removeDownload(entry.id);actions.append(remove);
     if (actions.childElementCount) card.append(actions);
     list.append(card);
   });
