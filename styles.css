@@ -794,3 +794,19 @@ radial-gradient(ellipse at 11% 70%,#ffd05a88 0 3%,transparent 16%)}
 .widget-week b{display:block;font-size:14px;color:#fff;margin-top:5px}
 @media(max-width:850px){.downloads-panel{width:235px!important}.home{padding-right:245px!important}.quick-grid{gap:9px!important}.quick-icon{width:40px!important;height:40px!important}}
 @media(max-width:620px){.home{padding-right:0!important}.downloads-panel{width:min(250px,80vw)!important}.quick-grid{gap:7px!important}.quick-card{width:46px!important}.quick-icon{width:38px!important;height:38px!important}.clover-brand{top:19%!important}}
+
+.shield-card{padding:13px;border:1px solid #333442;border-radius:10px;background:#11141f;margin:12px 0;color:#e9e9ef}
+.shield-title{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.shield-card p{font-size:10px;line-height:1.5;color:#999daf}
+.shield-toggle{position:relative;width:38px;height:21px}
+.shield-toggle input{opacity:0;width:0;height:0}
+.shield-toggle span{position:absolute;inset:0;border-radius:20px;background:#444;cursor:pointer;transition:.2s}
+.shield-toggle span:before{content:"";position:absolute;width:15px;height:15px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.shield-toggle input:checked+span{background:#a54e2d}
+.shield-toggle input:checked+span:before{transform:translateX(17px)}
+.shield-card .inline-field{display:flex;gap:6px}
+.shield-card input{min-width:0;flex:1;background:#090b14;border:1px solid #353645;border-radius:6px;padding:7px;color:white;font-size:11px}
+.shield-card .inline-field button,.shield-domain button{background:#30201d;color:#ffad82;border:1px solid #62402f;border-radius:6px;padding:6px 8px;font-size:10px;cursor:pointer}
+.shield-card>small{display:block;color:#9a9daf;margin-top:8px;font-size:10px}
+.shield-allow-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.shield-domain{display:flex;justify-content:space-between;align-items:center;padding:5px 7px;background:#191c28;border-radius:5px;font-size:10px;color:#ddd}
