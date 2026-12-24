@@ -14,6 +14,24 @@
     <div class="workspace">
 
       <main class="content" id="content">
+        <nav class="klever-rail" id="kleverRail" aria-label="Навигация">
+          <button class="rail-brand" data-rail="home" title="Новая вкладка">✿</button>
+          <span class="rail-separator"></span>
+          <button class="rail-action active" data-rail="home" title="Главная">⌂</button>
+          <button class="rail-action" data-rail="bookmarks" title="Закладки">☆</button>
+          <button class="rail-action" data-rail="history" title="История">◷</button>
+          <button class="rail-action" data-rail="downloads" title="Загрузки">⇩</button>
+          <span class="rail-spacer"></span>
+          <button class="rail-action" data-rail="settings" title="Настройки">⚙</button>
+          <button class="rail-action" data-rail="appearance" title="Оформление">◐</button>
+        </nav>
+        <aside class="library-panel hidden" id="libraryPanel">
+          <div class="library-head"><div><small id="libraryEyebrow">HARAKIRI</small><h2 id="libraryTitle">Закладки</h2></div><button class="panel-close" id="closeLibrary" title="Закрыть">×</button></div>
+          <label class="library-search">⌕ <input id="librarySearch" placeholder="Поиск по названию или адресу"/></label>
+          <div class="library-actions"><button id="libraryAddCurrent">＋ Добавить текущую</button><button id="libraryClearHistory" class="hidden">Очистить историю</button></div>
+          <div class="library-list" id="libraryList"></div>
+          <div class="library-foot" id="libraryFoot">Локальные данные HARAKIRI</div>
+        </aside>
         <section class="home" id="home"><div class="clover-brand"><span class="clover-mark">✿</span><h1>КЛЕВЕР</h1></div>
           <form class="search-form" id="homeSearch"><span>⌕</span><input id="homeQuery" placeholder="Поиск в интернете или адрес сайта..."/><button type="submit" aria-label="Искать">⌕</button></form>
           <div class="quick-grid">
@@ -24,7 +42,12 @@
             <button class="quick-card" data-url="https://ya.ru/"><span class="quick-icon red">Я</span><b>Яндекс</b></button>
             <button class="quick-card" id="addShortcut"><span class="quick-icon add">+</span><b>Добавить</b></button>
           </div>
-          <div class="clock-dock" id="clockDock"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
+          <div class="widget-popover hidden" id="widgetPopover">
+            <div class="widget-popover-head"><b>Виджеты</b><button id="closeWidget" class="panel-close">×</button></div>
+            <div class="widget-switches"><button data-widget="time" class="active">Часы</button><button data-widget="focus">Фокус</button><button data-widget="week">Неделя</button><button data-widget="memo">Заметка</button></div>
+            <div id="widgetBody"></div>
+          </div>
+          <div class="clock-dock" id="clockDock" title="Настроить виджет"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
         </section>
         <div class="webviews" id="webviews"></div>
         <aside class="downloads-panel" id="downloadsPanel">
