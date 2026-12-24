@@ -815,3 +815,46 @@ radial-gradient(ellipse at 11% 70%,#ffd05a88 0 3%,transparent 16%)}
 .rail-pins:empty{display:none}
 .klever-rail .rail-pin{width:32px;height:32px;border:1px solid #39303a;border-radius:9px;background:#171824;color:#e4a17a;font-size:12px;font-weight:700}
 .klever-rail .rail-pin:hover{border-color:#e17b45;background:#2c1c1a;color:white}
+
+/* IVY signature motion — springy hover, responsive tree mark and tactile controls */
+:root{--ivy-green:#77d78c;--ivy-leaf:#b6ed91;--ivy-glow:#65cf8c}
+.ivy-brand-mark{width:54px;height:54px;display:grid;place-items:center;filter:drop-shadow(0 5px 14px #55c77c55);animation:ivyTreeBreathe 4.2s ease-in-out infinite;transform-origin:50% 88%}
+.ivy-brand-mark svg{width:100%;height:100%;overflow:visible}
+.clover-brand:hover .ivy-brand-mark{animation:ivyTreeWave .72s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 20px #78df9a99)}
+.clover-brand h1{transition:letter-spacing .35s ease,text-shadow .35s ease}
+.clover-brand:hover h1{letter-spacing:4px;text-shadow:0 0 24px #a8f3b577}
+.klever-rail .ivy-rail-mark{padding:5px;background:#15241d;border:1px solid #335c43;box-shadow:0 4px 18px #3a9d6040}
+.ivy-rail-mark span,.ivy-rail-mark svg{display:block;width:100%;height:100%}
+.klever-rail .ivy-rail-mark:hover{background:#203d2b;border-color:#78d995;box-shadow:0 0 22px #65cf8c55}
+.klever-rail .ivy-rail-mark:hover svg{animation:ivyTreeWave .65s ease both}
+.tab{transition:transform .24s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s!important}
+.tab:hover{transform:translateY(-2px)!important;border-color:#41634c!important;box-shadow:0 5px 15px #0005!important}
+.tab.active{position:relative;overflow:hidden}
+.tab.active:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#8de6a51a 48%,transparent 72%);transform:translateX(-120%);animation:ivyTabShimmer 5s ease-in-out infinite}
+.icon-btn,.win-btn,.panel-close,.library-actions button,.widget-switches button,.mode-choice,.custom-tab,.theme-choice,.wallpaper-choice,.clock-choice{transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s,box-shadow .2s!important}
+.icon-btn:hover,.win-btn:hover{transform:translateY(-2px) scale(1.06)!important;box-shadow:0 5px 14px #0004}
+.icon-btn:active,.win-btn:active,.quick-card:active,.klever-rail button:active{transform:scale(.92)!important}
+.quick-card{position:relative;transition:transform .32s cubic-bezier(.2,1.35,.35,1),filter .25s!important}
+.quick-card:before{content:"";position:absolute;inset:-7px -5px 13px;border-radius:16px;background:radial-gradient(circle,#78d99522,transparent 70%);opacity:0;transform:scale(.65);transition:opacity .25s,transform .35s;pointer-events:none}
+.quick-card:hover{transform:translateY(-8px) scale(1.045)!important;filter:drop-shadow(0 9px 13px #0006)}
+.quick-card:hover:before{opacity:1;transform:scale(1)}
+.quick-icon{position:relative;transition:transform .34s cubic-bezier(.2,1.4,.35,1),border-color .25s,box-shadow .25s!important;overflow:hidden}
+.quick-card:hover .quick-icon{transform:translateY(-2px) rotate(-7deg) scale(1.12)!important;border-color:#83d99a!important;box-shadow:0 0 0 3px #7fdb9920,0 9px 22px #0008!important}
+.quick-card:nth-child(even):hover .quick-icon{transform:translateY(-2px) rotate(7deg) scale(1.12)!important}
+.quick-card b{transition:color .2s,transform .25s!important}
+.quick-card:hover b{color:#c7f5cb!important;transform:translateY(2px)}
+.klever-rail .rail-action{transition:transform .26s cubic-bezier(.2,1.4,.35,1),background .2s,color .2s,box-shadow .2s!important}
+.klever-rail .rail-action:hover{transform:translateX(4px) scale(1.07)!important;box-shadow:0 5px 15px #0005}
+.klever-rail .rail-pin{transition:transform .25s cubic-bezier(.2,1.5,.35,1),background .2s,border-color .2s!important}
+.klever-rail .rail-pin:hover{transform:scale(1.14) rotate(-5deg)!important}
+.library-entry{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s!important}
+.library-entry:hover{transform:translateX(4px)!important}
+.search-form button{transition:transform .22s cubic-bezier(.2,1.4,.35,1),box-shadow .22s!important}
+.search-form button:hover{transform:scale(1.09) rotate(-7deg)!important;box-shadow:0 0 18px #ff8a1788}
+.search-form:focus-within{transform:translateX(-50%) translateY(-3px)!important}
+@keyframes ivyTreeBreathe{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes ivyTreeWave{0%{transform:rotate(0) scale(1)}28%{transform:rotate(-9deg) scale(1.12)}58%{transform:rotate(7deg) scale(1.08)}100%{transform:rotate(0) scale(1)}}
+@keyframes ivyTabShimmer{0%,70%,100%{transform:translateX(-120%)}84%{transform:translateX(120%)}}
+body.no-animations .ivy-brand-mark,body.no-animations .tab.active:after{animation:none!important}
+body.no-animations .quick-card,body.no-animations .quick-icon,body.no-animations .klever-rail button,body.no-animations .tab,body.no-animations .icon-btn{transition:none!important}
+@media(prefers-reduced-motion:reduce){.ivy-brand-mark,.tab.active:after{animation:none!important}.quick-card,.quick-icon,.klever-rail button,.tab,.icon-btn{transition:none!important}}
