@@ -28,7 +28,7 @@ jobs:
 
       - name: Generate IVY tree icon
         run: |
-          npm install --ignore-scripts
+          npm install
           npm run prepare:installer
 
       - name: Restore native browser
