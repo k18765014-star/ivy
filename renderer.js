@@ -44,6 +44,12 @@ const appearanceKey = 'nexus-appearance-v2';
 const proxyKey = 'nexus-proxy-url';
 const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
 let appearance = {...defaults, ...readAppearance()};
+// One-time migration from the old Sakura start page to the requested Clover sunset.
+if (appearance.theme === 'sakura' || appearance.wallpaper === 'aurora') {
+  appearance.theme = 'sunset';
+  appearance.wallpaper = 'sunset';
+  try { localStorage.setItem(appearanceKey, JSON.stringify(appearance)); } catch {}
+}
 
 function readAppearance(){try{return JSON.parse(localStorage.getItem(appearanceKey)||'{}')}catch{return {}}}
 function saveAppearance(){localStorage.setItem(appearanceKey,JSON.stringify(appearance))}
