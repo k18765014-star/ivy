@@ -76,15 +76,14 @@ sealed class Zapret
                 "$exe=" + q(exe) + "\n$wd=" + q(root) + "\n$state=" + q(pidFile) + "\n" +
                 "$parent=" + Environment.ProcessId + "\n$winArgs=@(" +
                 string.Join(",", args.Select(q)) + ")\n" +
-                "$p=Start-Process -FilePath $exe -ArgumentList $winArgs -WorkingDirectory $wd -PassThru\n" +
+                "$psi=[System.Diagnostics.ProcessStartInfo]::new(); $psi.FileName=$exe; $psi.WorkingDirectory=$wd; $psi.UseShellExecute=$false; " +
+                "foreach ($a in $winArgs) { [void]$psi.ArgumentList.Add($a) }; $p=[System.Diagnostics.Process]::Start($psi)\n" +
                 "Set-Content -LiteralPath $state -Value $p.Id\n" +
                 "while (-not $p.HasExited) { Start-Sleep -Seconds 2; $p.Refresh(); " +
                 "if (-not (Get-Process -Id $parent -ErrorAction SilentlyContinue)) { Stop-Process -Id $p.Id -Force; break } }\n" +
                 "Remove-Item -LiteralPath $state -Force -ErrorAction SilentlyContinue\n";
             File.WriteAllText(startScript, script, new UTF8Encoding(false));
-            var psi = new ProcessStartInfo("powershell.exe") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
-            psi.ArgumentList.Add("-NoProfile"); psi.ArgumentList.Add("-ExecutionPolicy"); psi.ArgumentList.Add("Bypass");
-            psi.ArgumentList.Add("-WindowStyle"); psi.ArgumentList.Add("Hidden"); psi.ArgumentList.Add("-File"); psi.ArgumentList.Add(startScript);
+            var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \\"" + startScript + "\\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
             worker = Process.Start(psi);
             requested = worker != null;
             return (requested, true, false, requested
@@ -122,9 +121,7 @@ sealed class Zapret
                 "if ($p -and $p.ExecutablePath -ieq $exe) { Stop-Process -Id $id -Force } }\n" +
                 "Remove-Item -LiteralPath $state -Force\n";
             File.WriteAllText(stopScript, script, new UTF8Encoding(false));
-            var psi = new ProcessStartInfo("powershell.exe") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
-            psi.ArgumentList.Add("-NoProfile"); psi.ArgumentList.Add("-ExecutionPolicy"); psi.ArgumentList.Add("Bypass");
-            psi.ArgumentList.Add("-WindowStyle"); psi.ArgumentList.Add("Hidden"); psi.ArgumentList.Add("-File"); psi.ArgumentList.Add(stopScript);
+            var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \\"" + stopScript + "\\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
             _ = Process.Start(psi);
             requested = false;
             return (false, State.Available, false, "Отправлена команда остановки. Подтвердите запрос Windows.");
