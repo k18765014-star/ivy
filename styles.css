@@ -810,3 +810,8 @@ radial-gradient(ellipse at 11% 70%,#ffd05a88 0 3%,transparent 16%)}
 .shield-card>small{display:block;color:#9a9daf;margin-top:8px;font-size:10px}
 .shield-allow-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .shield-domain{display:flex;justify-content:space-between;align-items:center;padding:5px 7px;background:#191c28;border-radius:5px;font-size:10px;color:#ddd}
+
+.rail-pins{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;overflow:auto;scrollbar-width:none}
+.rail-pins:empty{display:none}
+.klever-rail .rail-pin{width:32px;height:32px;border:1px solid #39303a;border-radius:9px;background:#171824;color:#e4a17a;font-size:12px;font-weight:700}
+.klever-rail .rail-pin:hover{border-color:#e17b45;background:#2c1c1a;color:white}
