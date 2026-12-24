@@ -93,10 +93,10 @@ function tiles(){
   b.title=item?item.url+" · Правая кнопка — изменить · Перетащите для сортировки":title;
   if(item){
    b.draggable=true;
-   b.ondragstart=e=>e.dataTransfer.setData("application/x-klever-tile",String(i));
-   b.ondragover=e=>{if(e.dataTransfer.types.includes("application/x-klever-tile"))e.preventDefault()};
+   b.ondragstart=e=>e.dataTransfer.setData("application/x-ivy-tile",String(i));
+   b.ondragover=e=>{if(e.dataTransfer.types.includes("application/x-ivy-tile"))e.preventDefault()};
    b.ondrop=e=>{
-    const source=e.dataTransfer.getData("application/x-klever-tile");
+    const source=e.dataTransfer.getData("application/x-ivy-tile");
     if(!/^\d+$/.test(source)||!p.tiles[+source]||+source===i)return;
     e.preventDefault();
     p.tiles.splice(i,0,p.tiles.splice(+source,1)[0]);tiles();save();
@@ -217,7 +217,7 @@ function bookmark(){
  rememberCurrent();save();activeButtons();toast(i<0?"Добавлено в закладки":"Закладка удалена");
  if(panel==="bookmarks")render();
 }
-const titles={theme:"Оформление",settings:"Настройки",menu:"Меню",history:"История",downloads:"Загрузки",bookmarks:"Закладки",edit:"Быстрая ссылка",clear:"Удалить данные?",about:"О Клевере"};
+const titles={theme:"Оформление",settings:"Настройки",menu:"Меню",history:"История",downloads:"Загрузки",bookmarks:"Закладки",edit:"Быстрая ссылка",clear:"Удалить данные?",about:"О IVYе"};
 const toggle=(key,name)=>'<label class="row">'+name+'<input type="checkbox" data-key="'+key+'" '+(p[key]?'checked':'')+'></label>';
 const select=(key,name,values)=>'<label class="row">'+name+'<select data-key="'+key+'">'+Object.entries(values).map(([v,n])=>'<option value="'+v+'" '+(v==p[key]?'selected':'')+'>'+n+'</option>').join("")+'</select></label>';
 const menu=(key,glyph,name,hint="")=>'<button class="row menuitem" data-go="'+key+'">'+icon(glyph)+name+'<small>'+hint+'</small></button>';
@@ -246,7 +246,7 @@ function render(){
    toggle("restore","Открывать прошлые вкладки")+toggle("welcome","Приветствие при запуске")+menu("theme","palette","Оформление")+menu("addPin","plus","Сайт на боковую панель")+menu("shield","guard","Блокировка рекламы")+
    '<h3>Производительность</h3>'+toggle("eco","Лёгкий интерфейс")+'<div class="muted">Убирает размытие, свечение и анимации. Сохранённые настройки остаются на месте.</div>'+select("sleep","Сон вкладок",{0:"Никогда",1:"Через 1 мин",5:"Через 5 мин",15:"Через 15 мин",30:"Через 30 мин"})+
    '<div id="memoryControls"></div>'+toggle("motion","Анимации")+
-   '<h3>Данные на этом ПК</h3>'+toggle("remember","Запоминать историю Клевера")+
+   '<h3>Данные на этом ПК</h3>'+toggle("remember","Запоминать историю IVY")+
    '<button class="secondary" data-go="clear">Очистить данные сайтов</button><h3>Быстрые ссылки</h3>'+
    p.tiles.map((t,i)=>'<button class="row" data-edit="'+i+'">'+icon("edit")+'<span class="trim">'+esc(t.title)+'</span></button>').join("")+
    '<button class="secondary" data-edit="-1">Добавить ссылку</button>'+menu("about","globe","Версия и лицензии");
@@ -343,7 +343,7 @@ document.onkeydown=e=>{
 };
 chrome.webview.addEventListener("message",({data:m})=>{
  if(m.about&&panel==="about"){
-  content.innerHTML='<h3>Клевер '+esc(m.about)+'</h3><p class="muted">Windows x64 · WebView2 '+esc(m.runtime)+'</p>'+
+  content.innerHTML='<h3>IVY '+esc(m.about)+'</h3><p class="muted">Windows x64 · WebView2 '+esc(m.runtime)+'</p>'+
    '<h3>Лицензии компонентов</h3>'+Object.entries(m.notices).map(([name,value])=>
     '<details class="notice"><summary>'+esc(name)+'</summary><pre>'+esc(value)+'</pre></details>').join("")+
    '<button class="secondary" data-go="settings">Вернуться в настройки</button>';
