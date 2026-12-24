@@ -71,8 +71,8 @@ function applyAppearance(){
   document.documentElement.style.setProperty('--ivy-outline-width',(appearance.outlineWidth||1)+'px');
   document.documentElement.style.setProperty('--ivy-outline-glow',(appearance.outlineGlow??35)/100);
   document.documentElement.style.setProperty('--ivy-outline-speed',(appearance.outlineSpeed||5)+'s');
-  document.documentElement.style.setProperty('--user-accent',appearance.customAccent||'');
-  document.documentElement.style.setProperty('--user-accent2',appearance.customAccent2||'');
+  document.documentElement.style.setProperty('--accent',appearance.customAccent||'');
+  document.documentElement.style.setProperty('--accent2',appearance.customAccent2||'');
   $('customAccent').value=appearance.customAccent||'#d978a5';$('customAccent2').value=appearance.customAccent2||'#f7c4da';$('syncPalette').checked=appearance.syncPalette!==false;
   for(const [id,key] of [['tabShape','tabShape'],['buttonShape','buttonShape'],['tileShape','tileShape'],['outlineStyle','outlineStyle'],['outlineWidth','outlineWidth'],['outlineGlow','outlineGlow'],['outlineSpeed','outlineSpeed']]){const el=$(id);if(el)el.value=String(appearance[key]??defaults[key]);}
   $('outlineWidthValue').textContent=(appearance.outlineWidth||1)+' px';
