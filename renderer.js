@@ -174,13 +174,13 @@ const SAFE_TO_PARK_SCRIPT=`(()=>{
 })()`;
 async function sweepBackgroundTabs(){
  const sleep=Number(browserSettings.tabSleep),limit=Number(browserSettings.tabLimit);
- if(!sleep)return;
+ if(!sleep||downloadEntries?.some(d=>d.state==='progressing'||d.state==='paused'))return;
  let loaded=tabs.filter(t=>t.view&&t.url!=='home').length;
  const candidates=tabs.filter(t=>t.id!==activeId&&t.view&&!t.keepAlive).sort((a,b)=>(a.lastActive||0)-(b.lastActive||0));
  for(const tab of candidates){
   const age=(Date.now()-(tab.lastActive||Date.now()))/60000;
   if(age<sleep&&!(limit>0&&loaded>limit))continue;
-  const view=tab.view;if(!view)continue;
+  const view=tab.view;if(!view||view.canGoBack()||view.canGoForward())continue;
   try{
    const result=await Promise.race([view.executeJavaScript(SAFE_TO_PARK_SCRIPT),new Promise(resolve=>setTimeout(()=>resolve(-1),850))]);
    if(!Number.isFinite(result)||result<0||tab.id===activeId||tab.keepAlive||tab.view!==view)continue;
