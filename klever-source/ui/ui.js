@@ -217,6 +217,7 @@ function bookmark(){
  rememberCurrent();save();activeButtons();toast(i<0?"Добавлено в закладки":"Закладка удалена");
  if(panel==="bookmarks")render();
 }
+let zapretState={enabled:false,available:true,message:"Выключено. При включении Windows запросит права администратора."};
 const titles={theme:"Оформление",settings:"Настройки",menu:"Меню",history:"История",downloads:"Загрузки",bookmarks:"Закладки",edit:"Быстрая ссылка",clear:"Удалить данные?",about:"О IVYе"};
 const toggle=(key,name)=>'<label class="row">'+name+'<input type="checkbox" data-key="'+key+'" '+(p[key]?'checked':'')+'></label>';
 const select=(key,name,values)=>'<label class="row">'+name+'<select data-key="'+key+'">'+Object.entries(values).map(([v,n])=>'<option value="'+v+'" '+(v==p[key]?'selected':'')+'>'+n+'</option>').join("")+'</select></label>';
@@ -244,6 +245,7 @@ function render(){
  case "settings":
   content.innerHTML='<h3>Основные</h3>'+select("engine","Поисковик",Object.fromEntries(Object.keys(engines).map(n=>[n,n])))+
    toggle("restore","Открывать прошлые вкладки")+toggle("welcome","Приветствие при запуске")+menu("theme","palette","Оформление")+menu("addPin","plus","Сайт на боковую панель")+menu("shield","guard","Блокировка рекламы")+
+   '<h3>Сеть</h3><label class="row">Обход блокировок YouTube / SoundCloud<input id="zapretToggle" type="checkbox" '+(zapretState.enabled?"checked":"")+(zapretState.available?"":" disabled")+'></label><div class="muted" id="zapretStatus">'+esc(zapretState.message)+'</div>'+
    '<h3>Производительность</h3>'+toggle("eco","Лёгкий интерфейс")+'<div class="muted">Убирает размытие, свечение и анимации. Сохранённые настройки остаются на месте.</div>'+select("sleep","Сон вкладок",{0:"Никогда",1:"Через 1 мин",5:"Через 5 мин",15:"Через 15 мин",30:"Через 30 мин"})+
    '<div id="memoryControls"></div>'+toggle("motion","Анимации")+
    '<h3>Данные на этом ПК</h3>'+toggle("remember","Запоминать историю IVY")+
@@ -284,7 +286,7 @@ content.oninput=e=>{
  }else appearance();
  if(el.type!=="range"&&el.type!=="color")save();
 };
-content.onchange=e=>{if(["range","color"].includes(e.target.type))save();if(e.target.type==="color"&&!e.target.dataset.edge)render()};
+content.onchange=e=>{if(e.target.id==="zapretToggle"){e.target.disabled=true;send("zapretToggle",e.target.checked);return}if(["range","color"].includes(e.target.type))save();if(e.target.type==="color"&&!e.target.dataset.edge)render()};
 function action(cmd){
  if(!cmd)return;
  if(Object.hasOwn(titles,cmd)){show(panel===cmd?"":cmd);return}
@@ -342,6 +344,7 @@ document.onkeydown=e=>{
  if(e.key==="Enter"&&panel==="pin"&&e.target.tagName==="INPUT")action("savePin");
 };
 chrome.webview.addEventListener("message",({data:m})=>{
+ if(m.zapret){zapretState=m.zapret;const toggle=$("#zapretToggle"),status=$("#zapretStatus");if(toggle){toggle.checked=!!m.zapret.enabled;toggle.disabled=!m.zapret.available||!!m.zapret.busy}if(status)status.textContent=m.zapret.message}
  if(m.about&&panel==="about"){
   content.innerHTML='<h3>IVY '+esc(m.about)+'</h3><p class="muted">Windows x64 · WebView2 '+esc(m.runtime)+'</p>'+
    '<section class="credit"><strong>Made by Lunzer × ChatGPT</strong><p class="muted">Создатели IVY</p></section>'+
