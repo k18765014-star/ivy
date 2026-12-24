@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, session, shell, dialog, safeStorage, clipboard } = require('electron');
+const { app, BrowserWindow, ipcMain, session, shell, dialog, safeStorage, clipboard, net } = require('electron');
 const initSqlJs = require('sql.js');
 const { autoUpdater } = require('electron-updater');
 const path = require('node:path');
@@ -75,6 +75,12 @@ app.whenReady().then(() => {
 
   // Track downloads from embedded browser tabs and expose safe file actions to the renderer.
   const browserSession = session.fromPartition('persist:nexus-default');
+  let proxyCredentials = null;
+  browserSession.on('login', (event, _webContents, details, authInfo, callback) => {
+    if (!authInfo?.isProxy || !proxyCredentials) return;
+    event.preventDefault();
+    callback(proxyCredentials.username, proxyCredentials.password);
+  });
   const shieldFile = path.join(app.getPath('userData'), 'shield-settings.json');
   let shieldSettings = { enabled: true, allow: [] };
   try { if (fs.existsSync(shieldFile)) shieldSettings = { ...shieldSettings, ...JSON.parse(fs.readFileSync(shieldFile, 'utf8')) }; } catch {}
@@ -180,21 +186,51 @@ app.whenReady().then(() => {
   ipcMain.handle('network:set-proxy', async (_event, proxyUrl) => {
     try {
       const value = String(proxyUrl || '').trim();
-      const proxyConfig = value
-        ? (() => {
-            const parsed = new URL(value);
-            if (!['http:', 'https:', 'socks5:'].includes(parsed.protocol) || !parsed.hostname || !parsed.port) {
-              throw new Error('Use http://host:port, https://host:port or socks5://host:port');
-            }
-            return { proxyRules: `${parsed.protocol}//${parsed.hostname}:${parsed.port}` };
-          })()
-        : { mode: 'direct' };
+      let proxyConfig = { mode: 'direct' };
+      proxyCredentials = null;
+      if (value) {
+        const parsed = new URL(value);
+        if (!['http:', 'https:', 'socks5:'].includes(parsed.protocol) || !parsed.hostname || !parsed.port) {
+          throw new Error('Используй http://host:port, https://host:port или socks5://host:port');
+        }
+        if (parsed.username || parsed.password) {
+          proxyCredentials = {
+            username: decodeURIComponent(parsed.username),
+            password: decodeURIComponent(parsed.password)
+          };
+        }
+        proxyConfig = { proxyRules: `${parsed.protocol}//${parsed.hostname}:${parsed.port}` };
+      }
       await session.defaultSession.setProxy(proxyConfig);
-      await session.fromPartition('persist:nexus-default').setProxy(proxyConfig);
-      return { ok: true, enabled: Boolean(value), message: value ? 'Прокси применён. Перезагрузи открытые вкладки.' : 'Прокси отключён.' };
+      await browserSession.setProxy(proxyConfig);
+      return { ok: true, enabled: Boolean(value), message: value ? 'Прокси настроен. Проверяем соединение…' : 'Прокси отключён.' };
     } catch (error) {
+      proxyCredentials = null;
       return { ok: false, message: error?.message || 'Не удалось применить прокси.' };
     }
+  });
+
+  ipcMain.handle('network:test-proxy', async () => {
+    return await new Promise(resolve => {
+      let settled = false;
+      const finish = result => { if (settled) return; settled = true; resolve(result); };
+      const request = net.request({ method: 'GET', url: 'https://example.com/', session: browserSession });
+      const timeout = setTimeout(() => { request.abort(); finish({ ok: false, message: 'Проверка соединения: превышено время ожидания (12 секунд).' }); }, 12000);
+      request.on('response', response => {
+        clearTimeout(timeout);
+        response.on('end', () => finish({
+          ok: response.statusCode >= 200 && response.statusCode < 400,
+          status: response.statusCode,
+          message: response.statusCode >= 200 && response.statusCode < 400
+            ? `Прокси работает: example.com ответил HTTP ${response.statusCode}.`
+            : `Прокси подключился, но example.com вернул HTTP ${response.statusCode}.`
+        }));
+        response.on('error', error => { clearTimeout(timeout); finish({ ok: false, message: error.message || 'Ошибка чтения ответа.' }); });
+        response.resume();
+      });
+      request.on('error', error => { clearTimeout(timeout); finish({ ok: false, message: `Проверка прокси не прошла: ${error.message}` }); });
+      request.end();
+    });
   });
 
   ipcMain.handle('import:chrome-profile', async () => {
