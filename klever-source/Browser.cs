@@ -14,6 +14,7 @@ sealed partial class Browser : Form
     readonly Timer sleeper = new() { Interval = 15000 }, writer = new() { Interval = 650 };
     readonly Timer titleTimer = new() { Interval = 100 };
     readonly Prefs prefs;
+    readonly Zapret zapret = new(Path.Combine(AppContext.BaseDirectory, "zapret"));
     readonly string file, profile;
     readonly bool test;
     Task pendingSave = Task.CompletedTask;
@@ -217,6 +218,7 @@ sealed partial class Browser : Form
             Send(new { init = true, prefs.options, prefs.history, wallpaper = File.Exists(Wallpaper), maximized = cornerMode == 1 });
             PublishDownloads();
             ShieldState();
+            PublishZapret();
             SelectTab(selected ?? tabs[Math.Clamp(prefs.active, 0, tabs.Count - 1)]);
             if (test && !checkingStartup) _ = Environment.GetCommandLineArgs().Contains("--frames") ? FrameTest() :
                 Environment.GetCommandLineArgs().Contains("--bench") ? Benchmark() : Smoke();
@@ -242,6 +244,7 @@ sealed partial class Browser : Form
             case "welcome": ShowGreeting(true);break;
             case "painted": StartupLog("page painted");cover?.Ready();break;
             case "shield":if(startupFilter.Task.IsCompleted)_ = ConfigureShield(arg.Clone());break;
+            case "zapretToggle": ToggleZapret(arg.GetBoolean()); break;
             case "marked" when test:
                 if (arg.GetInt32() == selected.Id) tabRendered?.TrySetResult(selected.Id);
                 break;
@@ -308,6 +311,19 @@ sealed partial class Browser : Form
             case "full": Fullscreen(!full); break;
             case "focus": selected.View?.Focus(); break;
         }
+    }
+
+    void PublishZapret()
+    {
+        var state = zapret.State;
+        Send(new { zapret = new { enabled = state.Enabled, available = state.Available, busy = state.Busy, message = state.Message } });
+    }
+
+    void ToggleZapret(bool enabled)
+    {
+        var state = zapret.SetEnabled(enabled);
+        Send(new { zapret = new { enabled = state.Enabled, available = state.Available, busy = state.Busy, message = state.Message } });
+        if (!string.IsNullOrWhiteSpace(state.Message)) Notify(state.Message);
     }
 
     async void PickWallpaper()

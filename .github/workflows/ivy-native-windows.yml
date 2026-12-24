@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 concurrency:
   group: ivy-native-windows-${{ github.ref }}
@@ -42,6 +45,16 @@ jobs:
 
       - name: Publish IVY Windows app
         run: dotnet publish .\klever-source\Klever.csproj -c Release -r win-x64 --self-contained true --no-restore -o .\publish
+      - name: Download official zapret Windows bundle
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'zapret-win-bundle.zip'
+          Invoke-WebRequest 'https://github.com/bol-van/zapret-win-bundle/archive/12ca9245f2bac518ad412268e1387698f12e89d5.zip' -OutFile $archive
+          Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'zapret-bundle') -Force
+          $source = Join-Path $env:RUNNER_TEMP 'zapret-bundle\zapret-win-bundle-12ca9245f2bac518ad412268e1387698f12e89d5\zapret-winws'
+          if (!(Test-Path (Join-Path $source 'winws.exe'))) { throw 'Official zapret winws.exe was not found' }
+          New-Item -ItemType Directory -Force .\publish\zapret | Out-Null
+          Copy-Item (Join-Path $source '*') .\publish\zapret -Recurse -Force
 
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
@@ -54,7 +67,25 @@ jobs:
           & $iscc installer\IVY.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Package portable IVY
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force .\publish-installer | Out-Null
+          Compress-Archive -Path .\publish\IVY.exe, .\publish\zapret -DestinationPath .\publish-installer\IVY-0.6.0-portable.zip -Force
+
+      - name: Upload pull request build
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: IVY-preview-build
+          path: |
+            publish/IVY.exe
+            publish/zapret/**
+            publish-installer/IVY-0.6.0-setup.exe
+            publish-installer/IVY-0.6.0-portable.zip
+
       - name: Publish downloadable IVY release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ivy-preview-0.6.0
@@ -65,4 +96,6 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             publish/IVY.exe
+            publish/zapret/**
             publish-installer/IVY-0.6.0-setup.exe
+            publish-installer/IVY-0.6.0-portable.zip
