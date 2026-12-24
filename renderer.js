@@ -126,7 +126,7 @@ function attachWebview(tab){
   view.setAttribute('partition','persist:nexus-default');
   view.setAttribute('webpreferences','contextIsolation=yes, nodeIntegration=no');
   view.addEventListener('page-title-updated',e=>{tab.title=e.title||tab.title;renderTabs();});
-  view.addEventListener('did-navigate',e=>{tab.url=e.url;if(activeId===tab.id)$('address').value=e.url;recordVisit(tab);});
+  view.addEventListener('did-navigate',e=>{tab.url=e.url;if(activeId===tab.id)$('address').value=e.url;recordVisit(tab);saveSession();});
   view.addEventListener('did-navigate-in-page',e=>{tab.url=e.url;if(activeId===tab.id)$('address').value=e.url;});
   view.addEventListener('dom-ready',()=>{if(activeId===tab.id)$('address').value=tab.url;});
   view.addEventListener('did-finish-load',()=>{if(tab.scrollY>0){const y=tab.scrollY;view.executeJavaScript('window.scrollTo(0,'+Math.max(0,Math.floor(y))+')').catch(()=>{});tab.scrollY=0;}});
@@ -213,6 +213,7 @@ $('reload').onclick=()=>{const v=currentTab()?.view;if(v)v.reload();else activat
 $('bookmark').onclick=()=>{const t=currentTab();if(t&&t.url!=='home'){const list=JSON.parse(localStorage.getItem('nexus-bookmarks')||'[]');if(!list.some(x=>x.url===t.url)){list.push({url:t.url,title:t.title});localStorage.setItem('nexus-bookmarks',JSON.stringify(list));$('bookmark').textContent='★';setTimeout(()=>$('bookmark').textContent='☆',900);}}};
 // The legacy left sidebar is intentionally removed in the Clover layout.
 $('settingsBtn').onclick=()=>showRailPanel('settings');
+$('bookmarksBtn').onclick=()=>showRailPanel('bookmarks');
 $('customizeBtn').onclick=()=>{$('customizePanel').classList.toggle('hidden');settingsEl.classList.add('hidden');};
 $('closeCustomize').onclick=()=> $('customizePanel').classList.add('hidden');
 document.querySelectorAll('.custom-tab').forEach(btn=>btn.addEventListener('click',()=>{
@@ -405,10 +406,20 @@ async function initializeHarakiri() {
     if(valid.length){valid.forEach((item,i)=>createTab(item.url,item.title||'Новая вкладка',true));const index=Math.max(0,Math.min(valid.length-1,Number(saved.active)||0));activateTab(tabs[index].id);return;}
   }
   createTab();
+  if(browserSettings.showWelcome)showIvyWelcome();
 }
 
 applyLucideIcons();
 
+
+
+function showIvyWelcome(){
+ const overlay=$('ivyWelcome');if(!overlay)return;overlay.classList.remove('hidden');
+ const close=()=>{overlay.classList.add('hidden');overlay.removeEventListener('click',close);document.removeEventListener('keydown',keyClose);};
+ const keyClose=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();close();}};
+ overlay.addEventListener('click',close);document.addEventListener('keydown',keyClose);
+ $('skipWelcome')?.addEventListener('click',e=>{e.stopPropagation();close();},{once:true});
+}
 
 function syncSettingsControls(){
  const pairs=[['restoreSession','restoreSession'],['showWelcome','showWelcome'],['lightweightMode','lightweight']];
