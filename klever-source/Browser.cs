@@ -18,7 +18,7 @@ sealed partial class Browser : Form
     readonly bool test;
     Task pendingSave = Task.CompletedTask;
     bool importing;
-    const string Home = "https://ui.klever.invalid/";
+    const string Home = "https://ui.ivy.invalid/";
     CoreWebView2Environment engine = null!;
     Tab selected = null!;
     int next, top = 92, left = 56, right;
@@ -55,7 +55,7 @@ sealed partial class Browser : Form
         profile = folder;
         prefs = Prefs.Load(file = Path.Combine(profile, "browser.json"));
         InitDownloads();
-        Text = "Клевер";
+        Text = "IVY";
         Icon = new Icon(Program.Resource("clover.ico"));
         FormBorderStyle = FormBorderStyle.None;
         BackColor = Color.FromArgb(14, 23, 30);
@@ -77,7 +77,7 @@ sealed partial class Browser : Form
         sleeper.Tick += async (_, _) => await SleepTabs();
         FormClosing += (_, e) => {
             if (!test && (tabs.Any(t => t.Audio) || downloads.Count > 0) &&
-                MessageBox.Show(this, downloads.Count > 0 ? "Есть незавершённые загрузки. Прервать их и выйти?" : "Вкладка воспроизводит звук. Выйти из браузера?", "Клевер",
+                MessageBox.Show(this, downloads.Count > 0 ? "Есть незавершённые загрузки. Прервать их и выйти?" : "Вкладка воспроизводит звук. Выйти из браузера?", "IVY",
                     MessageBoxButtons.YesNo) != DialogResult.Yes) { e.Cancel = true; return; }
             exiting = true;
             sleeper.Stop();
@@ -176,7 +176,7 @@ sealed partial class Browser : Form
             const string download = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
             if (MessageBox.Show(this, "Для открытия сайтов нужен Microsoft Edge WebView2 Runtime.\n\n" +
                 "Скачать установщик с сайта Microsoft через системный браузер? " +
-                "После установки снова откройте Клевер.", "Клевер · Первый запуск",
+                "После установки снова откройте IVY.", "IVY · Первый запуск",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
                 try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(download) { UseShellExecute = true })?.Dispose(); }
@@ -313,7 +313,7 @@ sealed partial class Browser : Form
     async void PickWallpaper()
     {
         if (importing) return;
-        using var dialog = new OpenFileDialog { Title = "Обои Клевера", Filter = "Изображения|*.png;*.jpg;*.jpeg;*.bmp" };
+        using var dialog = new OpenFileDialog { Title = "Обои IVY", Filter = "Изображения|*.png;*.jpg;*.jpeg;*.bmp" };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         importing = true;
         string path = dialog.FileName;
