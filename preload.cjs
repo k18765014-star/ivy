@@ -32,5 +32,7 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   shieldSettings: () => ipcRenderer.invoke('shield:get'),
   setShieldEnabled: (enabled) => ipcRenderer.invoke('shield:set-enabled',enabled),
   allowShieldDomain: (domain) => ipcRenderer.invoke('shield:allow-domain',domain),
-  removeShieldDomain: (domain) => ipcRenderer.invoke('shield:remove-domain',domain)
+  removeShieldDomain: (domain) => ipcRenderer.invoke('shield:remove-domain',domain),
+  clearShieldAllow: () => ipcRenderer.invoke('shield:clear-allow'),
+  removeDownload: (id) => ipcRenderer.invoke('downloads:remove',id)
 }));
