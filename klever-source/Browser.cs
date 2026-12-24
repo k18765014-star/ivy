@@ -56,7 +56,7 @@ sealed partial class Browser : Form
         prefs = Prefs.Load(file = Path.Combine(profile, "browser.json"));
         InitDownloads();
         Text = "IVY";
-        Icon = new Icon(Program.Resource("clover.ico"));
+        Icon = new Icon(Program.Resource("ivy.ico"));
         FormBorderStyle = FormBorderStyle.None;
         BackColor = Color.FromArgb(14, 23, 30);
         StartPosition = FormStartPosition.CenterScreen;
