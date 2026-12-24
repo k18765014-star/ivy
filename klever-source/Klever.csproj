@@ -18,7 +18,7 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AssemblyName>IVY</AssemblyName>
     <RootNamespace>Klever</RootNamespace>
-    <ApplicationIcon>ui\clover.ico</ApplicationIcon>
+    <ApplicationIcon>..\build\nexus.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <DebugType>none</DebugType>
