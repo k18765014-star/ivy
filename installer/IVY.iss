@@ -8,7 +8,7 @@ AppId={{A7E42F13-7A36-4C6B-9B9A-2E0F4D6B0A61}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
-DefaultDirName={localappdata}\Programs\IVY
+DefaultDirName={localappdata}\Programs\HARAKIRI
 DefaultGroupName=IVY
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -34,9 +34,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 russian.WelcomeLabel1=Добро пожаловать в IVY
-russian.WelcomeLabel2=Мастер установит IVY на ваш компьютер.%n%nБыстрый, удобный браузер с фирменным оформлением и анимацией приветствия.
+russian.WelcomeLabel2=IVY заменит прежнюю установку HARAKIRI.%n%nСуществующая папка профиля NEXUS будет сохранена и использована браузером.
 russian.FinishedHeadingLabel=IVY успешно установлен
-russian.FinishedLabel=Установка завершена.%n%nЗапустите IVY и откройте своё пространство в интернете.
+russian.FinishedLabel=Установка завершена.%n%nВаш прежний профиль NEXUS не удаляется. Запустите IVY, чтобы продолжить работу.
 english.WelcomeLabel1=Welcome to IVY
 english.WelcomeLabel2=Setup will install IVY on your computer.
 english.FinishedHeadingLabel=IVY has been installed
