@@ -344,6 +344,7 @@ document.onkeydown=e=>{
 chrome.webview.addEventListener("message",({data:m})=>{
  if(m.about&&panel==="about"){
   content.innerHTML='<h3>IVY '+esc(m.about)+'</h3><p class="muted">Windows x64 · WebView2 '+esc(m.runtime)+'</p>'+
+   '<section class="credit"><strong>Made by Lunzer × ChatGPT</strong><p class="muted">Создатели IVY</p></section>'+
    '<h3>Лицензии компонентов</h3>'+Object.entries(m.notices).map(([name,value])=>
     '<details class="notice"><summary>'+esc(name)+'</summary><pre>'+esc(value)+'</pre></details>').join("")+
    '<button class="secondary" data-go="settings">Вернуться в настройки</button>';
