@@ -83,7 +83,7 @@ app.whenReady().then(() => {
     /(^|\\.)googleadservices\\.com$/i, /(^|\\.)adservice\\.google\\.com$/i,
     /(^|\\.)adnxs\\.com$/i, /(^|\\.)adform\\.net$/i,
     /(^|\\.)adroll\\.com$/i, /(^|\\.)adsrvr\\.org$/i,
-    /(^|\\.) taboola\\.com$/i, /(^|\\.)outbrain\\.com$/i,
+    /(^|\\.)taboola\\.com$/i, /(^|\\.)outbrain\\.com$/i,
     /(^|\\.)criteo\\.com$/i, /(^|\\.)scorecardresearch\\.com$/i,
     /(^|\\.)googletagmanager\\.com$/i, /(^|\\.)google-analytics\\.com$/i
   ];
