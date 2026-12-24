@@ -111,14 +111,20 @@ app.whenReady().then(() => {
     shieldSettings.allow = [...new Set([...(shieldSettings.allow || []), value])];
     saveShield(); return { ok: true, ...shieldSettings };
   });
+  ipcMain.handle('shield:clear-allow', () => { shieldSettings.allow=[];saveShield();return {ok:true,...shieldSettings}; });
   ipcMain.handle('shield:remove-domain', (_event, domain) => {
     shieldSettings.allow = (shieldSettings.allow || []).filter(x => x !== String(domain || '').toLowerCase());
     saveShield(); return { ok: true, ...shieldSettings };
   });
 
-  let nextDownloadId = 1;
+  const downloadHistoryFile=path.join(app.getPath('userData'),'downloads.json');
   const downloads = new Map();
+  try { for(const entry of JSON.parse(fs.readFileSync(downloadHistoryFile,'utf8'))) downloads.set(Number(entry.id),{...entry,item:null}); } catch {}
+  let nextDownloadId = Math.max(0,...downloads.keys())+1;
+  let downloadSaveTimer=null;
+  const persistDownloads=()=>{clearTimeout(downloadSaveTimer);downloadSaveTimer=setTimeout(()=>{try{fs.writeFileSync(downloadHistoryFile,JSON.stringify([...downloads.values()].map(({item,...entry})=>entry).slice(-150),null,2),{mode:0o600});}catch{}},500);};
   const publishDownloads = () => {
+    persistDownloads();
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('downloads:changed', [...downloads.values()].map(({ item, ...entry }) => entry));
     }
@@ -161,6 +167,7 @@ app.whenReady().then(() => {
     if (!entry?.savePath || entry.state !== 'completed') return false;
     return !(await shell.openPath(entry.savePath));
   });
+  ipcMain.handle('downloads:remove', (_event,id) => { const removed=downloads.delete(Number(id));if(removed)publishDownloads();return removed; });
   ipcMain.handle('downloads:show', (_event, id) => {
     const entry = downloads.get(Number(id));
     if (!entry?.savePath) return false;
