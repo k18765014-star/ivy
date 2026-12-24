@@ -48,7 +48,7 @@ let browserSettings=readBrowserSettings();
 function saveBrowserSettings(){localStorage.setItem(settingsKey,JSON.stringify(browserSettings));}
 function saveSession(){try{localStorage.setItem(sessionKey,JSON.stringify({active:tabs.findIndex(t=>t.id===activeId),tabs:tabs.map(t=>({url:t.url,title:t.title}))}));}catch{}}
 const proxyKey = 'nexus-proxy-url';
-const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:''};
+const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:'',tabShape:'soft',buttonShape:'soft',tileShape:'soft',outlineStyle:'flow',outlineWidth:1,outlineGlow:35,outlineSpeed:5};
 let appearance = {...defaults, ...readAppearance()};
 // One-time migration from the old Sakura start page to the requested Clover sunset.
 if (appearance.theme === 'sakura' || appearance.wallpaper === 'aurora') {
@@ -64,6 +64,17 @@ function applyAppearance(){
   document.documentElement.dataset.wallpaper=appearance.wallpaper;
   document.documentElement.dataset.clock=appearance.clock;
   document.documentElement.dataset.mode=appearance.mode;
+  document.documentElement.dataset.tabShape=appearance.tabShape||'soft';
+  document.documentElement.dataset.buttonShape=appearance.buttonShape||'soft';
+  document.documentElement.dataset.tileShape=appearance.tileShape||'soft';
+  document.documentElement.dataset.outline=appearance.outlineStyle||'flow';
+  document.documentElement.style.setProperty('--ivy-outline-width',(appearance.outlineWidth||1)+'px');
+  document.documentElement.style.setProperty('--ivy-outline-glow',(appearance.outlineGlow??35)/100);
+  document.documentElement.style.setProperty('--ivy-outline-speed',(appearance.outlineSpeed||5)+'s');
+  for(const [id,key] of [['tabShape','tabShape'],['buttonShape','buttonShape'],['tileShape','tileShape'],['outlineStyle','outlineStyle'],['outlineWidth','outlineWidth'],['outlineGlow','outlineGlow'],['outlineSpeed','outlineSpeed']]){const el=$(id);if(el)el.value=String(appearance[key]??defaults[key]);}
+  $('outlineWidthValue').textContent=(appearance.outlineWidth||1)+' px';
+  $('outlineGlowValue').textContent=(appearance.outlineGlow??35)+'%';
+  $('outlineSpeedValue').textContent=(appearance.outlineSpeed||5)+' с';
   document.documentElement.style.setProperty('--ui-scale',appearance.scale/100);
   document.documentElement.style.setProperty('--home-opacity',appearance.opacity/100);
   document.documentElement.style.setProperty('--custom-wallpaper', appearance.customWallpaper ? `url(${JSON.stringify(appearance.customWallpaper)})` : 'none');
@@ -85,6 +96,10 @@ function applyAppearance(){
   $('proxyStatus').textContent=localStorage.getItem(proxyKey)?'Прокси сохранён. Нажми «Применить прокси» после запуска.':'Прокси не настроен';
 }
 function updateAppearance(key,value){appearance[key]=value;saveAppearance();applyAppearance();tick()}
+
+[['tabShape','tabShape'],['buttonShape','buttonShape'],['tileShape','tileShape'],['outlineStyle','outlineStyle']].forEach(([id,key])=>$(id)?.addEventListener('change',e=>updateAppearance(key,e.target.value)));
+[['outlineWidth','outlineWidth',' px'],['outlineGlow','outlineGlow','%'],['outlineSpeed','outlineSpeed',' с']].forEach(([id,key,unit])=>$(id)?.addEventListener('input',e=>{appearance[key]=Number(e.target.value);document.documentElement.style.setProperty(key==='outlineWidth'?'--ivy-outline-width':key==='outlineGlow'?'--ivy-outline-glow':'--ivy-outline-speed',key==='outlineWidth'?appearance[key]+'px':key==='outlineGlow'?appearance[key]/100:appearance[key]+'s');$(id+'Value').textContent=appearance[key]+unit;saveAppearance();}));
+
 function normalizeAddress(value) {
   const text = value.trim();
   if (!text) return 'https://www.google.com';
