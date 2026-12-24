@@ -79,13 +79,13 @@ app.whenReady().then(() => {
   let shieldSettings = { enabled: true, allow: [] };
   try { if (fs.existsSync(shieldFile)) shieldSettings = { ...shieldSettings, ...JSON.parse(fs.readFileSync(shieldFile, 'utf8')) }; } catch {}
   const adHosts = [
-    /(^|\\.)doubleclick\\.net$/i, /(^|\\.)googlesyndication\\.com$/i,
-    /(^|\\.)googleadservices\\.com$/i, /(^|\\.)adservice\\.google\\.com$/i,
-    /(^|\\.)adnxs\\.com$/i, /(^|\\.)adform\\.net$/i,
-    /(^|\\.)adroll\\.com$/i, /(^|\\.)adsrvr\\.org$/i,
-    /(^|\\.)taboola\\.com$/i, /(^|\\.)outbrain\\.com$/i,
-    /(^|\\.)criteo\\.com$/i, /(^|\\.)scorecardresearch\\.com$/i,
-    /(^|\\.)googletagmanager\\.com$/i, /(^|\\.)google-analytics\\.com$/i
+    /(^|\.)doubleclick\.net$/i, /(^|\.)googlesyndication\.com$/i,
+    /(^|\.)googleadservices\.com$/i, /(^|\.)adservice\.google\.com$/i,
+    /(^|\.)adnxs\.com$/i, /(^|\.)adform\.net$/i,
+    /(^|\.)adroll\.com$/i, /(^|\.)adsrvr\.org$/i,
+    /(^|\.)taboola\.com$/i, /(^|\.)outbrain\.com$/i,
+    /(^|\.)criteo\.com$/i, /(^|\.)scorecardresearch\.com$/i,
+    /(^|\.)googletagmanager\.com$/i, /(^|\.)google-analytics\.com$/i
   ];
   const saveShield = () => fs.writeFileSync(shieldFile, JSON.stringify(shieldSettings, null, 2), { mode: 0o600 });
   const shieldAllows = host => (shieldSettings.allow || []).some(domain => host === domain || host.endsWith('.' + domain));
@@ -103,8 +103,8 @@ app.whenReady().then(() => {
     shieldSettings.enabled = Boolean(enabled); saveShield(); return { ...shieldSettings };
   });
   ipcMain.handle('shield:allow-domain', (_event, domain) => {
-    const value = String(domain || '').toLowerCase().trim().replace(/^www\\./, '');
-    if (!/^[a-z0-9.-]+\\.[a-z]{2,}$/i.test(value)) return { ok: false, message: 'Некорректный домен.' };
+    const value = String(domain || '').toLowerCase().trim().replace(/^www\./, '');
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(value)) return { ok: false, message: 'Некорректный домен.' };
     shieldSettings.allow = [...new Set([...(shieldSettings.allow || []), value])];
     saveShield(); return { ok: true, ...shieldSettings };
   });
