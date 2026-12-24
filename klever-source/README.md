@@ -1,3 +1,7 @@
+# IVY for Windows — Plan B
+
+This Windows-only edition adapts the Klever browser source to IVY. Android is intentionally out of scope. Native Windows build workflow: `.github/workflows/ivy-native-windows.yml`.
+
 <div align="center">
 
 # 🍀 IVY
