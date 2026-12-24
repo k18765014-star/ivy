@@ -188,10 +188,23 @@ $('resetAppearance').onclick=()=>{appearance={...defaults};saveAppearance();appl
 $('applyProxy').onclick=async()=>{
   const value=$('proxyAddress').value.trim();
   if(!/^(https?|socks5):\/\//i.test(value)){ $('proxyStatus').textContent='Нужен адрес http://, https:// или socks5://'; return; }
-  $('proxyStatus').textContent='Применяем прокси…';
-  const result=await window.nexus?.setProxy(value);
-  if(result?.ok){localStorage.setItem(proxyKey,value);$('proxyStatus').textContent=result.message;tabs.forEach(t=>{if(t.view)t.view.reload();});}
-  else $('proxyStatus').textContent=result?.message||'Прокси недоступен в этой сборке.';
+  $('applyProxy').disabled=true;
+  $('proxyStatus').textContent='Применяем прокси и проверяем доступ к example.com…';
+  try {
+    const applied=await window.nexus?.setProxy(value);
+    if(!applied?.ok) throw new Error(applied?.message||'Не удалось применить прокси.');
+    const check=await window.nexus?.testProxy();
+    if(!check?.ok) {
+      await window.nexus?.setProxy('');
+      localStorage.removeItem(proxyKey);
+      throw new Error(check?.message||'Прокси не прошёл проверку соединения.');
+    }
+    localStorage.setItem(proxyKey,value);
+    $('proxyStatus').textContent=check.message+' Настройка сохранена.';
+    tabs.forEach(t=>{if(t.view)t.view.reload();});
+  } catch(error) {
+    $('proxyStatus').textContent=error?.message||'Прокси не прошёл проверку.';
+  } finally { $('applyProxy').disabled=false; }
 };
 async function refreshPasswordVault(){
   const list=$('passwordList'); if(!list)return; list.replaceChildren();
