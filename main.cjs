@@ -79,7 +79,7 @@ app.whenReady().then(() => {
   let shieldSettings = { enabled: true, allow: [] };
   try { if (fs.existsSync(shieldFile)) shieldSettings = { ...shieldSettings, ...JSON.parse(fs.readFileSync(shieldFile, 'utf8')) }; } catch {}
   const adDomainSet = new Set();
-  try { for (const host of fs.readFileSync(path.join(__dirname,'filters','ad-domains.txt'),'utf8').split(/\\r?\\n/)) if(host) adDomainSet.add(host); } catch {}
+  try { for (const host of fs.readFileSync(path.join(__dirname,'filters','ad-domains.txt'),'utf8').split(/\r?\n/)) if(host) adDomainSet.add(host); } catch {}
   const isListedAdHost = host => { let current=host; while(current){ if(adDomainSet.has(current)) return true; const dot=current.indexOf('.'); if(dot<0) break; current=current.slice(dot+1); } return false; };
   const adHosts = [
     /(^|\.)doubleclick\.net$/i, /(^|\.)googlesyndication\.com$/i,
