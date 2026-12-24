@@ -162,7 +162,19 @@
             <p id="updateStatus">Проверяй обновления IVY, не выходя из браузера.</p>
             <div class="update-actions"><button id="checkUpdates" class="network-apply">Проверить обновления</button><button id="downloadUpdate" class="network-apply hidden">Скачать обновление</button><button id="installUpdate" class="network-apply hidden">Перезапустить и обновить</button></div>
           </div>
-          <p class="notice">IVY Browser 0.5.0. Обновления загружаются из официальных GitHub Releases проекта. Устанавливай только официальные сборки.</p></section>
+          <div class="settings-group"><h2>Основные</h2>
+<label class="setting-row"><span><b>Восстанавливать прошлую сессию</b><small>Открывать вкладки, которые были открыты перед выходом.</small></span><input type="checkbox" id="restoreSession" checked></label>
+<label class="setting-row"><span><b>Показывать приветствие при запуске</b><small>Короткая заставка IVY перед стартовой страницей.</small></span><input type="checkbox" id="showWelcome"></label>
+<label class="setting-row"><span><b>Лёгкий интерфейс</b><small>Отключает тяжёлые эффекты, размытие и декоративные анимации.</small></span><input type="checkbox" id="lightweightMode"></label>
+</div>
+<div class="settings-group"><h2>Вкладки и производительность</h2>
+<label class="setting-row"><span><b>Сон фоновых вкладок</b><small>Останавливает фоновые страницы после периода бездействия.</small></span><select id="tabSleep"><option value="0">Никогда</option><option value="5">Через 5 минут</option><option value="15">Через 15 минут</option><option value="30">Через 30 минут</option></select></label>
+<label class="setting-row"><span><b>Лимит активных страниц</b><small>Остальные фоновые вкладки будут выгружаться при безопасной возможности.</small></span><select id="tabLimit"><option value="0">Без лимита</option><option value="4">4 страницы</option><option value="6">6 страниц</option><option value="8">8 страниц</option><option value="12">12 страниц</option></select></label>
+<button id="keepCurrentTab" class="network-apply">Не выгружать текущую вкладку</button><small id="keepTabStatus" class="network-status">Защита действует до закрытия вкладки.</small>
+</div>
+<div class="settings-group"><h2>Поиск</h2><label class="setting-row"><span><b>Поисковая система</b><small>Используется для запросов из адресной строки и главной страницы.</small></span><select id="searchEngine"><option value="google">Google</option><option value="yandex">Яндекс</option><option value="duckduckgo">DuckDuckGo</option></select></label></div>
+<div class="settings-group"><h2>Данные</h2><div class="settings-inline"><button id="exportIvyData" class="network-apply">Экспортировать настройки</button><button id="clearIvyHistory" class="reset-button">Очистить историю</button></div><small class="network-status" id="dataStatus">Закладки, настройки, быстрые ссылки и сессия хранятся локально.</small></div>
+<p class="notice">IVY Browser 0.5.0. Обновления загружаются из официальных GitHub Releases проекта. Устанавливай только официальные сборки.</p></section>
       </main>
     </div>
   </div>
