@@ -40,6 +40,17 @@ jobs:
       - name: Restore native browser
         run: dotnet restore .\klever-source\Klever.csproj -r win-x64 --locked-mode
 
+      - name: Download official zapret Windows bundle
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'zapret-win-bundle.zip'
+          Invoke-WebRequest 'https://github.com/bol-van/zapret-win-bundle/archive/12ca9245f2bac518ad412268e1387698f12e89d5.zip' -OutFile $archive
+          Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'zapret-bundle') -Force
+          $source = Join-Path $env:RUNNER_TEMP 'zapret-bundle\zapret-win-bundle-12ca9245f2bac518ad412268e1387698f12e89d5\zapret-winws'
+          if (!(Test-Path (Join-Path $source 'winws.exe'))) { throw 'Official zapret winws.exe was not found' }
+          New-Item -ItemType Directory -Force .\publish\zapret | Out-Null
+          Copy-Item (Join-Path $source '*') .\publish\zapret -Recurse -Force
+
       - name: Publish IVY Windows app
         run: dotnet publish .\klever-source\Klever.csproj -c Release -r win-x64 --self-contained true --no-restore -o .\publish
 
