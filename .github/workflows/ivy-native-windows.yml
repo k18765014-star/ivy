@@ -40,6 +40,8 @@ jobs:
       - name: Restore native browser
         run: dotnet restore .\klever-source\Klever.csproj -r win-x64 --locked-mode
 
+      - name: Publish IVY Windows app
+        run: dotnet publish .\klever-source\Klever.csproj -c Release -r win-x64 --self-contained true --no-restore -o .\publish
       - name: Download official zapret Windows bundle
         shell: pwsh
         run: |
@@ -51,8 +53,6 @@ jobs:
           New-Item -ItemType Directory -Force .\publish\zapret | Out-Null
           Copy-Item (Join-Path $source '*') .\publish\zapret -Recurse -Force
 
-      - name: Publish IVY Windows app
-        run: dotnet publish .\klever-source\Klever.csproj -c Release -r win-x64 --self-contained true --no-restore -o .\publish
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
 
@@ -63,6 +63,12 @@ jobs:
           if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
           & $iscc installer\IVY.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package portable IVY
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force .\publish-installer | Out-Null
+          Compress-Archive -Path .\publish\IVY.exe, .\publish\zapret -DestinationPath .\publish-installer\IVY-0.6.0-portable.zip -Force
 
       - name: Publish downloadable IVY release
         uses: softprops/action-gh-release@v2
@@ -77,3 +83,4 @@ jobs:
             publish/IVY.exe
             publish/zapret/**
             publish-installer/IVY-0.6.0-setup.exe
+            publish-installer/IVY-0.6.0-portable.zip
