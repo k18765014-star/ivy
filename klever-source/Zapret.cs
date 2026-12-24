@@ -83,7 +83,7 @@ sealed class Zapret
                 "if (-not (Get-Process -Id $parent -ErrorAction SilentlyContinue)) { Stop-Process -Id $p.Id -Force; break } }\n" +
                 "Remove-Item -LiteralPath $state -Force -ErrorAction SilentlyContinue\n";
             File.WriteAllText(startScript, script, new UTF8Encoding(false));
-            var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \\"" + startScript + "\\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
+            var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + startScript + "\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
             worker = Process.Start(psi);
             requested = worker != null;
             return (requested, true, false, requested
@@ -121,7 +121,7 @@ sealed class Zapret
                 "if ($p -and $p.ExecutablePath -ieq $exe) { Stop-Process -Id $id -Force } }\n" +
                 "Remove-Item -LiteralPath $state -Force\n";
             File.WriteAllText(stopScript, script, new UTF8Encoding(false));
-            var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \\"" + stopScript + "\\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
+            var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + stopScript + "\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
             _ = Process.Start(psi);
             requested = false;
             return (false, State.Available, false, "Отправлена команда остановки. Подтвердите запрос Windows.");
