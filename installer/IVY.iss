@@ -47,6 +47,7 @@ Name: "desktopicon"; Description: "Создать ярлык на рабочем
 
 [Files]
 Source: "..\publish\IVY.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\publish\zapret\*"; DestDir: "{app}\zapret"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\IVY"; Filename: "{app}\{#AppExeName}"
