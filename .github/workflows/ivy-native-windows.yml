@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 concurrency:
   group: ivy-native-windows-${{ github.ref }}
@@ -70,7 +73,19 @@ jobs:
           New-Item -ItemType Directory -Force .\publish-installer | Out-Null
           Compress-Archive -Path .\publish\IVY.exe, .\publish\zapret -DestinationPath .\publish-installer\IVY-0.6.0-portable.zip -Force
 
+      - name: Upload pull request build
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: IVY-preview-build
+          path: |
+            publish/IVY.exe
+            publish/zapret/**
+            publish-installer/IVY-0.6.0-setup.exe
+            publish-installer/IVY-0.6.0-portable.zip
+
       - name: Publish downloadable IVY release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ivy-preview-0.6.0
