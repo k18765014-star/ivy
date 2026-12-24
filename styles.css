@@ -916,3 +916,15 @@ body.no-animations :root[data-outline="flow"] .tab.active:after{animation:none}
 :root[data-clock="world"] .clock{color:#c6e8ff;text-shadow:0 0 15px #70bfff66}
 .world-time{font-size:9px;color:#a8c9e6;letter-spacing:.04em;margin-top:3px}
 .horizon-demo{color:#ffb47e}.world-demo{color:#a9dcff}
+
+:root[data-theme="sakura"]{--bg:#211721;--panel:#2c1e2b;--panel2:#3b293b;--line:#68475f;--text:#fff3fa;--muted:#c7a8bb;--purple:#d978a5;--cyan:#f7c4da;--accent:#d978a5;--accent2:#f7c4da;--scene-glow:#d978a5}
+.ivy-welcome{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 44%,#26402e 0%,#101a18 44%,#090e11 100%);color:#eff9ed;cursor:pointer;overflow:hidden}
+.ivy-welcome.hidden{display:none}
+.welcome-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:#79d38b18;filter:blur(70px);animation:ivyWelcomePulse 3s ease-in-out infinite}
+.welcome-mark{position:relative;font-size:68px;filter:drop-shadow(0 0 25px #7fdb9b77);animation:ivyTreeBreathe 3s ease-in-out infinite}
+.ivy-welcome h2{position:relative;margin:0;font-size:27px;letter-spacing:.14em}
+.ivy-welcome p{position:relative;margin:0;color:#a8c7ae}
+.ivy-welcome button{position:relative;margin-top:16px;border:1px solid #6eae7e;border-radius:24px;padding:11px 26px;background:#24442e;color:#eff9ed;cursor:pointer}
+.ivy-welcome small{position:relative;color:#8da894;font-size:10px}
+@keyframes ivyWelcomePulse{50%{transform:scale(1.2);opacity:.55}}
+body.lightweight-mode .ivy-welcome *{animation:none!important}
