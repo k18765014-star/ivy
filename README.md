@@ -1,4 +1,4 @@
-# IVY Browser 0.5.0
+# IVY Browser 0.6.0
 
 Electron/Chromium browser shell for Windows 10/11 x64.
 
