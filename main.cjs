@@ -4,7 +4,7 @@ const { autoUpdater } = require('electron-updater');
 const path = require('node:path');
 const fs = require('node:fs');
 
-const APP_ID = 'app.nexus.browser';
+const APP_ID = 'app.ivy.browser';
 app.setAppUserModelId(APP_ID);
 let mainWindow;
 const passwordVaultFile = () => path.join(app.getPath('userData'), 'password-vault.enc');
@@ -50,7 +50,7 @@ function createWindow() {
     width: 1440, height: 900, minWidth: 960, minHeight: 640,
     frame: false,
     backgroundColor: '#101117', show: false,
-    title: 'HARAKIRI',
+    title: 'IVY',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
@@ -308,7 +308,7 @@ app.whenReady().then(() => {
     } catch(error) {
       const detail=String(error?.message||'');
       const message=/releases\.atom|status code 404|Not Found/i.test(detail)
-        ? 'Сервер обновлений недоступен. Репозиторий HARAKIRI закрытый, поэтому GitHub не отдаёт канал релизов приложению. Установленная версия продолжит работать; для автообновлений нужен публичный канал релизов.'
+        ? 'Сервер обновлений недоступен. Репозиторий IVY закрытый, поэтому GitHub не отдаёт канал релизов приложению. Установленная версия продолжит работать; для автообновлений нужен публичный канал релизов.'
         : (detail||'Не удалось проверить обновления.');
       return {ok:false,message};
     }
