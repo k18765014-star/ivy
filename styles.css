@@ -877,3 +877,12 @@ body.no-animations .quick-card,body.no-animations .quick-icon,body.no-animations
 body.lightweight-mode *,body.lightweight-mode *:before,body.lightweight-mode *:after{animation:none!important;transition:none!important;backdrop-filter:none!important;box-shadow:none!important}
 body.lightweight-mode .app-shell{background:var(--bg)!important}
 body.lightweight-mode .quick-card:hover{transform:none!important}
+
+.ivy-context-menu{position:fixed;z-index:9999;min-width:190px;padding:6px;border:1px solid #49414a;border-radius:11px;background:#14151f;box-shadow:0 16px 42px #000a;display:flex;flex-direction:column;gap:3px}
+.ivy-context-menu.hidden{display:none}
+.ivy-context-menu button{border:0;border-radius:7px;padding:9px 11px;background:transparent;color:#e8e7ed;text-align:left;font-size:11px;cursor:pointer}
+.ivy-context-menu button:hover:not(:disabled){background:#34251f;color:#ffc09a}
+.ivy-context-menu button:disabled{opacity:.35;cursor:default}
+.quick-card[draggable=true]{cursor:grab}
+.quick-card.dragging{opacity:.4}
+.quick-card.user-shortcut:focus-visible,.rail-pin:focus-visible{outline:2px solid #8ad89a;outline-offset:3px}
