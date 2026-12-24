@@ -148,7 +148,7 @@ const SAFE_TO_PARK_SCRIPT=`(()=>{
 async function sweepBackgroundTabs(){
  const sleep=Number(browserSettings.tabSleep),limit=Number(browserSettings.tabLimit);
  if(!sleep)return;
- const loaded=tabs.filter(t=>t.view&&t.url!=='home').length;
+ let loaded=tabs.filter(t=>t.view&&t.url!=='home').length;
  const candidates=tabs.filter(t=>t.id!==activeId&&t.view&&!t.keepAlive).sort((a,b)=>(a.lastActive||0)-(b.lastActive||0));
  for(const tab of candidates){
   const age=(Date.now()-(tab.lastActive||Date.now()))/60000;
@@ -157,7 +157,7 @@ async function sweepBackgroundTabs(){
   try{
    const result=await view.executeJavaScript(SAFE_TO_PARK_SCRIPT);
    if(!Number.isFinite(result)||result<0||tab.id===activeId||tab.keepAlive||tab.view!==view)continue;
-   tab.scrollY=result;tab.view=null;tab.parked=true;view.remove();
+   tab.scrollY=result;tab.view=null;tab.parked=true;view.remove();loaded=Math.max(0,loaded-1);
    renderTabs();
   }catch{}
  }
@@ -498,7 +498,7 @@ $('addShortcut')?.addEventListener('click', () => {
   const url = normalizeAddress(raw);
   if (!/^https?:\/\//i.test(url)) { alert('Нужен адрес сайта HTTP или HTTPS.'); return; }
   let items = []; try { items = JSON.parse(localStorage.getItem('nexus-shortcuts') || '[]'); } catch {}
-  items.push({title:title.trim(),url,icon:title.trim().slice(0,1).toUpperCase()});
+  if(items.length>=11){alert('Можно добавить не более 11 быстрых ссылок.');return;}items.push({title:title.trim(),url,icon:title.trim().slice(0,1).toUpperCase()});
   localStorage.setItem('nexus-shortcuts',JSON.stringify(items)); renderCustomShortcuts();
 });
 renderCustomShortcuts();
