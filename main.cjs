@@ -72,6 +72,59 @@ app.whenReady().then(() => {
     const allowed = new Set(['fullscreen', 'media', 'notifications', 'clipboard-read']);
     callback(allowed.has(permission));
   });
+
+  // Track downloads from embedded browser tabs and expose safe file actions to the renderer.
+  const browserSession = session.fromPartition('persist:nexus-default');
+  let nextDownloadId = 1;
+  const downloads = new Map();
+  const publishDownloads = () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('downloads:changed', [...downloads.values()].map(({ item, ...entry }) => entry));
+    }
+  };
+  browserSession.on('will-download', (_event, item) => {
+    const id = nextDownloadId++;
+    const entry = {
+      id, item, filename: item.getFilename(), url: item.getURL(),
+      state: 'progressing', received: 0, total: item.getTotalBytes(), savePath: ''
+    };
+    downloads.set(id, entry);
+    const update = () => {
+      entry.filename = item.getFilename();
+      entry.received = item.getReceivedBytes();
+      entry.total = item.getTotalBytes();
+      publishDownloads();
+    };
+    item.on('updated', (_event, state) => {
+      entry.state = state === 'interrupted' ? 'interrupted' : 'progressing';
+      update();
+    });
+    item.once('done', (_event, state) => {
+      entry.state = state;
+      entry.savePath = item.getSavePath();
+      update();
+    });
+    update();
+  });
+  ipcMain.handle('downloads:list', () => [...downloads.values()].map(({ item, ...entry }) => entry));
+  ipcMain.handle('downloads:cancel', (_event, id) => {
+    const entry = downloads.get(Number(id));
+    if (!entry || entry.state !== 'progressing') return false;
+    entry.item.cancel();
+    return true;
+  });
+  ipcMain.handle('downloads:open', async (_event, id) => {
+    const entry = downloads.get(Number(id));
+    if (!entry?.savePath || entry.state !== 'completed') return false;
+    return !(await shell.openPath(entry.savePath));
+  });
+  ipcMain.handle('downloads:show', (_event, id) => {
+    const entry = downloads.get(Number(id));
+    if (!entry?.savePath) return false;
+    shell.showItemInFolder(entry.savePath);
+    return true;
+  });
+
   ipcMain.handle('network:set-proxy', async (_event, proxyUrl) => {
     try {
       const value = String(proxyUrl || '').trim();
