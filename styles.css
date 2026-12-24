@@ -687,3 +687,32 @@ linear-gradient(180deg,#39162e 0%,#772a3b 27%,#c14b31 50%,#8d3540 70%,#2d1729 10
 linear-gradient(180deg,transparent 58%,#5a2635a8 59%,#211321e8 100%),
 linear-gradient(178deg,transparent 0 75%,#271522 75.5% 100%),
 radial-gradient(ellipse at 11% 70%,#ffd05a88 0 3%,transparent 16%)}
+
+
+/* Clover screenshot corrections: the old Sakura #home pseudo-elements had
+   higher specificity than .home rules and were painting over the new theme. */
+.topbar{height:30px!important;min-height:30px!important;flex:0 0 30px!important;background:#090a10!important;backdrop-filter:none!important}
+.toolbar{height:31px!important;min-height:31px!important;flex:0 0 31px!important;background:#11121a!important;backdrop-filter:none!important}
+#home{position:relative!important;isolation:isolate!important;background:transparent!important}
+#home:before{content:"";position:absolute!important;inset:0!important;z-index:-2!important;pointer-events:none!important;
+ background:
+  radial-gradient(ellipse at 12% 72%,#ffd45b 0 3.5%,#f68a2d 4.5%,transparent 16%),
+  linear-gradient(180deg,#39172e 0%,#6f2939 25%,#bd4b32 49%,#8d3540 68%,#4a2436 100%)!important;
+ opacity:1!important}
+#home:after{content:"";position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:
+  linear-gradient(180deg,transparent 58%,#55243655 59%,#211321d9 100%),
+  linear-gradient(168deg,transparent 0 72%,#422038 72.3% 77%,transparent 77.3%),
+  linear-gradient(194deg,transparent 0 75%,#2d1a31 75.3% 82%,transparent 82.3%),
+  linear-gradient(180deg,transparent 0 83%,#1c1425 83.2% 100%),
+  radial-gradient(ellipse at 14% 94%,#130f1c 0 8%,transparent 8.5%),
+  radial-gradient(ellipse at 89% 93%,#16101d 0 9%,transparent 9.5%)!important;
+ opacity:1!important}
+#home .clover-brand,#home .search-form,#home .quick-grid,#home .clock-dock{z-index:2}
+.clover-brand,.quick-card,.quick-card b,.clover-mark{user-select:none}
+.clover-brand h1::selection,.quick-card b::selection{background:transparent;color:inherit}
+.search-form{background:#090a12!important;border-color:#e87931!important;box-shadow:0 0 0 3px #24111a66!important}
+.search-form input{color:#fff!important;caret-color:#ff8a35}
+.search-form input::placeholder{color:#aaa!important;opacity:1}
+.search-form input::selection{background:#a84b2e;color:#fff}
+.downloads-panel{z-index:6}
