@@ -104,7 +104,7 @@ function renderLibrary(){
  content.innerHTML='<label class="find">'+icon("search")+'<input id="filter" type="search" placeholder="'+placeholder+'"></label>'+
  (files?'<div class="fileTabs">'+pick("filter","all","Все",true)+pick("filter","active","Активные",false)+pick("filter","done","Готовые",false)+'</div>':"")+
  '<div id="entries"></div><div class="listFoot">'+(files?'<button data-go="archive">Архив WebView2</button><button data-clean="files">Очистить список</button>':
- panel==="history"?'<button data-go="clearHistory" class="warn">Очистить историю Клевера</button>':"")+'</div>';
+ panel==="history"?'<button data-go="clearHistory" class="warn">Очистить историю IVY</button>':"")+'</div>';
  $("#filter").oninput=()=>{visibleRows=40;entries()};entries();
 }
 const fileSize=n=>n<1024?n+" Б":n<1048576?(n/1024).toFixed(1)+" КБ":n<1073741824?(n/1048576).toFixed(1)+" МБ":(n/1073741824).toFixed(2)+" ГБ";
