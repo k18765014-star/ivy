@@ -26,7 +26,7 @@
   <ItemGroup>
     <Compile Include="*.cs" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
-    <EmbeddedResource Include="ui\*.html;ui\*.css;ui\*.js;ui\*.jpg;ui\clover.ico;ui\Manrope.ttf;ui\OFL.txt;filters\hide.css;filters\rules.gz;filters\summary.json;filters\NOTICE.md;licenses\*.txt" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="ui\*.html;ui\*.css;ui\*.js;ui\*.jpg;ui\ivy.ico;ui\Manrope.ttf;ui\OFL.txt;filters\hide.css;filters\rules.gz;filters\summary.json;filters\NOTICE.md;licenses\*.txt" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="UseWinFormsOnly" BeforeTargets="ResolveAssemblyReferences">
     <ItemGroup>
