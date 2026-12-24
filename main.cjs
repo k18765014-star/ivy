@@ -134,7 +134,7 @@ app.whenReady().then(() => {
       publishDownloads();
     };
     item.on('updated', (_event, state) => {
-      entry.state = state === 'interrupted' ? 'interrupted' : 'progressing';
+      entry.state = state === 'interrupted' ? 'interrupted' : (item.isPaused() ? 'paused' : 'progressing');
       update();
     });
     item.once('done', (_event, state) => {
@@ -145,6 +145,8 @@ app.whenReady().then(() => {
     update();
   });
   ipcMain.handle('downloads:list', () => [...downloads.values()].map(({ item, ...entry }) => entry));
+  ipcMain.handle('downloads:pause', (_event,id) => { const entry=downloads.get(Number(id));if(!entry||entry.state!=='progressing')return false;entry.item.pause();entry.state='paused';publishDownloads();return true; });
+  ipcMain.handle('downloads:resume', (_event,id) => { const entry=downloads.get(Number(id));if(!entry||entry.state!=='paused'||!entry.item.canResume())return false;entry.item.resume();entry.state='progressing';publishDownloads();return true; });
   ipcMain.handle('downloads:cancel', (_event, id) => {
     const entry = downloads.get(Number(id));
     if (!entry || entry.state !== 'progressing') return false;
