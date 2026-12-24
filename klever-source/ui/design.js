@@ -249,7 +249,7 @@ function outlinePanel(){
  Object.entries(values).map(([v,n])=>'<option value="'+v+'" '+(current===v?"selected":"")+'>'+n+'</option>').join("")+'</select></label>';
  const range=(key,label,min,max,step=1)=>'<label class="row range">'+label+'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" data-edge="'+key+'" value="'+c[key]+'"><output>'+c[key]+'</output></label>';
  const choices=Object.fromEntries(Object.entries(groups).map(([k,[label]])=>[k,label+(design()[k]?" •":"")]));
- let html='<div class="edgeSample"><div id="edgePreview">'+logo+'<strong>'+(p.customColors?"Свои цвета":themes[p.theme][0])+'</strong><small>'+(p.game?"GAME":"Клевер")+'</small></div></div>'+
+ let html='<div class="edgeSample"><div id="edgePreview">'+logo+'<strong>'+(p.customColors?"Свои цвета":themes[p.theme][0])+'</strong><small>'+(p.game?"GAME":"IVY")+'</small></div></div>'+
  '<div class="scopePicker">'+pick("scope","all","Вся тема",target==="all")+pick("scope","one","Отдельно",target!=="all")+'</div>'+
  (target!=="all"?option("target","Элемент",choices,target):"")+
  '<div class="paintModes">'+Object.entries({off:"Нет",solid:"Цвет",gradient:"Градиент",flow:"Поток"}).map(([value,label])=>pick("paint",value,'<i></i>'+label,c.type===value)).join("")+'</div>';
