@@ -522,3 +522,24 @@ document.addEventListener('keydown',e=>{
  else if(mod&&e.shiftKey&&e.key.toLowerCase()==='g'){e.preventDefault();updateAppearance('mode',appearance.mode==='game'?'normal':'game');}
  else if(e.key==='Escape'){ $('libraryPanel').classList.add('hidden');$('widgetPopover').classList.add('hidden');$('downloadsPanel').classList.add('hidden');$('customizePanel').classList.add('hidden');}
 });
+
+async function refreshShield(){
+ const status=$('shieldStatus'), toggle=$('shieldEnabled'), list=$('shieldAllowList');
+ if(!status||!toggle||!window.nexus?.shieldSettings)return;
+ const data=await window.nexus.shieldSettings().catch(()=>({enabled:true,allow:[]}));
+ toggle.checked=!!data.enabled;status.textContent=data.enabled?'Защита включена':'Защита отключена';
+ list.replaceChildren();
+ (data.allow||[]).forEach(domain=>{
+  const row=document.createElement('div');row.className='shield-domain';const name=document.createElement('span');name.textContent=domain;
+  const remove=document.createElement('button');remove.textContent='Убрать';remove.onclick=async()=>{await window.nexus.removeShieldDomain(domain);refreshShield();};
+  row.append(name,remove);list.append(row);
+ });
+}
+$('shieldEnabled')?.addEventListener('change',async e=>{const data=await window.nexus?.setShieldEnabled(e.target.checked);$('shieldStatus').textContent=data?.enabled?'Защита включена':'Защита отключена';});
+$('shieldAllowButton')?.addEventListener('click',async()=>{
+ const input=$('shieldAllowDomain'),domain=input.value.trim();if(!domain)return;
+ const result=await window.nexus?.allowShieldDomain(domain);
+ if(!result?.ok){$('shieldStatus').textContent=result?.message||'Не удалось добавить исключение.';return;}
+ input.value='';$('shieldStatus').textContent='Домен добавлен в исключения.';refreshShield();
+});
+refreshShield();
