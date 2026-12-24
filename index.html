@@ -58,7 +58,7 @@
             <div class="widget-switches"><button data-widget="time" class="active">Часы</button><button data-widget="focus">Фокус</button><button data-widget="week">Неделя</button><button data-widget="memo">Заметка</button></div>
             <div id="widgetBody"></div>
           </div>
-          <div class="clock-dock" id="clockDock" title="Настроить виджет"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div></div></div>
+          <div class="clock-dock" id="clockDock" title="Настроить виджет"><span class="clock-glyph" id="clockGlyph" aria-label="Часы"><span class="glyph-core">◴</span></span><div class="clock-copy"><div class="clock clock-orbit" id="clock">--:--</div><div class="date" id="date"></div><div class="world-time hidden" id="worldTime"></div></div></div>
         </section>
         <div class="webviews" id="webviews"></div>
         <aside class="downloads-panel" id="downloadsPanel">
@@ -84,7 +84,9 @@
                 <button class="theme-choice" data-theme="forest"><span class="theme-preview forest-preview"></span><b>Forest</b><small>Лесная долина</small></button>
                 <button class="theme-choice" data-theme="liquid"><span class="theme-preview liquid-preview"></span><b>Liquid Chrome</b><small>Чёрный хром · серебро</small></button>
                 <button class="theme-choice" data-theme="anime"><span class="theme-preview anime-preview"></span><b>Monochrome Anime</b><small>Монохром · бордо</small></button>
+                <button class="theme-choice" data-theme="midnight"><span class="theme-preview midnight-preview"></span><b>Midnight</b><small>Ночная синь · холодный свет</small></button>
               </div>
+              <div class="palette-editor"><b>Своя палитра</b><label>Основной цвет <input id="customAccent" type="color" value="#d978a5"></label><label>Дополнительный цвет <input id="customAccent2" type="color" value="#f7c4da"></label><label class="toggle-row"><span>Менять палитру вместе с обоями</span><input id="syncPalette" type="checkbox" checked><i></i></label><button id="resetPalette" class="reset-button">Вернуть цвета темы</button></div>
             </section>
             <section class="custom-section hidden" data-section="wallpapers">
               <div class="wallpaper-grid">
@@ -111,17 +113,31 @@
                 <button class="clock-choice" data-clock="glass"><span class="clock-demo glass-demo">07:07</span><small>Стекло</small></button>
                 <button class="clock-choice" data-clock="digital"><span class="clock-demo digital-demo">07 : 07</span><small>Табло</small></button>
                 <button class="clock-choice" data-clock="outline"><span class="clock-demo outline-demo">07:07</span><small>Контур</small></button>
+                <button class="clock-choice" data-clock="horizon"><span class="clock-demo horizon-demo">◒ 07:07</span><small>Горизонт</small></button>
+                <button class="clock-choice" data-clock="world"><span class="clock-demo world-demo">◎ 07:07</span><small>Мировое время</small></button>
               </div>
               <label class="toggle-row"><span>Показывать часы</span><input type="checkbox" id="showClock" checked><i></i></label>
               <label class="toggle-row"><span>День недели и дата</span><input type="checkbox" id="showDate" checked><i></i></label>
               <label class="toggle-row"><span>Секунды</span><input type="checkbox" id="showSeconds"><i></i></label>
               <label class="toggle-row"><span>24-часовой формат</span><input type="checkbox" id="hour24" checked><i></i></label>
+              <label class="field-label" for="worldCity">Второй часовой пояс</label><select id="worldCity" class="network-input"><option value="Europe/Amsterdam">Амстердам</option><option value="Europe/London">Лондон</option><option value="America/New_York">Нью-Йорк</option><option value="Asia/Tokyo">Токио</option><option value="Asia/Dubai">Дубай</option><option value="Australia/Sydney">Сидней</option></select>
             </section>
             <section class="custom-section hidden" data-section="details">
               <label class="range-row"><span>Масштаб интерфейса <b id="scaleValue">100%</b></span><input id="uiScale" type="range" min="85" max="120" value="100"></label>
               <label class="range-row"><span>Прозрачность фона <b id="opacityValue">100%</b></span><input id="bgOpacity" type="range" min="65" max="100" value="100"></label>
               <label class="toggle-row"><span>Анимации интерфейса</span><input type="checkbox" id="animations" checked><i></i></label>
               <label class="toggle-row"><span>Компактные карточки</span><input type="checkbox" id="compactCards"><i></i></label>
+              <div class="design-controls">
+                <label class="field-label">Форма вкладок и кнопок</label>
+                <div class="design-selects"><label>Вкладки<select id="tabShape"><option value="soft">Мягкая</option><option value="round">Округлая</option><option value="pill">Капсула</option><option value="square">Квадратная</option><option value="cut">Срезанная</option><option value="squircle">Скруглённый квадрат</option><option value="arch">Арка</option><option value="leaf">Лист</option><option value="diamond">Ромб</option><option value="ticket">Билет</option><option value="wave">Волна</option><option value="minimal">Минимальная</option></select></label>
+                <label>Кнопки<select id="buttonShape"><option value="soft">Мягкая</option><option value="round">Округлая</option><option value="pill">Капсула</option><option value="square">Квадратная</option><option value="cut">Срезанная</option><option value="squircle">Скруглённый квадрат</option><option value="arch">Арка</option><option value="leaf">Лист</option><option value="diamond">Ромб</option><option value="ticket">Билет</option><option value="wave">Волна</option><option value="minimal">Минимальная</option></select></label>
+                <label>Плитки<select id="tileShape"><option value="soft">Мягкая</option><option value="round">Округлая</option><option value="pill">Капсула</option><option value="square">Квадратная</option><option value="cut">Срезанная</option><option value="squircle">Скруглённый квадрат</option><option value="arch">Арка</option><option value="leaf">Лист</option><option value="diamond">Ромб</option><option value="ticket">Билет</option><option value="wave">Волна</option><option value="minimal">Минимальная</option></select></label></div>
+                <label class="field-label">Контур интерфейса</label>
+                <label class="setting-row"><span>Стиль обводки</span><select id="outlineStyle"><option value="none">Без обводки</option><option value="solid">Сплошная</option><option value="gradient">Градиент</option><option value="flow">Движущийся поток</option></select></label>
+                <label class="range-row"><span>Толщина контура <b id="outlineWidthValue">1 px</b></span><input id="outlineWidth" type="range" min="1" max="4" value="1"></label>
+                <label class="range-row"><span>Свечение <b id="outlineGlowValue">35%</b></span><input id="outlineGlow" type="range" min="0" max="100" value="35"></label>
+                <label class="range-row"><span>Скорость потока <b id="outlineSpeedValue">5 с</b></span><input id="outlineSpeed" type="range" min="2" max="12" value="5"></label>
+              </div>
               <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
             </section>
             <section class="custom-section hidden" data-section="import">
@@ -141,7 +157,7 @@
               <div class="shield-card">
                 <div class="shield-title"><b>Защита от рекламы</b><label class="shield-toggle"><input type="checkbox" id="shieldEnabled" checked><span></span></label></div>
                 <p>Блокирует известные рекламные и трекинговые домены на уровне сетевых запросов. Некоторые объявления могут оставаться.</p>
-                <div class="inline-field"><input id="shieldAllowDomain" placeholder="example.com"/><button id="shieldAllowButton">Исключить сайт</button></div>
+                <div class="inline-field"><input id="shieldAllowDomain" placeholder="example.com"/><button id="shieldAllowButton">Исключить сайт</button></div><div class="settings-inline"><button id="shieldAllowCurrent" class="reset-button">Разрешить текущий сайт</button><button id="shieldClearAllow" class="reset-button">Сбросить исключения</button></div>
                 <div id="shieldAllowList" class="shield-allow-list"></div>
                 <small id="shieldStatus">Загрузка настроек защиты…</small>
               </div>
@@ -162,10 +178,23 @@
             <p id="updateStatus">Проверяй обновления IVY, не выходя из браузера.</p>
             <div class="update-actions"><button id="checkUpdates" class="network-apply">Проверить обновления</button><button id="downloadUpdate" class="network-apply hidden">Скачать обновление</button><button id="installUpdate" class="network-apply hidden">Перезапустить и обновить</button></div>
           </div>
-          <p class="notice">IVY Browser 0.5.0. Обновления загружаются из официальных GitHub Releases проекта. Устанавливай только официальные сборки.</p></section>
+          <div class="settings-group"><h2>Основные</h2>
+<label class="setting-row"><span><b>Восстанавливать прошлую сессию</b><small>Открывать вкладки, которые были открыты перед выходом.</small></span><input type="checkbox" id="restoreSession" checked></label>
+<label class="setting-row"><span><b>Показывать приветствие при запуске</b><small>Короткая заставка IVY перед стартовой страницей.</small></span><input type="checkbox" id="showWelcome"></label>
+<label class="setting-row"><span><b>Лёгкий интерфейс</b><small>Отключает тяжёлые эффекты, размытие и декоративные анимации.</small></span><input type="checkbox" id="lightweightMode"></label>
+</div>
+<div class="settings-group"><h2>Вкладки и производительность</h2>
+<label class="setting-row"><span><b>Сон фоновых вкладок</b><small>Останавливает фоновые страницы после периода бездействия.</small></span><select id="tabSleep"><option value="0">Никогда</option><option value="5">Через 5 минут</option><option value="15">Через 15 минут</option><option value="30">Через 30 минут</option></select></label>
+<label class="setting-row"><span><b>Лимит активных страниц</b><small>Остальные фоновые вкладки будут выгружаться при безопасной возможности.</small></span><select id="tabLimit"><option value="0">Без лимита</option><option value="4">4 страницы</option><option value="6">6 страниц</option><option value="8">8 страниц</option><option value="12">12 страниц</option></select></label>
+<button id="keepCurrentTab" class="network-apply">Не выгружать текущую вкладку</button><small id="keepTabStatus" class="network-status">Защита действует до закрытия вкладки.</small>
+</div>
+<div class="settings-group"><h2>Поиск</h2><label class="setting-row"><span><b>Поисковая система</b><small>Используется для запросов из адресной строки и главной страницы.</small></span><select id="searchEngine"><option value="google">Google</option><option value="yandex">Яндекс</option><option value="duckduckgo">DuckDuckGo</option></select></label></div>
+<div class="settings-group"><h2>Данные</h2><div class="settings-inline"><button id="exportIvyData" class="network-apply">Экспортировать настройки</button><button id="clearIvyHistory" class="reset-button">Очистить историю</button><button id="clearSiteData" class="reset-button">Очистить данные сайтов</button></div><small class="network-status" id="dataStatus">Закладки, настройки, быстрые ссылки и сессия хранятся локально.</small></div>
+<p class="notice">IVY Browser 0.6.0. Обновления загружаются из официальных GitHub Releases проекта. Устанавливай только официальные сборки.</p></section>
       </main>
     </div>
   </div>
+  <div class="ivy-welcome hidden" id="ivyWelcome"><div class="welcome-glow"></div><div class="welcome-mark">🌿</div><h2>Добро пожаловать в IVY</h2><p>Твой браузер. Твои правила.</p><button id="skipWelcome">Продолжить</button><small>Нажми в любом месте, чтобы пропустить</small></div>
   <script src="renderer.js"></script>
 </body>
 </html>

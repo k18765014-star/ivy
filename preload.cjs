@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   openExternal: (url) => ipcRenderer.invoke('app:open-external', url),
   setProxy: (url) => ipcRenderer.invoke('network:set-proxy', url),
   testProxy: () => ipcRenderer.invoke('network:test-proxy'),
+  clearSiteData: () => ipcRenderer.invoke('data:clear-sites'),
   importChromeProfile: () => ipcRenderer.invoke('import:chrome-profile'),
   importChromeBookmarks: () => ipcRenderer.invoke('import:chrome-bookmarks'),
   importChromePasswords: () => ipcRenderer.invoke('import:chrome-passwords'),
@@ -26,10 +27,14 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   downloads: () => ipcRenderer.invoke('downloads:list'),
   onDownloadsChanged: (callback) => { const listener=(_event,data)=>callback(data); ipcRenderer.on('downloads:changed',listener); return () => ipcRenderer.removeListener('downloads:changed',listener); },
   cancelDownload: (id) => ipcRenderer.invoke('downloads:cancel',id),
+  pauseDownload: (id) => ipcRenderer.invoke('downloads:pause',id),
+  resumeDownload: (id) => ipcRenderer.invoke('downloads:resume',id),
   openDownload: (id) => ipcRenderer.invoke('downloads:open',id),
   showDownload: (id) => ipcRenderer.invoke('downloads:show',id),
   shieldSettings: () => ipcRenderer.invoke('shield:get'),
   setShieldEnabled: (enabled) => ipcRenderer.invoke('shield:set-enabled',enabled),
   allowShieldDomain: (domain) => ipcRenderer.invoke('shield:allow-domain',domain),
-  removeShieldDomain: (domain) => ipcRenderer.invoke('shield:remove-domain',domain)
+  removeShieldDomain: (domain) => ipcRenderer.invoke('shield:remove-domain',domain),
+  clearShieldAllow: () => ipcRenderer.invoke('shield:clear-allow'),
+  removeDownload: (id) => ipcRenderer.invoke('downloads:remove',id)
 }));

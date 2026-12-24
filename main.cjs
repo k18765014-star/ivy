@@ -84,6 +84,9 @@ app.whenReady().then(() => {
   const shieldFile = path.join(app.getPath('userData'), 'shield-settings.json');
   let shieldSettings = { enabled: true, allow: [] };
   try { if (fs.existsSync(shieldFile)) shieldSettings = { ...shieldSettings, ...JSON.parse(fs.readFileSync(shieldFile, 'utf8')) }; } catch {}
+  const adDomainSet = new Set();
+  try { for (const host of fs.readFileSync(path.join(__dirname,'filters','ad-domains.txt'),'utf8').split(/\r?\n/)) if(host) adDomainSet.add(host); } catch {}
+  const isListedAdHost = host => { let current=host; while(current){ if(adDomainSet.has(current)) return true; const dot=current.indexOf('.'); if(dot<0) break; current=current.slice(dot+1); } return false; };
   const adHosts = [
     /(^|\.)doubleclick\.net$/i, /(^|\.)googlesyndication\.com$/i,
     /(^|\.)googleadservices\.com$/i, /(^|\.)adservice\.google\.com$/i,
@@ -100,7 +103,7 @@ app.whenReady().then(() => {
     try {
       const host = new URL(details.url).hostname.toLowerCase();
       if (shieldAllows(host)) return callback({});
-      if (adHosts.some(pattern => pattern.test(host))) return callback({ cancel: true });
+      if (isListedAdHost(host) || adHosts.some(pattern => pattern.test(host))) return callback({ cancel: true });
     } catch {}
     callback({});
   });
@@ -114,14 +117,20 @@ app.whenReady().then(() => {
     shieldSettings.allow = [...new Set([...(shieldSettings.allow || []), value])];
     saveShield(); return { ok: true, ...shieldSettings };
   });
+  ipcMain.handle('shield:clear-allow', () => { shieldSettings.allow=[];saveShield();return {ok:true,...shieldSettings}; });
   ipcMain.handle('shield:remove-domain', (_event, domain) => {
     shieldSettings.allow = (shieldSettings.allow || []).filter(x => x !== String(domain || '').toLowerCase());
     saveShield(); return { ok: true, ...shieldSettings };
   });
 
-  let nextDownloadId = 1;
+  const downloadHistoryFile=path.join(app.getPath('userData'),'downloads.json');
   const downloads = new Map();
+  try { for(const entry of JSON.parse(fs.readFileSync(downloadHistoryFile,'utf8'))) downloads.set(Number(entry.id),{...entry,item:null,state:['progressing','paused'].includes(entry.state)?'interrupted':entry.state}); } catch {}
+  let nextDownloadId = Math.max(0,...downloads.keys())+1;
+  let downloadSaveTimer=null;
+  const persistDownloads=()=>{clearTimeout(downloadSaveTimer);downloadSaveTimer=setTimeout(()=>{try{fs.writeFileSync(downloadHistoryFile,JSON.stringify([...downloads.values()].map(({item,...entry})=>entry).slice(-150),null,2),{mode:0o600});}catch{}},500);};
   const publishDownloads = () => {
+    persistDownloads();
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('downloads:changed', [...downloads.values()].map(({ item, ...entry }) => entry));
     }
@@ -140,7 +149,7 @@ app.whenReady().then(() => {
       publishDownloads();
     };
     item.on('updated', (_event, state) => {
-      entry.state = state === 'interrupted' ? 'interrupted' : 'progressing';
+      entry.state = state === 'interrupted' ? 'interrupted' : (item.isPaused() ? 'paused' : 'progressing');
       update();
     });
     item.once('done', (_event, state) => {
@@ -151,6 +160,8 @@ app.whenReady().then(() => {
     update();
   });
   ipcMain.handle('downloads:list', () => [...downloads.values()].map(({ item, ...entry }) => entry));
+  ipcMain.handle('downloads:pause', (_event,id) => { const entry=downloads.get(Number(id));if(!entry||entry.state!=='progressing')return false;entry.item.pause();entry.state='paused';publishDownloads();return true; });
+  ipcMain.handle('downloads:resume', (_event,id) => { const entry=downloads.get(Number(id));if(!entry||entry.state!=='paused'||!entry.item.canResume())return false;entry.item.resume();entry.state='progressing';publishDownloads();return true; });
   ipcMain.handle('downloads:cancel', (_event, id) => {
     const entry = downloads.get(Number(id));
     if (!entry || entry.state !== 'progressing') return false;
@@ -162,12 +173,15 @@ app.whenReady().then(() => {
     if (!entry?.savePath || entry.state !== 'completed') return false;
     return !(await shell.openPath(entry.savePath));
   });
+  ipcMain.handle('downloads:remove', (_event,id) => { const removed=downloads.delete(Number(id));if(removed)publishDownloads();return removed; });
   ipcMain.handle('downloads:show', (_event, id) => {
     const entry = downloads.get(Number(id));
     if (!entry?.savePath) return false;
     shell.showItemInFolder(entry.savePath);
     return true;
   });
+
+  ipcMain.handle('data:clear-sites', async () => { const options={storages:['cookies','localstorage','indexdb','serviceworkers','cachestorage','filesystem','websql']}; await browserSession.clearStorageData(options); return {ok:true}; });
 
   ipcMain.handle('network:set-proxy', async (_event, proxyUrl) => {
     try {
