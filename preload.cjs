@@ -21,5 +21,10 @@ contextBridge.exposeInMainWorld('nexus', Object.freeze({
   matchingPasswords: (origin) => ipcRenderer.invoke('vault:matching', origin),
   getCredential: (index, origin) => ipcRenderer.invoke('vault:get-credential', index, origin),
   importChromeHistory: () => ipcRenderer.invoke('import:chrome-history'),
-  importedHistory: () => ipcRenderer.invoke('history:list')
+  importedHistory: () => ipcRenderer.invoke('history:list'),
+  downloads: () => ipcRenderer.invoke('downloads:list'),
+  onDownloadsChanged: (callback) => { const listener=(_event,data)=>callback(data); ipcRenderer.on('downloads:changed',listener); return () => ipcRenderer.removeListener('downloads:changed',listener); },
+  cancelDownload: (id) => ipcRenderer.invoke('downloads:cancel',id),
+  openDownload: (id) => ipcRenderer.invoke('downloads:open',id),
+  showDownload: (id) => ipcRenderer.invoke('downloads:show',id)
 }));
