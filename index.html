@@ -122,6 +122,17 @@
               <label class="range-row"><span>Прозрачность фона <b id="opacityValue">100%</b></span><input id="bgOpacity" type="range" min="65" max="100" value="100"></label>
               <label class="toggle-row"><span>Анимации интерфейса</span><input type="checkbox" id="animations" checked><i></i></label>
               <label class="toggle-row"><span>Компактные карточки</span><input type="checkbox" id="compactCards"><i></i></label>
+              <div class="design-controls">
+                <label class="field-label">Форма вкладок и кнопок</label>
+                <div class="design-selects"><label>Вкладки<select id="tabShape"><option value="soft">Мягкая</option><option value="round">Округлая</option><option value="pill">Капсула</option><option value="square">Квадратная</option><option value="cut">Срезанная</option><option value="squircle">Скруглённый квадрат</option><option value="arch">Арка</option><option value="leaf">Лист</option><option value="diamond">Ромб</option><option value="ticket">Билет</option><option value="wave">Волна</option><option value="minimal">Минимальная</option></select></label>
+                <label>Кнопки<select id="buttonShape"><option value="soft">Мягкая</option><option value="round">Округлая</option><option value="pill">Капсула</option><option value="square">Квадратная</option><option value="cut">Срезанная</option><option value="squircle">Скруглённый квадрат</option><option value="arch">Арка</option><option value="leaf">Лист</option><option value="diamond">Ромб</option><option value="ticket">Билет</option><option value="wave">Волна</option><option value="minimal">Минимальная</option></select></label>
+                <label>Плитки<select id="tileShape"><option value="soft">Мягкая</option><option value="round">Округлая</option><option value="pill">Капсула</option><option value="square">Квадратная</option><option value="cut">Срезанная</option><option value="squircle">Скруглённый квадрат</option><option value="arch">Арка</option><option value="leaf">Лист</option><option value="diamond">Ромб</option><option value="ticket">Билет</option><option value="wave">Волна</option><option value="minimal">Минимальная</option></select></label></div>
+                <label class="field-label">Контур интерфейса</label>
+                <label class="setting-row"><span>Стиль обводки</span><select id="outlineStyle"><option value="none">Без обводки</option><option value="solid">Сплошная</option><option value="gradient">Градиент</option><option value="flow">Движущийся поток</option></select></label>
+                <label class="range-row"><span>Толщина контура <b id="outlineWidthValue">1 px</b></span><input id="outlineWidth" type="range" min="1" max="4" value="1"></label>
+                <label class="range-row"><span>Свечение <b id="outlineGlowValue">35%</b></span><input id="outlineGlow" type="range" min="0" max="100" value="35"></label>
+                <label class="range-row"><span>Скорость потока <b id="outlineSpeedValue">5 с</b></span><input id="outlineSpeed" type="range" min="2" max="12" value="5"></label>
+              </div>
               <button class="reset-button" id="resetAppearance">Сбросить оформление</button>
             </section>
             <section class="custom-section hidden" data-section="import">
