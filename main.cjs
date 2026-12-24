@@ -119,7 +119,7 @@ app.whenReady().then(() => {
 
   const downloadHistoryFile=path.join(app.getPath('userData'),'downloads.json');
   const downloads = new Map();
-  try { for(const entry of JSON.parse(fs.readFileSync(downloadHistoryFile,'utf8'))) downloads.set(Number(entry.id),{...entry,item:null}); } catch {}
+  try { for(const entry of JSON.parse(fs.readFileSync(downloadHistoryFile,'utf8'))) downloads.set(Number(entry.id),{...entry,item:null,state:['progressing','paused'].includes(entry.state)?'interrupted':entry.state}); } catch {}
   let nextDownloadId = Math.max(0,...downloads.keys())+1;
   let downloadSaveTimer=null;
   const persistDownloads=()=>{clearTimeout(downloadSaveTimer);downloadSaveTimer=setTimeout(()=>{try{fs.writeFileSync(downloadHistoryFile,JSON.stringify([...downloads.values()].map(({item,...entry})=>entry).slice(-150),null,2),{mode:0o600});}catch{}},500);};
