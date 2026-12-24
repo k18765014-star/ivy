@@ -182,7 +182,7 @@ async function sweepBackgroundTabs(){
   if(age<sleep&&!(limit>0&&loaded>limit))continue;
   const view=tab.view;if(!view)continue;
   try{
-   const result=await view.executeJavaScript(SAFE_TO_PARK_SCRIPT);
+   const result=await Promise.race([view.executeJavaScript(SAFE_TO_PARK_SCRIPT),new Promise(resolve=>setTimeout(()=>resolve(-1),850))]);
    if(!Number.isFinite(result)||result<0||tab.id===activeId||tab.keepAlive||tab.view!==view)continue;
    tab.scrollY=result;tab.view=null;tab.parked=true;view.remove();loaded=Math.max(0,loaded-1);
    renderTabs();
