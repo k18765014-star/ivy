@@ -75,6 +75,44 @@ app.whenReady().then(() => {
 
   // Track downloads from embedded browser tabs and expose safe file actions to the renderer.
   const browserSession = session.fromPartition('persist:nexus-default');
+  const shieldFile = path.join(app.getPath('userData'), 'shield-settings.json');
+  let shieldSettings = { enabled: true, allow: [] };
+  try { if (fs.existsSync(shieldFile)) shieldSettings = { ...shieldSettings, ...JSON.parse(fs.readFileSync(shieldFile, 'utf8')) }; } catch {}
+  const adHosts = [
+    /(^|\\.)doubleclick\\.net$/i, /(^|\\.)googlesyndication\\.com$/i,
+    /(^|\\.)googleadservices\\.com$/i, /(^|\\.)adservice\\.google\\.com$/i,
+    /(^|\\.)adnxs\\.com$/i, /(^|\\.)adform\\.net$/i,
+    /(^|\\.)adroll\\.com$/i, /(^|\\.)adsrvr\\.org$/i,
+    /(^|\\.) taboola\\.com$/i, /(^|\\.)outbrain\\.com$/i,
+    /(^|\\.)criteo\\.com$/i, /(^|\\.)scorecardresearch\\.com$/i,
+    /(^|\\.)googletagmanager\\.com$/i, /(^|\\.)google-analytics\\.com$/i
+  ];
+  const saveShield = () => fs.writeFileSync(shieldFile, JSON.stringify(shieldSettings, null, 2), { mode: 0o600 });
+  const shieldAllows = host => (shieldSettings.allow || []).some(domain => host === domain || host.endsWith('.' + domain));
+  browserSession.webRequest.onBeforeRequest({ urls: ['<all_urls>'] }, (details, callback) => {
+    if (!shieldSettings.enabled) return callback({});
+    try {
+      const host = new URL(details.url).hostname.toLowerCase();
+      if (shieldAllows(host)) return callback({});
+      if (adHosts.some(pattern => pattern.test(host))) return callback({ cancel: true });
+    } catch {}
+    callback({});
+  });
+  ipcMain.handle('shield:get', () => ({ ...shieldSettings }));
+  ipcMain.handle('shield:set-enabled', (_event, enabled) => {
+    shieldSettings.enabled = Boolean(enabled); saveShield(); return { ...shieldSettings };
+  });
+  ipcMain.handle('shield:allow-domain', (_event, domain) => {
+    const value = String(domain || '').toLowerCase().trim().replace(/^www\\./, '');
+    if (!/^[a-z0-9.-]+\\.[a-z]{2,}$/i.test(value)) return { ok: false, message: 'Некорректный домен.' };
+    shieldSettings.allow = [...new Set([...(shieldSettings.allow || []), value])];
+    saveShield(); return { ok: true, ...shieldSettings };
+  });
+  ipcMain.handle('shield:remove-domain', (_event, domain) => {
+    shieldSettings.allow = (shieldSettings.allow || []).filter(x => x !== String(domain || '').toLowerCase());
+    saveShield(); return { ok: true, ...shieldSettings };
+  });
+
   let nextDownloadId = 1;
   const downloads = new Map();
   const publishDownloads = () => {
