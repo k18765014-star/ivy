@@ -78,6 +78,9 @@ app.whenReady().then(() => {
   const shieldFile = path.join(app.getPath('userData'), 'shield-settings.json');
   let shieldSettings = { enabled: true, allow: [] };
   try { if (fs.existsSync(shieldFile)) shieldSettings = { ...shieldSettings, ...JSON.parse(fs.readFileSync(shieldFile, 'utf8')) }; } catch {}
+  const adDomainSet = new Set();
+  try { for (const host of fs.readFileSync(path.join(__dirname,'filters','ad-domains.txt'),'utf8').split(/\\r?\\n/)) if(host) adDomainSet.add(host); } catch {}
+  const isListedAdHost = host => { let current=host; while(current){ if(adDomainSet.has(current)) return true; const dot=current.indexOf('.'); if(dot<0) break; current=current.slice(dot+1); } return false; };
   const adHosts = [
     /(^|\.)doubleclick\.net$/i, /(^|\.)googlesyndication\.com$/i,
     /(^|\.)googleadservices\.com$/i, /(^|\.)adservice\.google\.com$/i,
@@ -94,7 +97,7 @@ app.whenReady().then(() => {
     try {
       const host = new URL(details.url).hostname.toLowerCase();
       if (shieldAllows(host)) return callback({});
-      if (adHosts.some(pattern => pattern.test(host))) return callback({ cancel: true });
+      if (isListedAdHost(host) || adHosts.some(pattern => pattern.test(host))) return callback({ cancel: true });
     } catch {}
     callback({});
   });
