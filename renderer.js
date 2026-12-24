@@ -156,7 +156,7 @@ function renderTabs(){
   tabsEl.innerHTML='';
   tabs.forEach(t=>{
     const b=document.createElement('button');b.className='tab'+(t.id===activeId?' active':'');
-    const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=t.url==='home'?'✿':lucide('globe',15);dot.style.color=t.id===activeId?'#ff8a35':'#85899e';
+    const dot=document.createElement('span');dot.className='tab-icon';dot.innerHTML=t.url==='home'?'🌿':lucide('globe',15);dot.style.color=t.id===activeId?'#ff8a35':'#85899e';
     const label=document.createElement('span');label.className='tab-title';label.textContent=t.url==='home'?'Новая вкладка':(t.title||new URL(t.url).hostname);
     const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.onclick=(e)=>{e.stopPropagation();closeTab(t.id);};
     b.draggable=true;b.oncontextmenu=e=>{e.preventDefault();showTabMenu(t,e.clientX,e.clientY);};b.ondblclick=()=>closeTab(t.id);b.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));b.classList.add('dragging');};b.ondragend=()=>b.classList.remove('dragging');b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));const a=tabs.findIndex(x=>x.id===from),z=tabs.findIndex(x=>x.id===t.id);if(a>=0&&z>=0){const [moved]=tabs.splice(a,1);tabs.splice(z,0,moved);renderTabs();}};b.append(dot,label,close);b.onclick=()=>activateTab(t.id);tabsEl.appendChild(b);
