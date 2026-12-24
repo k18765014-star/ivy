@@ -48,7 +48,7 @@ let browserSettings=readBrowserSettings();
 function saveBrowserSettings(){localStorage.setItem(settingsKey,JSON.stringify(browserSettings));}
 function saveSession(){try{localStorage.setItem(sessionKey,JSON.stringify({active:tabs.findIndex(t=>t.id===activeId),tabs:tabs.map(t=>({url:t.url,title:t.title}))}));}catch{}}
 const proxyKey = 'nexus-proxy-url';
-const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:'',tabShape:'soft',buttonShape:'soft',tileShape:'soft',outlineStyle:'flow',outlineWidth:1,outlineGlow:35,outlineSpeed:5};
+const defaults = {theme:'sunset',wallpaper:'sunset',clock:'orbit',showClock:true,showDate:true,showSeconds:false,hour24:true,scale:100,opacity:100,animations:true,compact:false,mode:'normal',customWallpaper:'',tabShape:'soft',buttonShape:'soft',tileShape:'soft',outlineStyle:'flow',outlineWidth:1,outlineGlow:35,outlineSpeed:5,worldCity:'Europe/Amsterdam'};
 let appearance = {...defaults, ...readAppearance()};
 // One-time migration from the old Sakura start page to the requested Clover sunset.
 if (appearance.theme === 'sakura' || appearance.wallpaper === 'aurora') {
@@ -85,6 +85,8 @@ function applyAppearance(){
   document.querySelectorAll('.theme-choice').forEach(x=>x.classList.toggle('selected',x.dataset.theme===appearance.theme));
   document.querySelectorAll('.wallpaper-choice').forEach(x=>x.classList.toggle('selected',x.dataset.wallpaper===appearance.wallpaper));
   document.querySelectorAll('.clock-choice').forEach(x=>x.classList.toggle('selected',x.dataset.clock===appearance.clock));
+  if($('worldCity'))$('worldCity').value=appearance.worldCity||'Europe/Amsterdam';
+  $('worldTime')?.classList.toggle('hidden',appearance.clock!=='world');
   document.querySelectorAll('.mode-choice').forEach(x=>x.classList.toggle('active',x.dataset.mode===appearance.mode));
   $('showClock').checked=appearance.showClock; $('showDate').checked=appearance.showDate;
   $('showSeconds').checked=appearance.showSeconds; $('hour24').checked=appearance.hour24;
@@ -100,6 +102,7 @@ function updateAppearance(key,value){appearance[key]=value;saveAppearance();appl
 [['tabShape','tabShape'],['buttonShape','buttonShape'],['tileShape','tileShape'],['outlineStyle','outlineStyle']].forEach(([id,key])=>$(id)?.addEventListener('change',e=>updateAppearance(key,e.target.value)));
 [['outlineWidth','outlineWidth',' px'],['outlineGlow','outlineGlow','%'],['outlineSpeed','outlineSpeed',' с']].forEach(([id,key,unit])=>$(id)?.addEventListener('input',e=>{appearance[key]=Number(e.target.value);document.documentElement.style.setProperty(key==='outlineWidth'?'--ivy-outline-width':key==='outlineGlow'?'--ivy-outline-glow':'--ivy-outline-speed',key==='outlineWidth'?appearance[key]+'px':key==='outlineGlow'?appearance[key]/100:appearance[key]+'s');$(id+'Value').textContent=appearance[key]+unit;saveAppearance();}));
 
+$('worldCity')?.addEventListener('change',e=>{updateAppearance('worldCity',e.target.value);});
 function normalizeAddress(value) {
   const text = value.trim();
   if (!text) return 'https://www.google.com';
@@ -216,7 +219,7 @@ document.querySelectorAll('.custom-tab').forEach(btn=>btn.addEventListener('clic
   document.querySelectorAll('.custom-tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.custom-section').forEach(x=>x.classList.toggle('hidden',x.dataset.section!==btn.dataset.tab));
 }));
-const scenicThemes={sakura:'sakura',ocean:'ocean',sunset:'sunset',forest:'forest',liquid:'liquid',anime:'anime'};
+const scenicThemes={sakura:'sakura',ocean:'ocean',sunset:'sunset',forest:'forest',liquid:'liquid',anime:'anime',midnight:'midnight'};
 document.querySelectorAll('.theme-choice').forEach(x=>x.onclick=()=>{
   appearance.theme=x.dataset.theme;
   appearance.wallpaper=scenicThemes[x.dataset.theme]||'aurora';
@@ -352,6 +355,8 @@ function tick(){
   const d=new Date();let time=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:appearance.showSeconds?'2-digit':undefined,hour12:!appearance.hour24});
   $('clock').textContent=time;
   $('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const zone=appearance.worldCity||'Europe/Amsterdam';
+  if($('worldTime'))$('worldTime').textContent=appearance.clock==='world'?new Intl.DateTimeFormat('ru-RU',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:!appearance.hour24}).format(d)+' · '+zone.split('/').pop().replace('_',' '):'';
 }
 tick();setInterval(tick,1000);
 $('clockGlyph')?.addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width;const y=(e.clientY-r.top-r.height/2)/r.height;e.currentTarget.style.setProperty('--tilt-x',`${-y*18}deg`);e.currentTarget.style.setProperty('--tilt-y',`${x*18}deg`);});
