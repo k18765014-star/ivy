@@ -456,7 +456,7 @@ function renderDownloads() {
   list.replaceChildren();
   const query = ($('downloadSearch')?.value || '').trim().toLowerCase();
   const visible = downloadEntries.filter(entry => {
-    const active = entry.state === 'progressing';
+    const active = entry.state === 'progressing' || entry.state === 'paused';
     const matchesFilter = downloadFilter === 'all' || (downloadFilter === 'active' ? active : !active);
     return matchesFilter && (!query || String(entry.filename || '').toLowerCase().includes(query));
   });
@@ -472,9 +472,9 @@ function renderDownloads() {
     const title = document.createElement('strong'); title.textContent = entry.filename || 'Загрузка';
     const state = document.createElement('small');
     const percent = entry.total > 0 ? Math.min(100, Math.round(entry.received / entry.total * 100)) : 0;
-    state.textContent = entry.state === 'completed' ? 'Завершено' : entry.state === 'progressing' ? (entry.total ? percent + '% · ' : '') + formatBytes(entry.received) + (entry.total ? ' из ' + formatBytes(entry.total) : '') : entry.state === 'cancelled' ? 'Отменено' : 'Прервано';
+    state.textContent = entry.state === 'completed' ? 'Завершено' : entry.state === 'progressing' ? (entry.total ? percent + '% · ' : '') + formatBytes(entry.received) + (entry.total ? ' из ' + formatBytes(entry.total) : '') : entry.state === 'paused' ? 'Приостановлено · '+formatBytes(entry.received) : entry.state === 'cancelled' ? 'Отменено' : 'Прервано';
     card.append(title,state);
-    if (entry.state === 'progressing') {
+    if (entry.state === 'progressing' || entry.state === 'paused') {
       const track = document.createElement('div'); track.className = 'download-progress';
       const fill = document.createElement('i'); fill.style.width = percent + '%'; track.append(fill); card.append(track);
     }
@@ -484,8 +484,12 @@ function renderDownloads() {
       const show = document.createElement('button'); show.textContent = 'В папке'; show.onclick = () => window.nexus?.showDownload(entry.id);
       actions.append(open,show);
     } else if (entry.state === 'progressing') {
+      const pause=document.createElement('button');pause.textContent='Пауза';pause.onclick=()=>window.nexus?.pauseDownload(entry.id);
       const cancel = document.createElement('button'); cancel.textContent = 'Отменить'; cancel.onclick = () => window.nexus?.cancelDownload(entry.id);
-      actions.append(cancel);
+      actions.append(pause,cancel);
+    } else if(entry.state==='paused'){
+      const resume=document.createElement('button');resume.textContent='Продолжить';resume.onclick=()=>window.nexus?.resumeDownload(entry.id);
+      const cancel=document.createElement('button');cancel.textContent='Отменить';cancel.onclick=()=>window.nexus?.cancelDownload(entry.id);actions.append(resume,cancel);
     }
     if (actions.childElementCount) card.append(actions);
     list.append(card);
