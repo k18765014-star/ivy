@@ -102,8 +102,8 @@ jobs:
         with:
           tag_name: ivy-zapret-0.6.1
           name: IVY Preview 0.6.1 — DPI bypass
-          prerelease: true
-          make_latest: false
+          prerelease: false
+          make_latest: true
           overwrite_files: true
           fail_on_unmatched_files: true
           files: |
