@@ -124,6 +124,5 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             publish/IVY.exe
-            publish/zapret/**
             publish-installer/IVY-0.6.0-setup.exe
             publish-installer/IVY-0.6.0-portable.zip
