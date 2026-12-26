@@ -3,7 +3,7 @@
 Electron/Chromium browser shell for Windows 10/11 x64.
 
 ## IVY full browser feature set
-- Clover-inspired browser chrome and interactive panels, configurable shapes and animated outlines.
+-
 - Seven themes, custom wallpapers, six clock styles, timezone clock, focus timer, weekly calendar and memo.
 - Search engine selection, session restore, safe background-tab parking, bookmark pin rail and draggable shortcuts.
 - Expanded network shield using an attributed EasyList/RU AdList exact-domain subset; see `filters/NOTICE.md`.
@@ -40,7 +40,7 @@ npm run dist:win
 Windows artifacts are created in `release/`.
 
 ## GitHub Actions
-Push to `main` or manually run the `IVY Windows Build` workflow. Download `IVY-Installer` for the setup program or `IVY-Portable` for the portable executable from the workflow run's Artifacts section.
+Push to `main` or manually run the `IVY Window
 
 ## Notes
 The proxy setting only configures a proxy endpoint supplied by the user. It does not guarantee access to every blocked service; availability depends on the proxy provider, network policy, and target service. VPN, tracker blocking, password synchronization, and Chrome Web Store support are not implemented yet.
